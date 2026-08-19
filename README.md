@@ -37,13 +37,16 @@ pandoc --version
 
 All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
-### 1. Compile a Single Typst Document
+### 1. Compile Sheets
 
-To compile [`src/agy-sheet.typ`](./src/agy-sheet.typ) to [`pdfs/agy-sheet.pdf`](./pdfs/):
-
-```bash
-typst compile src/agy-sheet.typ pdfs/agy-sheet.pdf
-```
+* **Antigravity Quick Reference Sheet**:
+  ```bash
+  typst compile src/agy-sheet.typ pdfs/agy-sheet.pdf
+  ```
+* **Claude Code Quick Reference Sheet**:
+  ```bash
+  typst compile src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+  ```
 
 ### 2. Live Preview / Watch Mode
 
@@ -51,6 +54,8 @@ Typst features instant recompilation upon saving changes:
 
 ```bash
 typst watch src/agy-sheet.typ pdfs/agy-sheet.pdf
+# or
+typst watch src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
 ```
 
 ### 3. Compile Markdown via Pandoc with Typst Engine
