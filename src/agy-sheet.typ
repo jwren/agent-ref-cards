@@ -1,45 +1,46 @@
 #set page(
   paper: "us-letter",
-  margin: (x: 0.65cm, top: 0.65cm, bottom: 0.65cm)
+  margin: (x: 0.55cm, top: 0.55cm, bottom: 0.55cm)
 )
 #set text(
   font: ("Helvetica Neue", "Arial", "Times New Roman"),
-  size: 6.5pt
+  size: 5.9pt
 )
-#set par(justify: true, leading: 0.35em)
+#set par(justify: true, leading: 0.32em)
 
 #let brand-color = black
 #let header-fill = luma(242)
 #let border-color = luma(180)
-#let tag-cli = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 2.5pt, y: 0.8pt), radius: 1.5pt, baseline: 0%, text(size: 5.2pt, weight: "bold", fill: luma(20), "cli"))
-#let tag-all = box(fill: luma(242), stroke: 0.3pt + luma(190), inset: (x: 2.5pt, y: 0.8pt), radius: 1.5pt, baseline: 0%, text(size: 5.2pt, fill: luma(60), "all"))
+#let tag-cli = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.6pt, weight: "bold", fill: luma(20), "cli"))
+#let tag-ide = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.6pt, weight: "bold", fill: luma(20), "ide"))
+#let tag-all = box(fill: luma(242), stroke: 0.3pt + luma(190), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.6pt, fill: luma(60), "all"))
 #let kbd(k) = box(
   fill: luma(248),
   stroke: 0.4pt + luma(140),
-  inset: (x: 2pt, y: 1pt),
+  inset: (x: 1.6pt, y: 0.8pt),
   radius: 1.5pt,
   baseline: 0%,
-  text(size: 5.5pt, weight: "bold", k)
+  text(size: 4.9pt, weight: "bold", k)
 )
 
 #align(center)[
-  #text(11pt, weight: "bold", fill: brand-color)[Google Antigravity Quick Reference Sheet] \
-  #v(0.5pt)
-  #text(6.2pt, fill: luma(90))[Google Antigravity 2.0 • August 2026]
+  #text(10pt, weight: "bold", fill: brand-color)[Google Antigravity Quick Reference Sheet] \
+  #v(0.2pt)
+  #text(5.6pt, fill: luma(90))[Google Antigravity 2.0 • August 2026]
 ]
 
-#v(2pt)
+#v(1pt)
 
 #grid(
   columns: (1fr, 1fr),
-  gutter: 5.5pt,
+  gutter: 4.5pt,
   [
-    #block(stroke: border-color, inset: 3.5pt, radius: 2.5pt, width: 100%)[
-      #text(7.2pt, weight: "bold", fill: brand-color)[1. Slash Commands]
-      #v(1pt)
+    #block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
+      #text(6.5pt, weight: "bold", fill: brand-color)[Slash Commands]
+      #v(0.6pt)
       #table(
-        columns: (0.95fr, 0.85fr, 0.45fr, 2.55fr),
-        inset: (x: 2.2pt, y: 1.4pt),
+        columns: (0.95fr, 0.85fr, 0.4fr, 2.6fr),
+        inset: (x: 1.8pt, y: 1pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Command*], [*Aliases*], [*Scope*], [*Official Description & Workflow*]),
@@ -65,53 +66,15 @@
         [`/exit`], [`/quit`], tag-cli, [Terminates the active CLI session.]
       )
     ]
-  ],
-  [
-    #block(stroke: border-color, inset: 3.5pt, radius: 2.5pt, width: 100%)[
-      #text(7.2pt, weight: "bold", fill: brand-color)[2. Customization Discovery & Lifecycle Hooks]
-      #v(1pt)
-      #table(
-        columns: (0.9fr, 1.35fr, 1.35fr),
-        inset: (x: 2.2pt, y: 1.3pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
-        [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`], [`~/.gemini/config/rules/`],
-        [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
-        [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
-        [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
-        [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
-        [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
-      )
-      #v(1pt)
-      #text(6.0pt)[
-        *Precedence Order*: 1. Workspace CWD-to-root $succ$ 2. Workspace JSON declarations $succ$ 3. Global `~/.gemini/config/` $succ$ 4. Built-in system defaults.
-      ]
-      #v(1pt)
-      #text(6.6pt, weight: "bold", fill: brand-color)[Lifecycle Event Hooks (`hooks.json`)]
-      #v(0.8pt)
-      #table(
-        columns: (0.85fr, 0.95fr, 1.7fr),
-        inset: (x: 2.2pt, y: 1.2pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
-        [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
-        [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool execution cleanup, lint checks, and auto-formatting diagnostics.],
-        [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or steps before model call (`injectSteps`).],
-        [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
-        [`Stop`], [N/A (flat array)], [Block agent termination if background tasks or tests are pending (`continue`).]
-      )
-    ]
 
-    #v(2.5pt)
+    #v(2pt)
 
-    #block(stroke: border-color, inset: 3.5pt, radius: 2.5pt, width: 100%)[
-      #text(7.2pt, weight: "bold", fill: brand-color)[3. CLI]
-      #v(1pt)
+    #block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
+      #text(6.5pt, weight: "bold", fill: brand-color)[CLI Flags & Interaction Modalities]
+      #v(0.6pt)
       #table(
-        columns: (1fr, 2fr),
-        inset: (x: 2.2pt, y: 1.4pt),
+        columns: (1fr, 2.2fr),
+        inset: (x: 1.8pt, y: 1pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Flag / Key*], [*Operation & Modality*]),
@@ -128,23 +91,105 @@
         [#kbd("Esc")], [Interrupt active streaming response or clear prompt box.]
       )
     ]
+  ],
+  [
+    #block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
+      #text(6.5pt, weight: "bold", fill: brand-color)[Context Mentions (`@` Mentions)]
+      #v(0.6pt)
+      #table(
+        columns: (1.1fr, 0.45fr, 2.45fr),
+        inset: (x: 1.8pt, y: 1pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Mention*], [*Scope*], [*Injected Context & Modality*]),
+        [`@file` / `@path`], tag-all, [Attaches targeted source file content or folder directory trees.],
+        [`@conversation`], tag-all, [References transcripts from previous chat sessions by ID/name.],
+        [`@rules` / `@skills`], tag-all, [Explicitly activates or pins customization instructions/skills.],
+        [`@git` / `@diff`], tag-ide, [Injects uncommitted working changes, branch status, or commit history.],
+        [`@terminal`], tag-ide, [Pulls active terminal buffer logs or command execution history.],
+        [`@problems`], tag-ide, [Feeds current compiler, lint errors, and diagnostic messages.],
+        [`@mcp`], tag-ide, [References tools, resources, and prompt schemas from connected MCP servers.]
+      )
+    ]
+
+    #v(2pt)
+
+    #block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
+      #text(6.5pt, weight: "bold", fill: brand-color)[Customization Discovery & Lifecycle Hooks]
+      #v(0.6pt)
+      #table(
+        columns: (0.9fr, 1.35fr, 1.35fr),
+        inset: (x: 1.8pt, y: 0.9pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
+        [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`], [`~/.gemini/config/rules/`],
+        [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
+        [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
+        [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
+        [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
+        [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
+      )
+      #v(0.4pt)
+      #text(5.0pt)[
+        *Precedence Order*: Workspace CWD-to-root $succ$ Workspace JSON declarations $succ$ Global `~/.gemini/config/` $succ$ Built-in system defaults.
+      ]
+      #v(0.6pt)
+      #text(6.0pt, weight: "bold", fill: brand-color)[Lifecycle Event Hooks (`hooks.json`)]
+      #v(0.4pt)
+      #table(
+        columns: (0.85fr, 0.95fr, 1.7fr),
+        inset: (x: 1.8pt, y: 0.8pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
+        [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
+        [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool execution cleanup, lint checks, and auto-formatting diagnostics.],
+        [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or steps before model call (`injectSteps`).],
+        [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
+        [`Stop`], [N/A (flat array)], [Block agent termination if background tasks or tests are pending (`continue`).]
+      )
+    ]
+
+    #v(2pt)
+
+    #block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
+      #text(6.5pt, weight: "bold", fill: brand-color)[IDE Settings & Execution Policies]
+      #v(0.6pt)
+      #table(
+        columns: (1fr, 2.3fr),
+        inset: (x: 1.8pt, y: 0.9pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Setting Area*], [*Configuration & Security Engine*]),
+        [*Scope Architecture*], [*Global Settings* (Account, models, telemetry, browser allowlist) vs. *Project Settings* (Workspace overrides, file boundaries, sandbox mode). Access via #kbd("⌘") + #kbd(",") or sidebar gear.],
+        [*Permissions Engine*], [Evaluates `action(target)`. Categories: `Allow` (auto-run), `Ask` (human prompt), `Deny` (hard block). Precedence: *Deny* $succ$ *Ask* $succ$ *Allow*.],
+        [*Execution Policies*], [• *Request Review* (Default: prompt before shell commands) \ • *Always Proceed* (High autonomy; executes commands automatically) \ • *Strict Mode* (Ignores allowlist, requires reviews & strict browser list)],
+        [*Terminal Sandbox*], [Isolated kernel rings (`enableTerminalSandbox`): macOS (`sandbox-exec`), Linux (`nsjail`), Windows (`AppContainer`).]
+      )
+    ]
   ]
 )
 
-#v(2.5pt)
+#v(2pt)
 
-#block(stroke: border-color, inset: 3.5pt, radius: 2.5pt, width: 100%)[
-  #text(7.2pt, weight: "bold", fill: brand-color)[4. Agent Capabilities & Core Tooling Matrix]
-  #v(1pt)
+#block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
+  #text(6.5pt, weight: "bold", fill: brand-color)[Workflow Artifacts & Knowledge Architecture]
+  #v(0.6pt)
   #table(
-    columns: (1fr, 1fr, 1fr, 1fr),
-    inset: (x: 3pt, y: 1.6pt),
+    columns: (1fr, 1.4fr, 2fr),
+    inset: (x: 2.5pt, y: 1.1pt),
     stroke: (x, y) => if y == 0 { (bottom: 0.8pt + brand-color) } else { (bottom: 0.25pt + border-color) },
     fill: (x, y) => if y == 0 { header-fill } else { none },
-    table.header([*File & Code Tools*], [*Execution & Tasks*], [*Research & Web*], [*Automation & MCP*]),
-    [`view_file`, `write_to_file`], [`run_command` (async/sync)], [`search_web`, `read_url_content`], [`browser_subagent` (Playwright)],
-    [`replace_file_content`], [`manage_task` (status/kill)], [`knowledge_items` (KI lookup)], [`call_mcp_tool` (Lazy MCP)],
-    [`multi_replace_file_content`], [`schedule` (cron / timers)], [`conversation_transcript`], [`generate_image` (UI/Assets)],
-    [`grep_search`, `list_dir`], [`ask_question` (modal pick)], [`planning_mode` (spec/verify)], [`mcp_<server>_<tool>` (Eager)]
+    table.header([*Item*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
+    [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component modifications, open questions, and test plans; approved before code edits.],
+    [*Walkthrough*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing changes made, test outputs, and visual diffs.],
+    [*Knowledge Items*], [`<appData>/knowledge/` (`metadata.json`)], [Curated repository snapshots, established idioms, architectural patterns, and known gotchas.],
+    [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Full chronological JSONL record (`transcript.jsonl`) of conversation steps, tool calls, and model outputs.],
+    [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Temporary test scripts, dry-run data, and scratchpads generated during tasks.]
   )
+  #v(0.4pt)
+  #text(4.9pt, fill: luma(80))[
+    *`<appData>` Base Paths*: CLI: `~/.gemini/antigravity-cli/` • IDE: `~/.gemini/antigravity-ide/` • App 2.0: `~/.gemini/antigravity/`
+  ]
 ]
