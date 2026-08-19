@@ -1,0 +1,74 @@
+---
+name: sync-claude-code-sheet
+description: >-
+  Audit, update, and synchronize the Anthropic Claude Code reference sheet (src/claude-code-sheet.typ) against official Anthropic documentation, CLI commands reference, configuration hierarchy, and release updates. Use whenever verifying Claude Code commands, updating permission rules/hooks, discovering new flags, or ensuring 1-page Typst typesetting compliance.
+---
+
+# Sync Anthropic Claude Code Reference Sheet
+
+This skill guides agents in auditing, validating, and updating the single-page printable reference sheet for **Anthropic Claude Code** located at [`src/claude-code-sheet.typ`](src/claude-code-sheet.typ).
+
+---
+
+## 1. Authoritative Documentation Sources & URLs
+
+When performing a synchronization audit, check the following official Anthropic URLs and resources:
+
+* **Claude Code Cheatsheet & Launch Guide**:
+  `https://support.claude.com/en/articles/14553413-claude-code-cheatsheet`
+* **CLI Commands & Slash Commands Reference**:
+  `https://code.claude.com/docs/en/commands`
+  `https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/commands`
+* **Configuration Hierarchy & Settings**:
+  `https://code.claude.com/docs/en/settings`
+* **Memory Management & Project Architecture (`CLAUDE.md`)**:
+  `https://code.claude.com/docs/en/memory`
+* **Model Context Protocol (MCP) Integration**:
+  `https://modelcontextprotocol.io/`
+
+---
+
+## 2. Audit & Verification Workflow
+
+Follow this step-by-step checklist to ensure accuracy and visual integrity:
+
+### Step 1: Research Current Release Specifications
+1. Use `read_url_content` or `search_web` to inspect the latest updates from the documentation URLs above.
+2. Cross-reference against official release notes to detect:
+   * **Slash Commands & Aliases**: (e.g. `/init`, `/help`, `/clear`, `/compact`, `/plan`, `/review`, `/config`, `/model`, `/permissions`, `/mcp`, `/cost`, `/doctor`, `/bug`, `/resume`, `/status`, `/vim`, `/login`, `/logout`, `/exit`).
+   * **CLI Flags & Terminal Modalities**: (e.g. `claude`, `claude -p`, `claude --model <id>`, `claude --add-dir <path>`, `claude --verbose`, `claude --output-format json`, `claude --allowedTools`, `claude --disallowedTools`, `Tab`, `Shift+Enter`, `Ctrl+C`, `Ctrl+D`).
+   * **Customization Discovery Paths**:
+     * Rules: `CLAUDE.md`, `.claude/rules/*.md` vs. global `~/.claude/CLAUDE.md`, `~/.claude/rules/`
+     * Skills: `.claude/skills/<name>/SKILL.md` vs. global `~/.claude/skills/`
+     * Hooks: `.claude/settings.json` (`hooks`) vs. global `~/.claude/settings.json`
+     * MCP Config: `.claude/mcp.json` vs. global `~/.claude/mcp.json`
+     * Plugins: `.claude/plugins/<name>/` vs. global `~/.claude/plugins/`
+     * JSON Configs: `.claude/settings.local.json` vs. `settings.json` vs. `~/.claude/settings.json`
+   * **Configuration Precedence**: `CLI Flags` $\succ$ `Local (settings.local.json)` $\succ$ `Project (.claude/settings.json)` $\succ$ `User (~/.claude/settings.json)` $\succ$ `Managed Defaults`. Note: `CLAUDE.md` files concatenate root-to-CWD.
+   * **Hooks Event Handlers**: `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` matcher targets and validation contracts.
+   * **Permissions & Security Engine**: `Allow` $\succ$ `Ask` $\succ$ `Deny` precedence, tool matchers (`Bash`, `FileRead`, `FileEdit`, `GlobTool`, `GrepTool`, `MCP`), and MCP JSON-RPC architecture.
+   * **Memory & Project Architecture**: `CLAUDE.md` build/test/style rules, Project memory (`~/.claude/projects/<id>/memory/`), User memory (`~/.claude/memory/`), and `/compact` compaction.
+
+### Step 2: Content Synchronization Rules
+* **Verbatim Accuracy**: Ensure command descriptions match official Anthropic documentation.
+* **Deprecation & Additions**: Remove any retired flags/commands; add newly introduced commands or flags in logical order.
+* **No Unnecessary Numbering**: Section headers must remain clean without numeric prefixes (e.g. `Slash Commands`, `Hooks`).
+
+### Step 3: Typography & Layout Constraints
+* **Single-Page Constraint**: The reference sheet **must fit on exactly 1 page** (US Letter).
+* **Print Styling**: Use monochrome/grayscale luma tones (`luma(235..248)`) for badges/keycaps and high-contrast text for B&W printing.
+* **Grid Balance**: Maintain equal vertical balance between left and right columns.
+
+---
+
+## 3. Compilation & Validation Commands
+
+Always compile and verify single-page layout after any modification:
+
+```bash
+# 1. Compile PDF
+typst compile src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+
+# 2. Verify exact 1-page rendering (ensure only page 1 is produced)
+typst compile --format png --ppi 150 src/claude-code-sheet.typ pdfs/claude-page-check-{p}.png && ls -lh pdfs/claude-page-check* && rm -f pdfs/claude-page-check*
+```

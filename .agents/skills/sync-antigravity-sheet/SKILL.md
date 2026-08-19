@@ -1,0 +1,67 @@
+---
+name: sync-antigravity-sheet
+description: >-
+  Audit, update, and synchronize the Google Antigravity 2.0 reference sheet (src/agy-sheet.typ) against the latest official Google Antigravity documentation, CLI reference, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
+---
+
+# Sync Google Antigravity Reference Sheet
+
+This skill guides agents in auditing, validating, and updating the single-page printable reference sheet for **Google Antigravity 2.0** located at [`src/agy-sheet.typ`](src/agy-sheet.typ).
+
+---
+
+## 1. Authoritative Documentation Sources & URLs
+
+When performing a synchronization audit, check the following official URLs and local references:
+
+* **CLI Reference & Slash Commands**:
+  `https://antigravity.google/docs/cli/reference`
+* **IDE Settings, Sandboxing & Permissions**:
+  `https://antigravity.google/docs/ide/settings/`
+* **Customization Hierarchy, Hooks & Precedence**:
+  `https://antigravity.google/docs/customizations/`
+* **Built-in System Guides**:
+  * `agy-customizations`
+  * `antigravity-guide`
+
+---
+
+## 2. Audit & Verification Workflow
+
+Follow this step-by-step checklist to ensure accuracy and visual integrity:
+
+### Step 1: Research Current Release Specifications
+1. Use `read_url_content` or `search_web` to inspect the latest updates from the documentation URLs above.
+2. Cross-reference against built-in skills to detect:
+   * **New Slash Commands & Aliases**: (e.g. `/goal`, `/schedule`, `/grill-me`, `/learn`, `/fast`, `/planning`, `/tasks`, `/agents`, `/fork`, `/rewind`, `/resume`, `/permissions`, `/statusline`, `/keybindings`, `/usage`, `/exit`).
+   * **CLI Flags & Interaction Modalities**: (e.g. `agy`, `agy -p`, `agy --agent`, `agy --model`, `!cmd`, `@path`, `Tab`, `⌘+→`, `⌘+I`, `⌘+L`, `Esc`).
+   * **Customization Discovery Paths**: Verify workspace (`.agents/`) vs. global (`~/.gemini/config/`) paths for Rules, Skills, Hooks, MCP Config, Plugins, and JSON declarations.
+   * **Lifecycle Event Hooks (`hooks.json`)**: `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` matcher regex and action contracts (`allow`, `deny`, `ask`, `force_ask`, `overwrite`, `injectSteps`, `force_continue`, `continue`).
+   * **IDE Settings & Security Policies**: Scope architecture (Global vs Project), permissions engine (`Deny` $\succ$ `Ask` $\succ$ `Allow`), execution policies (`Request Review`, `Always Proceed`, `Strict Mode`), and terminal sandbox engines (`sandbox-exec`, `nsjail`, `AppContainer`).
+   * **Context Mentions (`@` Mentions)**: `@file`, `@path`, `@conversation`, `@rules`, `@skills`, `@git`, `@diff`, `@terminal`, `@problems`, `@mcp`.
+   * **Workflow Artifacts**: `implementation_plan.md`, `walkthrough.md`, `metadata.json` (Knowledge Items), `transcript.jsonl`, `scratch/`.
+
+### Step 2: Content Synchronization Rules
+* **Verbatim Precision**: Command descriptions and action contracts must match official docs verbatim.
+* **Scope Tagging**: Maintain clear scope indicators (`all`, `cli`, `ide`) for slash commands and mentions.
+* **Deprecation & Additions**: Remove any removed or deprecated flags/commands; add newly introduced features in alphabetical or logical order.
+* **No Unnecessary Numbering**: Keep section titles clean and concise without numeric prefixes (e.g., `Slash Commands`, `Hooks`).
+
+### Step 3: Typography & Layout Constraints
+* **Single-Page Constraint**: The reference sheet **must fit on exactly 1 page** (US Letter).
+* **Print Styling**: Use monochrome/grayscale luma tones (`luma(235..248)`) for badges/keycaps and high-contrast text for B&W printing.
+* **Grid Balance**: Maintain equal vertical balance between left and right columns with full-width sections spanning the bottom.
+
+---
+
+## 3. Compilation & Validation Commands
+
+Always compile and verify single-page layout after any modification:
+
+```bash
+# 1. Compile PDF
+typst compile src/agy-sheet.typ pdfs/agy-sheet.pdf
+
+# 2. Verify exact 1-page rendering (ensure only page 1 is produced)
+typst compile --format png --ppi 150 src/agy-sheet.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+```
