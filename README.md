@@ -1,0 +1,96 @@
+# agentic-slash-cmds
+
+Modern, automated Markdown-to-PDF and Typst typesetting pipeline for developer workflows.
+
+---
+
+## Prerequisites
+
+Ensure both **Typst** and **Pandoc** are installed and available on your system's `PATH`:
+
+```bash
+# macOS (Homebrew)
+brew install typst pandoc
+```
+
+Verify the installation:
+```bash
+typst --version
+pandoc --version
+```
+
+---
+
+## Directory Structure
+
+```text
+.
+├── src/            # Source Typst (.typ) and Markdown (.md) documents
+├── pdfs/           # Generated PDF outputs (ignored by Git)
+├── .agents/skills/ # Custom Agent Skills for automated workflows
+└── README.md
+```
+
+---
+
+## Usage
+
+All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
+
+### 1. Compile a Single Typst Document
+
+To compile [`src/agy-sheet.typ`](./src/agy-sheet.typ) to [`pdfs/agy-sheet.pdf`](./pdfs/):
+
+```bash
+typst compile src/agy-sheet.typ pdfs/agy-sheet.pdf
+```
+
+### 2. Live Preview / Watch Mode
+
+Typst features instant recompilation upon saving changes:
+
+```bash
+typst watch src/agy-sheet.typ pdfs/agy-sheet.pdf
+```
+
+### 3. Compile Markdown via Pandoc with Typst Engine
+
+You can also convert standard Markdown documents directly into PDFs powered by the Typst layout engine:
+
+```bash
+pandoc src/example.md -o pdfs/example.pdf --pdf-engine=typst
+```
+
+Or export Markdown directly to native `.typ` source:
+```bash
+pandoc src/example.md -o src/example.typ
+```
+
+### 4. Compile All Documents in `src/` (Batch)
+
+To compile every `.typ` file in `src/` to `pdfs/`:
+
+```bash
+for file in src/*.typ; do
+  [ -e "$file" ] || continue
+  name=$(basename "$file" .typ)
+  typst compile "$file" "pdfs/${name}.pdf"
+done
+```
+
+---
+
+## Useful Typst Commands
+
+* **List available system and bundled fonts:**
+  ```bash
+  typst fonts
+  ```
+* **Export pages as PNG images:**
+  ```bash
+  typst compile --format png --ppi 300 src/agy-sheet.typ pdfs/agy-sheet-{p}.png
+  ```
+* **Export pages as SVG:**
+  ```bash
+  typst compile --format svg src/agy-sheet.typ pdfs/agy-sheet-{p}.svg
+  ```
