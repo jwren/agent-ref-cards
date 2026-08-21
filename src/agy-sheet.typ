@@ -4,9 +4,9 @@
 )
 #set text(
   font: ("Helvetica Neue", "Arial", "Times New Roman"),
-  size: 5.25pt
+  size: 5.2pt
 )
-#set par(justify: true, leading: 0.25em)
+#set par(justify: true, leading: 0.24em)
 
 #let brand-color = black
 #let header-fill = luma(242)
@@ -27,36 +27,36 @@
   inset: (x: 1.4pt, y: 0.5pt),
   radius: 1.5pt,
   baseline: 0%,
-  text(size: 4.5pt, weight: "bold", k)
+  text(size: 4.4pt, weight: "bold", k)
 )
 
 #let codeblock(c) = box(
   fill: luma(247),
   stroke: 0.3pt + luma(190),
-  inset: (x: 2.2pt, y: 1pt),
+  inset: (x: 2.2pt, y: 0.9pt),
   radius: 1.5pt,
   width: 100%,
-  text(size: 4.3pt, font: ("Courier", "Menlo"), c)
+  text(size: 4.2pt, font: ("Courier", "Menlo"), c)
 )
 
 #align(center)[
-  #text(9.2pt, weight: "bold", fill: brand-color)[Google Antigravity Quick Reference Sheet] \
+  #text(9.0pt, weight: "bold", fill: brand-color)[Google Antigravity Quick Reference Sheet] \
   #v(0.1pt)
-  #text(5.0pt, fill: luma(90))[Google Antigravity 2.0 • August 2026]
+  #text(4.9pt, fill: luma(90))[Google Antigravity 2.0 • August 2026]
 ]
 
-#v(0.8pt)
+#v(0.6pt)
 
 #grid(
   columns: (1.03fr, 0.97fr),
   gutter: 3.5pt,
   [
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Slash Commands]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Slash Commands]
       #v(0.2pt)
       #table(
         columns: (0.95fr, 0.82fr, 0.38fr, 2.65fr),
-        inset: (x: 1.5pt, y: 0.62pt),
+        inset: (x: 1.5pt, y: 0.58pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Command*], [*Aliases*], [*Scope*], [*Official Description & Workflow*]),
@@ -88,11 +88,11 @@
     #v(1.6pt)
 
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[CLI Flags & Interaction Modalities]
+      #text(5.9pt, weight: "bold", fill: brand-color)[CLI Flags & Interaction Modalities]
       #v(0.2pt)
       #table(
         columns: (1fr, 2.15fr),
-        inset: (x: 1.5pt, y: 0.62pt),
+        inset: (x: 1.5pt, y: 0.58pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Flag / Key*], [*Operation & Modality*]),
@@ -115,41 +115,42 @@
     #v(1.6pt)
 
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Custom Agents]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Subagent Lifecycle States & Panel Navigation]
       #v(0.2pt)
-      #text(4.6pt)[Defined in `~/.gemini/config/agents/<name>/agent.md` or `.agents/agents/<name>/agent.md`:]
+      #table(
+        columns: (0.85fr, 2.45fr),
+        inset: (x: 1.5pt, y: 0.52pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Status*], [*State Definition & Behavior*]),
+        [#badge-running], [Active: Executing model turns, invoking tools, or running bash commands.],
+        [#badge-done], [Completed: Task objective achieved, final response returned to parent.],
+        [#badge-error], [Terminal Failure: Unrecoverable exception, tool crash, or loop limit reached.],
+        [#badge-killed], [Terminated: Aborted early by user interaction (#kbd("K")) or parent signal.]
+      )
       #v(0.2pt)
-      #codeblock("---
-name: code-auditor
-description: Specialized static analysis & security auditor
-tools: [run_command, view_file, grep_search]
-model: flash
----
-You are an expert security review subagent. Focus on finding vulnerabilities...")
-    ]
-
-    #v(1.6pt)
-
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Rules]
-      #v(0.2pt)
-      #text(4.6pt)[*Summary*: Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
+      #text(5.4pt, weight: "bold", fill: brand-color)[Agents Panel Keybindings (`/agents`)]
       #v(0.1pt)
-      #text(4.6pt)[*Paths*: Workspace: `.agents/rules/*.md` or `GEMINI.md` • Global: `~/.gemini/config/rules/*.md`]
-      #v(0.2pt)
-      #codeblock("# Code Style & Quality Rules
-- Always run static analysis and unit tests before completing tasks.
-- Keep functions modular and use descriptive variable names.
-- Never hardcode secrets or credentials in source files.")
+      #table(
+        columns: (0.9fr, 2.4fr),
+        inset: (x: 1.5pt, y: 0.5pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Keybinding*], [*Action in Subagents Panel*]),
+        [#kbd("↑") / #kbd("↓")], [Navigate up and down between parallel subagent sessions.],
+        [#kbd("Enter")], [Expand selected subagent to view live stdout/stderr and tool call stream.],
+        [#kbd("A") / #kbd("D")], [Inline Tool Authorization: *Approve* (#kbd("A")) or *Deny* (#kbd("D")) pending tool call.],
+        [#kbd("K")], [Instantly kill the active or selected subagent session process.]
+      )
     ]
   ],
   [
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Context Mentions (`@` Mentions)]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Context Mentions (`@` Mentions)]
       #v(0.2pt)
       #table(
         columns: (1.05fr, 0.42fr, 2.45fr),
-        inset: (x: 1.5pt, y: 0.62pt),
+        inset: (x: 1.5pt, y: 0.58pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Mention*], [*Scope*], [*Injected Context & Modality*]),
@@ -166,80 +167,49 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     #v(1.6pt)
 
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Customization Discovery Paths]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Customization Discovery Paths & Precedence]
       #v(0.2pt)
       #table(
         columns: (0.9fr, 1.35fr, 1.35fr),
-        inset: (x: 1.5pt, y: 0.62pt),
+        inset: (x: 1.5pt, y: 0.58pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
         [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`], [`~/.gemini/config/rules/`],
         [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
+        [*Custom Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
         [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
         [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
         [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
         [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
       )
+      #v(0.2pt)
+      #text(4.4pt)[
+        *Precedence*: Workspace CWD-to-root $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.
+      ]
     ]
 
     #v(1.6pt)
 
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Lifecycle Event Hooks (`hooks.json`)]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Rules]
       #v(0.2pt)
-      #table(
-        columns: (0.85fr, 0.95fr, 1.7fr),
-        inset: (x: 1.5pt, y: 0.58pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
-        [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
-        [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool execution cleanup, lint checks, and auto-formatting diagnostics.],
-        [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or steps before model call (`injectSteps`).],
-        [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
-        [`Stop`], [N/A (flat array)], [Block agent termination if background tasks or tests are pending (`continue`).]
-      )
-    ]
-
-    #v(1.6pt)
-
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Subagent Lifecycle States & Panel Navigation]
-      #v(0.2pt)
-      #table(
-        columns: (0.85fr, 2.45fr),
-        inset: (x: 1.5pt, y: 0.55pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Status*], [*State Definition & Behavior*]),
-        [#badge-running], [Active: Executing model turns, invoking tools, or running bash commands.],
-        [#badge-done], [Completed: Task objective achieved, final response returned to parent.],
-        [#badge-error], [Terminal Failure: Unrecoverable exception, tool crash, or loop limit reached.],
-        [#badge-killed], [Terminated: Aborted early by user interaction (#kbd("K")) or parent signal.]
-      )
-      #v(0.2pt)
-      #text(5.5pt, weight: "bold", fill: brand-color)[Agents Panel Keybindings (`/agents`)]
+      #text(4.5pt)[*Summary*: Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
       #v(0.1pt)
-      #table(
-        columns: (0.9fr, 2.4fr),
-        inset: (x: 1.5pt, y: 0.52pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Keybinding*], [*Action in Subagents Panel*]),
-        [#kbd("↑") / #kbd("↓")], [Navigate up and down between parallel subagent sessions.],
-        [#kbd("Enter")], [Expand selected subagent to view live stdout/stderr and tool call stream.],
-        [#kbd("A") / #kbd("D")], [Inline Tool Authorization: *Approve* (#kbd("A")) or *Deny* (#kbd("D")) pending tool call.],
-        [#kbd("K")], [Instantly kill the active or selected subagent session process.]
-      )
+      #text(4.5pt)[*Paths*: Workspace: `.agents/rules/*.md` or `GEMINI.md` • Global: `~/.gemini/config/rules/*.md`]
+      #v(0.2pt)
+      #codeblock("# Code Style & Quality Rules
+- Always run static analysis and unit tests before completing tasks.
+- Keep functions modular and use descriptive variable names.
+- Never hardcode secrets or credentials in source files.")
     ]
 
     #v(1.6pt)
 
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Skills]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Skills]
       #v(0.2pt)
-      #text(4.6pt)[*Standard Spec (agentskills.io)*: Self-contained capability folders loaded on demand.]
+      #text(4.5pt)[*Standard Spec (agentskills.io)*: Self-contained capability folders loaded on demand.]
       #v(0.2pt)
       #grid(
         columns: (1fr, 1.1fr),
@@ -262,43 +232,87 @@ Use package:test...")
         ]
       )
     ]
-  ]
-)
 
-#v(1.6pt)
+    #v(1.6pt)
 
-#grid(
-  columns: (1fr, 1.65fr),
-  gutter: 3.5pt,
-  [
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Workspace Override Precedence Flow]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Custom Agents]
       #v(0.2pt)
-      #text(4.7pt)[
-        *Precedence Order*: \
-        #box(fill: luma(238), inset: 1.5pt, radius: 1pt)[*1. Workspace CWD* (`.agents/`)] \
-        $succ$ #box(fill: luma(242), inset: 1.5pt, radius: 1pt)[*2. JSON Declarations* (`skills.json`)] \
-        $succ$ #box(fill: luma(246), inset: 1.5pt, radius: 1pt)[*3. Global Config* (`~/.gemini/config/`)] \
-        $succ$ #box(fill: luma(250), inset: 1.5pt, radius: 1pt)[*4. System Defaults*]
-      ]
+      #codeblock("---
+name: code-auditor
+description: Specialized static analysis & security auditor
+tools: [run_command, view_file, grep_search]
+model: flash
+---
+You are an expert security review subagent. Focus on finding vulnerabilities...")
     ]
-  ],
-  [
+
+    #v(1.6pt)
+
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Workflow Artifacts]
+      #text(5.9pt, weight: "bold", fill: brand-color)[Hooks]
       #v(0.2pt)
       #table(
-        columns: (0.9fr, 1.35fr, 1.75fr),
-        inset: (x: 1.5pt, y: 0.6pt),
+        columns: (0.85fr, 0.95fr, 1.7fr),
+        inset: (x: 1.5pt, y: 0.55pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Artifact*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
-        [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component edits, test plans; approved before edits.],
-        [*Walkthrough & Diffs*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report of changes made, test outputs, and diffs.],
-        [*Browser Recordings*], [`<appData>/brain/<id>/*.webp`], [Automated animated WebP recordings of browser subagent sessions.],
-        [*Knowledge Items*], [`<appData>/knowledge/` (`metadata.json`)], [Curated repository snapshots, idioms, patterns, and known gotchas.],
-        [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Full JSONL record (`transcript.jsonl`) of conversation steps & tool calls.]
+        table.header([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
+        [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
+        [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool execution cleanup, lint checks, and auto-formatting diagnostics.],
+        [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or steps before model call (`injectSteps`).],
+        [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
+        [`Stop`], [N/A (flat array)], [Block agent termination if background tasks or tests are pending (`continue`).]
+      )
+    ]
+
+    #v(1.6pt)
+
+    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
+      #text(5.9pt, weight: "bold", fill: brand-color)[MCP (Model Context Protocol)]
+      #v(0.2pt)
+      #text(4.5pt)[*Summary*: Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
+      #v(0.1pt)
+      #text(4.5pt)[*Config*: `.agents/mcp_config.json` (Workspace) • `~/.gemini/config/mcp_config.json` (Global)]
+      #v(0.2pt)
+      #grid(
+        columns: (1.2fr, 0.8fr),
+        gutter: 2pt,
+        [
+          #codeblock("{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]\n    }\n  }\n}")
+        ],
+        [
+          #text(4.3pt)[
+            *Tool Types*: \
+            • *Eager*: Directly registered as native tools (`mcp_<srv>_<tool>`). \
+            • *Lazy*: Dynamic on-demand schema loaded via `call_mcp_tool`.
+          ]
+        ]
       )
     ]
   ]
 )
+
+#v(2.0pt)
+
+#block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+  #text(6.0pt, weight: "bold", fill: brand-color)[Workflow Artifacts]
+  #v(0.3pt)
+  #table(
+    columns: (0.9fr, 1.5fr, 2.2fr),
+    inset: (x: 2.2pt, y: 0.75pt),
+    stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
+    fill: (x, y) => if y == 0 { header-fill } else { none },
+    table.header([*Artifact Item*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
+    [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component modifications, open questions, and test plans; approved before code edits.],
+    [*Walkthrough & Diffs*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing changes made, test outputs, and visual diffs.],
+    [*Browser Recordings*], [`<appData>/brain/<id>/*.webp`], [Automated animated WebP recordings of browser subagent sessions and visual UI flows.],
+    [*Knowledge Items*], [`<appData>/knowledge/` (`metadata.json`)], [Curated repository snapshots, established idioms, architectural patterns, and known gotchas.],
+    [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Full chronological JSONL record (`transcript.jsonl`) of conversation steps, tool calls, and model outputs.],
+    [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Temporary test scripts, dry-run data, and scratchpads generated during tasks.]
+  )
+  #v(0.2pt)
+  #text(4.5pt, fill: luma(80))[
+    *`<appData>` Base Paths*: CLI: `~/.gemini/antigravity-cli/` • IDE: `~/.gemini/antigravity-ide/` • App 2.0: `~/.gemini/antigravity/`
+  ]
+]
