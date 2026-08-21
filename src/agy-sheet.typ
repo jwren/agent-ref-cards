@@ -1,30 +1,30 @@
 #set page(
   paper: "us-letter",
-  margin: (x: 0.45cm, top: 0.4cm, bottom: 0.4cm)
+  margin: (x: 0.42cm, top: 0.35cm, bottom: 0.35cm)
 )
 #set text(
   font: ("Helvetica Neue", "Arial", "Times New Roman"),
-  size: 5.2pt
+  size: 5.15pt
 )
-#set par(justify: true, leading: 0.24em)
+#set par(justify: true, leading: 0.28em)
 
 #let brand-color = black
 #let header-fill = luma(242)
 #let border-color = luma(180)
 
-#let tag-cli = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 1.8pt, y: 0.4pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(20), "cli"))
-#let tag-ide = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 1.8pt, y: 0.4pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(20), "ide"))
-#let tag-all = box(fill: luma(242), stroke: 0.3pt + luma(190), inset: (x: 1.8pt, y: 0.4pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, fill: luma(60), "all"))
+#let tag-cli = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(20), "cli"))
+#let tag-ide = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(20), "ide"))
+#let tag-all = box(fill: luma(242), stroke: 0.3pt + luma(190), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, fill: luma(60), "all"))
 
-#let badge-running = box(fill: luma(235), stroke: 0.4pt + luma(120), inset: (x: 1.8pt, y: 0.4pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(10), "running"))
-#let badge-done = box(fill: luma(244), stroke: 0.3pt + luma(170), inset: (x: 1.8pt, y: 0.4pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(40), "done"))
-#let badge-error = box(fill: luma(225), stroke: 0.5pt + luma(90), inset: (x: 1.8pt, y: 0.4pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(10), "error"))
-#let badge-killed = box(fill: luma(238), stroke: 0.3pt + luma(160), inset: (x: 1.8pt, y: 0.4pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(50), "killed"))
+#let badge-running = box(fill: luma(235), stroke: 0.4pt + luma(120), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(10), "running"))
+#let badge-done = box(fill: luma(244), stroke: 0.3pt + luma(170), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(40), "done"))
+#let badge-error = box(fill: luma(225), stroke: 0.5pt + luma(90), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(10), "error"))
+#let badge-killed = box(fill: luma(238), stroke: 0.3pt + luma(160), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(50), "killed"))
 
 #let kbd(k) = box(
   fill: luma(248),
   stroke: 0.4pt + luma(140),
-  inset: (x: 1.4pt, y: 0.5pt),
+  inset: (x: 1.6pt, y: 0.7pt),
   radius: 1.5pt,
   baseline: 0%,
   text(size: 4.4pt, weight: "bold", k)
@@ -33,30 +33,30 @@
 #let codeblock(c) = box(
   fill: luma(247),
   stroke: 0.3pt + luma(190),
-  inset: (x: 2.2pt, y: 0.9pt),
+  inset: (x: 2.5pt, y: 1.4pt),
   radius: 1.5pt,
   width: 100%,
   text(size: 4.2pt, font: ("Courier", "Menlo"), c)
 )
 
 #align(center)[
-  #text(9.0pt, weight: "bold", fill: brand-color)[Google Antigravity Quick Reference Sheet] \
+  #text(9.2pt, weight: "bold", fill: brand-color)[Google Antigravity Quick Reference Sheet] \
   #v(0.1pt)
   #text(4.9pt, fill: luma(90))[Google Antigravity 2.0 • August 2026]
 ]
 
-#v(0.6pt)
+#v(0.8pt)
 
 #grid(
   columns: (1.03fr, 0.97fr),
-  gutter: 3.5pt,
+  gutter: 4pt,
   [
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Slash Commands]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Slash Commands]
+      #v(0.3pt)
       #table(
         columns: (0.95fr, 0.82fr, 0.38fr, 2.65fr),
-        inset: (x: 1.5pt, y: 0.58pt),
+        inset: (x: 2.0pt, y: 0.95pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Command*], [*Aliases*], [*Scope*], [*Official Description & Workflow*]),
@@ -85,14 +85,14 @@
       )
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[CLI Flags & Interaction Modalities]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[CLI Flags & Interaction Modalities]
+      #v(0.3pt)
       #table(
         columns: (1fr, 2.15fr),
-        inset: (x: 1.5pt, y: 0.58pt),
+        inset: (x: 2.0pt, y: 0.95pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Flag / Key*], [*Operation & Modality*]),
@@ -112,14 +112,14 @@
       )
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Subagent Lifecycle States & Panel Navigation]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Subagent Lifecycle States & Panel Navigation]
+      #v(0.3pt)
       #table(
         columns: (0.85fr, 2.45fr),
-        inset: (x: 1.5pt, y: 0.52pt),
+        inset: (x: 2.0pt, y: 0.9pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Status*], [*State Definition & Behavior*]),
@@ -128,12 +128,12 @@
         [#badge-error], [Terminal Failure: Unrecoverable exception, tool crash, or loop limit reached.],
         [#badge-killed], [Terminated: Aborted early by user interaction (#kbd("K")) or parent signal.]
       )
+      #v(0.4pt)
+      #text(5.5pt, weight: "bold", fill: brand-color)[Agents Panel Keybindings (`/agents`)]
       #v(0.2pt)
-      #text(5.4pt, weight: "bold", fill: brand-color)[Agents Panel Keybindings (`/agents`)]
-      #v(0.1pt)
       #table(
         columns: (0.9fr, 2.4fr),
-        inset: (x: 1.5pt, y: 0.5pt),
+        inset: (x: 2.0pt, y: 0.85pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Keybinding*], [*Action in Subagents Panel*]),
@@ -144,14 +144,14 @@
       )
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[IDE]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[IDE]
+      #v(0.3pt)
       #table(
         columns: (1.15fr, 1.85fr),
-        inset: (x: 1.5pt, y: 0.52pt),
+        inset: (x: 2.0pt, y: 0.85pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Shortcut (macOS / Windows)*], [*Action & Workspace View*]),
@@ -169,12 +169,12 @@
     ]
   ],
   [
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Context Mentions (`@` Mentions)]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Context Mentions (`@` Mentions)]
+      #v(0.3pt)
       #table(
         columns: (1.05fr, 0.42fr, 2.45fr),
-        inset: (x: 1.5pt, y: 0.58pt),
+        inset: (x: 2.0pt, y: 0.95pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Mention*], [*Scope*], [*Injected Context & Modality*]),
@@ -188,14 +188,14 @@
       )
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Customization Discovery Paths & Precedence]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Customization Discovery Paths & Precedence]
+      #v(0.3pt)
       #table(
         columns: (0.9fr, 1.35fr, 1.35fr),
-        inset: (x: 1.5pt, y: 0.58pt),
+        inset: (x: 2.0pt, y: 0.9pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
@@ -207,37 +207,37 @@
         [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
         [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
       )
-      #v(0.2pt)
-      #text(4.4pt)[
+      #v(0.3pt)
+      #text(4.5pt)[
         *Precedence*: Workspace CWD-to-root $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.
       ]
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Rules]
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Rules]
+      #v(0.3pt)
+      #text(4.6pt)[*Summary*: Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
       #v(0.2pt)
-      #text(4.5pt)[*Summary*: Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
-      #v(0.1pt)
-      #text(4.5pt)[*Paths*: Workspace: `.agents/rules/*.md` or `GEMINI.md` • Global: `~/.gemini/config/rules/*.md`]
-      #v(0.2pt)
+      #text(4.6pt)[*Paths*: Workspace: `.agents/rules/*.md` or `GEMINI.md` • Global: `~/.gemini/config/rules/*.md`]
+      #v(0.3pt)
       #codeblock("# Code Style & Quality Rules
 - Always run static analysis and unit tests before completing tasks.
 - Keep functions modular and use descriptive variable names.
 - Never hardcode secrets or credentials in source files.")
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Skills]
-      #v(0.2pt)
-      #text(4.5pt)[*Standard Spec (agentskills.io)*: Self-contained capability folders loaded on demand.]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Skills]
+      #v(0.3pt)
+      #text(4.6pt)[*Standard Spec (agentskills.io)*: Self-contained capability folders loaded on demand.]
+      #v(0.3pt)
       #grid(
         columns: (1fr, 1.1fr),
-        gutter: 2pt,
+        gutter: 2.5pt,
         [
           #codeblock("skill-name/
 ├── SKILL.md (spec)
@@ -257,11 +257,11 @@ Use package:test...")
       )
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Custom Agents]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Custom Agents]
+      #v(0.3pt)
       #codeblock("---
 name: code-auditor
 description: Specialized static analysis & security auditor
@@ -271,14 +271,14 @@ model: flash
 You are an expert security review subagent. Focus on finding vulnerabilities...")
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[Hooks]
-      #v(0.2pt)
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Hooks]
+      #v(0.3pt)
       #table(
         columns: (0.85fr, 0.95fr, 1.7fr),
-        inset: (x: 1.5pt, y: 0.55pt),
+        inset: (x: 2.0pt, y: 0.85pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
@@ -290,23 +290,23 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
       )
     ]
 
-    #v(1.6pt)
+    #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
-      #text(5.9pt, weight: "bold", fill: brand-color)[MCP (Model Context Protocol)]
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[MCP (Model Context Protocol)]
+      #v(0.3pt)
+      #text(4.6pt)[*Summary*: Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
       #v(0.2pt)
-      #text(4.5pt)[*Summary*: Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
-      #v(0.1pt)
-      #text(4.5pt)[*Config*: `.agents/mcp_config.json` (Workspace) • `~/.gemini/config/mcp_config.json` (Global)]
-      #v(0.2pt)
+      #text(4.6pt)[*Config*: `.agents/mcp_config.json` (Workspace) • `~/.gemini/config/mcp_config.json` (Global)]
+      #v(0.3pt)
       #grid(
         columns: (1.2fr, 0.8fr),
-        gutter: 2pt,
+        gutter: 2.5pt,
         [
           #codeblock("{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]\n    }\n  }\n}")
         ],
         [
-          #text(4.3pt)[
+          #text(4.4pt)[
             *Tool Types*: \
             • *Eager*: Directly registered as native tools (`mcp_<srv>_<tool>`). \
             • *Lazy*: Dynamic on-demand schema loaded via `call_mcp_tool`.
@@ -317,14 +317,14 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
   ]
 )
 
-#v(2.0pt)
+#v(2.2pt)
 
-#block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+#block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
   #text(6.0pt, weight: "bold", fill: brand-color)[Workflow Artifacts]
   #v(0.3pt)
   #table(
     columns: (0.9fr, 1.5fr, 2.2fr),
-    inset: (x: 2.2pt, y: 0.75pt),
+    inset: (x: 2.5pt, y: 1.05pt),
     stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
     fill: (x, y) => if y == 0 { header-fill } else { none },
     table.header([*Artifact Item*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
@@ -335,8 +335,8 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Full chronological JSONL record (`transcript.jsonl`) of conversation steps, tool calls, and model outputs.],
     [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Temporary test scripts, dry-run data, and scratchpads generated during tasks.]
   )
-  #v(0.2pt)
-  #text(4.5pt, fill: luma(80))[
+  #v(0.3pt)
+  #text(4.6pt, fill: luma(80))[
     *`<appData>` Base Paths*: CLI: `~/.gemini/antigravity-cli/` • IDE: `~/.gemini/antigravity-ide/` • App 2.0: `~/.gemini/antigravity/`
   ]
 ]
