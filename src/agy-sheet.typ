@@ -143,6 +143,30 @@
         [#kbd("K")], [Instantly kill the active or selected subagent session process.]
       )
     ]
+
+    #v(1.6pt)
+
+    #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
+      #text(5.9pt, weight: "bold", fill: brand-color)[IDE]
+      #v(0.2pt)
+      #table(
+        columns: (1.15fr, 1.85fr),
+        inset: (x: 1.5pt, y: 0.52pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Shortcut (macOS / Windows)*], [*Action & Workspace View*]),
+        [#kbd("⌘") + #kbd("Shift") + #kbd("P") / #kbd("Ctrl") + #kbd("Shift") + #kbd("P")], [*Command Palette*: Search commands, settings, & actions.],
+        [#kbd("⌘") + #kbd("P") / #kbd("Ctrl") + #kbd("P")], [*Quick Open*: Search and jump to files by name.],
+        [#kbd("⌘") + #kbd("L") / #kbd("Ctrl") + #kbd("L")], [*Sidebar Chat*: Open collaborative pair-programming pane.],
+        [#kbd("⌘") + #kbd("Shift") + #kbd("L") / #kbd("Ctrl") + #kbd("Shift") + #kbd("L")], [*New Chat*: Clear and start a fresh conversation session.],
+        [#kbd("⌘") + #kbd("I") / #kbd("Ctrl") + #kbd("I")], [*Inline Agent*: Refactor or generate code in-place.],
+        [#kbd("⌘") + #kbd("Shift") + #kbd("E") / #kbd("Ctrl") + #kbd("Shift") + #kbd("E")], [*Explorer*: Project files, workspace tree, & outline.],
+        [#kbd("⌘") + #kbd("Shift") + #kbd("F") / #kbd("Ctrl") + #kbd("Shift") + #kbd("F")], [*Code Search*: Global text & regex workspace search.],
+        [#kbd("⌘") + #kbd("Shift") + #kbd("G") / #kbd("Ctrl") + #kbd("Shift") + #kbd("G")], [*Source Control*: Git status, diffs, stage, & commit.],
+        [#kbd("⌘") + #kbd("Shift") + #kbd("X") / #kbd("Ctrl") + #kbd("Shift") + #kbd("X")], [*Extensions*: Manage IDE extensions & language packs.],
+        [#kbd("⌘") + #kbd("J") / #kbd("Ctrl") + #kbd("J")], [*Panel*: Toggle bottom panel (Terminal, Output, Problems).]
+      )
+    ]
   ],
   [
     #block(stroke: border-color, inset: 2.4pt, radius: 2pt, width: 100%)[
