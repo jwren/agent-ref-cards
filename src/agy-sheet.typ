@@ -250,8 +250,6 @@
       #text(6.0pt, weight: "bold", fill: brand-color)[Rules]
       #v(0.3pt)
       #text(4.6pt)[Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
-      #v(0.2pt)
-      #text(4.6pt)[Workspace: `.agents/rules/*.md` or `GEMINI.md` • Global: `~/.gemini/config/rules/*.md`]
       #v(0.3pt)
       #codeblock("# Code Style & Quality Rules
 - Always run static analysis and unit tests before completing tasks.
@@ -266,7 +264,7 @@
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
       #text(6.0pt, weight: "bold", fill: brand-color)[Skills]
       #v(0.3pt)
-      #text(4.6pt)[*Standard Spec (agentskills.io)*: On-demand capabilities; auto-discovered or triggered via `/<skill-name>`.]
+      #text(4.6pt)[On-demand specialized procedural capabilities; auto-discovered or triggered via `/<skill-name>`.]
       #v(0.3pt)
       #grid(
         columns: (1fr, 1.1fr),
@@ -288,12 +286,16 @@ description: Run tests
 Use package:test...")
         ]
       )
+      #v(0.2pt)
+      #text(4.4pt)[*Precedence*: Workspace (`.agents/skills/`) $succ$ Declared (`skills.json`) $succ$ Global (`~/.gemini/config/skills/`) $succ$ Built-in Defaults.]
     ]
 
     #v(1.8pt)
 
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
       #text(6.0pt, weight: "bold", fill: brand-color)[Custom Agents]
+      #v(0.3pt)
+      #text(4.6pt)[Specialized subagents tailored for domain workflows, distinct system prompts, and tool permissions.]
       #v(0.3pt)
       #codeblock("---
 name: code-auditor
@@ -302,12 +304,16 @@ tools: [run_command, view_file, grep_search]
 model: flash
 ---
 You are an expert security review subagent. Focus on finding vulnerabilities...")
+      #v(0.2pt)
+      #text(4.4pt)[*Precedence*: Workspace (`.agents/agents/`) $succ$ Global (`~/.gemini/config/agents/`).]
     ]
 
     #v(1.8pt)
 
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
       #text(6.0pt, weight: "bold", fill: brand-color)[Hooks]
+      #v(0.3pt)
+      #text(4.6pt)[Deterministic lifecycle event triggers to intercept tool executions, inject context, or enforce quality gates.]
       #v(0.3pt)
       #table(
         columns: (0.85fr, 0.95fr, 1.7fr),
@@ -321,6 +327,8 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
         [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
         [`Stop`], [N/A (flat array)], [Block agent termination if background tasks or tests are pending (`continue`).]
       )
+      #v(0.2pt)
+      #text(4.4pt)[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`).]
     ]
 
     #v(1.8pt)
@@ -328,9 +336,7 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
       #text(6.0pt, weight: "bold", fill: brand-color)[MCP (Model Context Protocol)]
       #v(0.3pt)
-      #text(4.6pt)[*Summary*: Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
-      #v(0.2pt)
-      #text(4.6pt)[*Config*: `.agents/mcp_config.json` (Workspace) • `~/.gemini/config/mcp_config.json` (Global)]
+      #text(4.6pt)[Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
       #v(0.3pt)
       #grid(
         columns: (1.2fr, 0.8fr),
@@ -346,6 +352,8 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
           ]
         ]
       )
+      #v(0.2pt)
+      #text(4.4pt)[*Precedence*: Workspace (`.agents/mcp_config.json`) $succ$ Global (`~/.gemini/config/mcp_config.json`).]
     ]
   ]
 )
