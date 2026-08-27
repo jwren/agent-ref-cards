@@ -176,6 +176,28 @@
         [#kbd("⌘") + #kbd("J") / #kbd("Ctrl") + #kbd("J")], [*Panel*: Toggle bottom panel (Terminal, Output, Problems).]
       )
     ]
+
+    #v(1.8pt)
+
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Security Policies & Execution Modes]
+      #v(0.3pt)
+      #table(
+        columns: (1.05fr, 2.35fr),
+        inset: (x: 2.0pt, y: 0.85pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Execution Policy*], [*Behavior & Approval Gates*]),
+        [`always-proceed`], [Executes terminal commands & tool calls automatically without confirmation prompts.],
+        [`request-review`], [Prompts for user review on state-modifying bash commands, tool calls, and scripts.],
+        [`strict`], [Requires explicit user confirmation for every file read/write, bash command, and tool call.],
+        [`proceed-in-sandbox`], [Auto-executes commands within a restricted OS kernel sandbox container.]
+      )
+      #v(0.2pt)
+      #text(4.4pt)[
+        *Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Scopes*: Workspace root, Non-workspace files (`ask`), Network (`allow`/`deny`).
+      ]
+    ]
   ],
   [
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
@@ -227,14 +249,16 @@
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
       #text(6.0pt, weight: "bold", fill: brand-color)[Rules]
       #v(0.3pt)
-      #text(4.6pt)[*Summary*: Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
+      #text(4.6pt)[Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
       #v(0.2pt)
-      #text(4.6pt)[*Paths*: Workspace: `.agents/rules/*.md` or `GEMINI.md` • Global: `~/.gemini/config/rules/*.md`]
+      #text(4.6pt)[Workspace: `.agents/rules/*.md` or `GEMINI.md` • Global: `~/.gemini/config/rules/*.md`]
       #v(0.3pt)
       #codeblock("# Code Style & Quality Rules
 - Always run static analysis and unit tests before completing tasks.
 - Keep functions modular and use descriptive variable names.
 - Never hardcode secrets or credentials in source files.")
+      #v(0.2pt)
+      #text(4.4pt)[*Precedence*: Subdirectory $succ$ Workspace (`.agents/rules/`, `GEMINI.md`) $succ$ Global `~/.gemini/config/rules/` • Deduplicated.]
     ]
 
     #v(1.8pt)
@@ -322,28 +346,6 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
           ]
         ]
       )
-    ]
-
-    #v(1.8pt)
-
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Security Policies & Execution Modes]
-      #v(0.3pt)
-      #table(
-        columns: (1.05fr, 2.35fr),
-        inset: (x: 2.0pt, y: 0.85pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Execution Policy*], [*Behavior & Approval Gates*]),
-        [`always-proceed`], [Executes terminal commands & tool calls automatically without confirmation prompts.],
-        [`request-review`], [Prompts for user review on state-modifying bash commands, tool calls, and scripts.],
-        [`strict`], [Requires explicit user confirmation for every file read/write, bash command, and tool call.],
-        [`proceed-in-sandbox`], [Auto-executes commands within a restricted OS kernel sandbox container.]
-      )
-      #v(0.2pt)
-      #text(4.4pt)[
-        *Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Scopes*: Workspace root, Non-workspace files (`ask`), Network (`allow`/`deny`).
-      ]
     ]
   ]
 )
