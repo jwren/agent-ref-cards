@@ -267,23 +267,23 @@
       #text(4.6pt)[On-demand specialized procedural capabilities; auto-discovered or triggered via `/<skill-name>`.]
       #v(0.3pt)
       #grid(
-        columns: (1fr, 1.1fr),
+        columns: (1.22fr, 0.88fr),
         gutter: 2.5pt,
         [
           #codeblock("skill-name/
 ├── SKILL.md (spec)
-├── scripts/ (tools)
-├── references/ (docs)
-├── examples/ (samples)
-└── resources/ (data)")
+├── scripts/ (tools, optional)
+├── references/ (docs, optional)
+├── examples/ (samples, optional)
+└── resources/ (data, optional)")
         ],
         [
           #codeblock("---
-name: dart-test
-description: Run tests
+name: technical-doc
+description: Write docs
 ---
 # Instructions
-Use package:test...")
+Follow style guide...")
         ]
       )
       #v(0.2pt)
