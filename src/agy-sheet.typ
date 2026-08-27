@@ -323,6 +323,28 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
         ]
       )
     ]
+
+    #v(1.8pt)
+
+    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
+      #text(6.0pt, weight: "bold", fill: brand-color)[Security Policies & Execution Modes]
+      #v(0.3pt)
+      #table(
+        columns: (1.05fr, 2.35fr),
+        inset: (x: 2.0pt, y: 0.85pt),
+        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
+        fill: (x, y) => if y == 0 { header-fill } else { none },
+        table.header([*Execution Policy*], [*Behavior & Approval Gates*]),
+        [`always-proceed`], [Executes terminal commands & tool calls automatically without confirmation prompts.],
+        [`request-review`], [Prompts for user review on state-modifying bash commands, tool calls, and scripts.],
+        [`strict`], [Requires explicit user confirmation for every file read/write, bash command, and tool call.],
+        [`proceed-in-sandbox`], [Auto-executes commands within a restricted OS kernel sandbox container.]
+      )
+      #v(0.2pt)
+      #text(4.4pt)[
+        *Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Scopes*: Workspace root, Non-workspace files (`ask`), Network (`allow`/`deny`).
+      ]
+    ]
   ]
 )
 
