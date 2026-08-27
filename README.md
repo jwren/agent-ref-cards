@@ -25,6 +25,8 @@ pandoc --version
 
 ```text
 .
+├── assets/         # Project assets (fonts, icons, etc.)
+│   └── fonts/      # Bundled font families (Roboto, Roboto Mono, Inter, Open Sans)
 ├── src/            # Source Typst (.typ) and Markdown (.md) documents
 ├── pdfs/           # Generated PDF outputs (ignored by Git)
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
@@ -41,11 +43,11 @@ All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
 * **Antigravity Quick Reference Sheet**:
   ```bash
-  typst compile src/agy-sheet.typ pdfs/agy-sheet.pdf
+  typst compile --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
   ```
 * **Claude Code Quick Reference Sheet**:
   ```bash
-  typst compile src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+  typst compile --font-path assets/fonts src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
   ```
 
 ### 2. Live Preview / Watch Mode
@@ -53,9 +55,9 @@ All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 Typst features instant recompilation upon saving changes:
 
 ```bash
-typst watch src/agy-sheet.typ pdfs/agy-sheet.pdf
+typst watch --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
 # or
-typst watch src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+typst watch --font-path assets/fonts src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
 ```
 
 ### 3. Compile Markdown via Pandoc with Typst Engine
@@ -79,7 +81,7 @@ To compile every `.typ` file in `src/` to `pdfs/`:
 for file in src/*.typ; do
   [ -e "$file" ] || continue
   name=$(basename "$file" .typ)
-  typst compile "$file" "pdfs/${name}.pdf"
+  typst compile --font-path assets/fonts "$file" "pdfs/${name}.pdf"
 done
 ```
 
@@ -87,15 +89,15 @@ done
 
 ## Useful Typst Commands
 
-* **List available system and bundled fonts:**
+* **List available fonts (including local project fonts):**
   ```bash
-  typst fonts
+  typst fonts --font-path assets/fonts
   ```
 * **Export pages as PNG images:**
   ```bash
-  typst compile --format png --ppi 300 src/agy-sheet.typ pdfs/agy-sheet-{p}.png
+  typst compile --font-path assets/fonts --format png --ppi 300 src/agy-sheet.typ pdfs/agy-sheet-{p}.png
   ```
 * **Export pages as SVG:**
   ```bash
-  typst compile --format svg src/agy-sheet.typ pdfs/agy-sheet-{p}.svg
+  typst compile --font-path assets/fonts --format svg src/agy-sheet.typ pdfs/agy-sheet-{p}.svg
   ```
