@@ -58,12 +58,12 @@ Follow this step-by-step checklist to ensure accuracy and visual integrity:
 
 ## 3. Compilation & Validation Commands
 
-Always compile and verify single-page layout after any modification:
+Always compile and verify single-page layout after any modification using the local Google font assets:
 
 ```bash
-# 1. Compile PDF
-typst compile src/agy-sheet.typ pdfs/agy-sheet.pdf
+# 1. Compile PDF with local font assets
+typst compile --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
 
 # 2. Verify exact 1-page rendering (ensure only page 1 is produced)
-typst compile --format png --ppi 150 src/agy-sheet.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+typst compile --font-path assets/fonts --format png --ppi 150 src/agy-sheet.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
 ```

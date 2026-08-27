@@ -3,7 +3,7 @@
   margin: (x: 0.42cm, top: 0.35cm, bottom: 0.35cm)
 )
 #set text(
-  font: ("Helvetica Neue", "Arial", "Times New Roman"),
+  font: ("Roboto", "Helvetica Neue", "Arial"),
   size: 5.15pt
 )
 #set par(justify: true, leading: 0.28em)
@@ -36,7 +36,7 @@
   inset: (x: 2.5pt, y: 1.4pt),
   radius: 1.5pt,
   width: 100%,
-  text(size: 4.2pt, font: ("Courier", "Menlo"), c)
+  text(size: 4.2pt, font: ("Roboto Mono", "Menlo", "Courier"), c)
 )
 
 #align(center)[
