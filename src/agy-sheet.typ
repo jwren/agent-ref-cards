@@ -55,8 +55,8 @@
       #text(6.0pt, weight: "bold", fill: brand-color)[Slash Commands]
       #v(0.3pt)
       #table(
-        columns: (0.95fr, 0.82fr, 0.38fr, 2.65fr),
-        inset: (x: 2.0pt, y: 0.95pt),
+        columns: (0.98fr, 0.78fr, 0.36fr, 2.68fr),
+        inset: (x: 1.9pt, y: 0.72pt),
         stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
         fill: (x, y) => if y == 0 { header-fill } else { none },
         table.header([*Command*], [*Aliases*], [*Scope*], [*Official Description & Workflow*]),
@@ -64,24 +64,33 @@
         [`/schedule`], [---], tag-all, [Sets up a recurring instruction or a one-time timer.],
         [`/grill-me`], [---], tag-all, [Aligns on a plan through an interactive interview to resolve design decisions.],
         [`/learn`], [---], tag-all, [Analyzes user corrections or workflows and persists them as reusable skills.],
-        [`/fast`], [---], tag-all, [Executes tasks directly; ideal for simple, quick requests.],
-        [`/planning`], [---], tag-all, [Enables the agent to create a plan before execution; best for complex tasks.],
-        [`/clear`], [`/new`, `/reset`], tag-all, [Clears the current conversation and starts a fresh session.],
-        [`/help`], [`?`], tag-all, [Opens the help panel showing all available commands and shortcuts.],
-        [`/skills`], [---], tag-all, [Lists all available project-scoped and global agent skills.],
-        [`/agents`], [---], tag-all, [Opens the Agent Manager to monitor or switch background subagents.],
-        [`/tasks`], [---], tag-all, [Displays currently running background tasks.],
-        [`/hooks`], [---], tag-all, [Inspects and browses active lifecycle script hooks in the session.],
+        [`/owl`], [---], tag-all, [Deep reasoning, strategic planning, multiple perspectives & verification.],
         [`/add-dir`], [---], tag-cli, [Adds an external directory path to the active workspace context.],
-        [`/config`], [`/settings`], tag-all, [Opens interactive settings overlay for workspace behavior, editor, permissions.],
-        [`/fork`], [`/branch`], tag-cli, [Creates a duplicate, parallel session from current point to test approaches.],
-        [`/rewind`], [`/undo`], tag-cli, [Rolls back conversation history to a previous stable state.],
-        [`/resume`], [`-c`, `/switch`], tag-cli, [Lists and allows you to resume previous conversation logs from cache.],
+        [`/agents`], [---], tag-cli, [Opens the Agent Manager to monitor or switch background subagents.],
+        [`/artifact`], [---], tag-cli, [Opens the interactive Artifact Review panel.],
+        [`/btw <q>`], [---], tag-cli, [Asks a side question in the background without interrupting conversation.],
+        [`/clear`], [`/new`], tag-cli, [Clears the terminal screen and resets active conversation contexts.],
+        [`/config`], [`/settings`], tag-cli, [Opens interactive settings overlay for workspace behavior, editor, permissions.],
+        [`/context`], [---], tag-cli, [Opens the context token usage and window visualization panel.],
+        [`/copy`], [---], tag-cli, [Copies the last agent response to the system clipboard.],
+        [`/credits`], [`/usage`, `/quota`], tag-cli, [Displays model quotas and AI credit usage.],
+        [`/diff`], [---], tag-cli, [Opens interactive diff viewer to inspect turns, file changes, and commits.],
+        [`/exit`], [`/quit`], tag-cli, [Terminates the active CLI session.],
+        [`/fast`], [---], tag-cli, [Executes tasks directly (bypasses planning); ideal for simple, quick requests.],
+        [`/fork`], [`/branch`], tag-cli, [Clones current conversation thread into a new parallel session.],
+        [`/help`], [---], tag-cli, [Opens the help panel showing commands and shortcuts in the CLI.],
+        [`/hooks`], [---], tag-cli, [Inspects and browses active lifecycle script hooks in the session.],
+        [`/keybindings`], [---], tag-cli, [Opens interactive keyboard shortcut editor.],
+        [`/mcp`], [---], tag-cli, [Opens the Model Context Protocol (MCP) server manager.],
+        [`/model`], [---], tag-cli, [Selects active reasoning model backend (persists across sessions).],
         [`/permissions`], [---], tag-cli, [Manages fine-grained read/write authorization rules for tools and paths.],
+        [`/planning`], [---], tag-cli, [Enables multi-turn plan generation mode for complex tasks.],
+        [`/resume`], [`/switch`], tag-cli, [Opens conversation picker overlay to select and load previous threads.],
+        [`/rewind`], [`/undo`], tag-cli, [Rolls back conversation history to a previous message.],
+        [`/skills`], [---], tag-cli, [Lists all available project-scoped and global agent skills.],
         [`/statusline`], [---], tag-cli, [Toggles or configures the real-time CLI diagnostic status line.],
-        [`/keybindings`], [---], tag-cli, [Allows you to view or configure custom keyboard shortcuts.],
-        [`/usage`], [---], tag-cli, [Displays model quotas and AI credit usage.],
-        [`/exit`], [`/quit`], tag-cli, [Terminates the active CLI session.]
+        [`/tasks`], [---], tag-cli, [Displays currently running background shell tasks and logs.],
+        [`/voice`], [`/record`], tag-cli, [Dictates a prompt using your microphone.]
       )
     ]
 
@@ -180,7 +189,7 @@
         table.header([*Mention*], [*Scope*], [*Injected Context & Modality*]),
         [`@file` / `@path`], tag-all, [Attaches targeted source file content or folder directory trees.],
         [`@conversation`], tag-all, [References transcripts from previous chat sessions by ID/name.],
-        [`@rules` / `@skills`], tag-all, [Explicitly activates or pins customization instructions/skills.],
+        [`@rules`], tag-all, [Explicitly attaches project-scoped or global behavioral instruction rules.],
         [`@git` / `@diff`], tag-ide, [Injects uncommitted working changes, branch status, or commit history.],
         [`@terminal`], tag-ide, [Pulls active terminal buffer logs or command execution history.],
         [`@problems`], tag-ide, [Feeds current compiler, lint errors, and diagnostic messages.],
@@ -233,7 +242,7 @@
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
       #text(6.0pt, weight: "bold", fill: brand-color)[Skills]
       #v(0.3pt)
-      #text(4.6pt)[*Standard Spec (agentskills.io)*: Self-contained capability folders loaded on demand.]
+      #text(4.6pt)[*Standard Spec (agentskills.io)*: On-demand capabilities; auto-discovered or triggered via `/<skill-name>`.]
       #v(0.3pt)
       #grid(
         columns: (1fr, 1.1fr),

@@ -33,17 +33,19 @@ Follow this step-by-step checklist to ensure accuracy and visual integrity:
 ### Step 1: Research Current Release Specifications
 1. Use `read_url_content` or `search_web` to inspect the latest updates from the documentation URLs above.
 2. Cross-reference against built-in skills to detect:
-   * **New Slash Commands & Aliases**: (e.g. `/goal`, `/schedule`, `/grill-me`, `/learn`, `/fast`, `/planning`, `/tasks`, `/agents`, `/fork`, `/rewind`, `/resume`, `/permissions`, `/statusline`, `/keybindings`, `/usage`, `/exit`).
-   * **CLI Flags & Interaction Modalities**: (e.g. `agy`, `agy -p`, `agy --agent`, `agy --model`, `!cmd`, `@path`, `Tab`, `⌘+→`, `⌘+I`, `⌘+L`, `Esc`).
+   * **Slash Commands & Scopes**:
+     - **All Surfaces (`all`)**: Collaborative chat & agent workflow slash commands (`/goal`, `/schedule`, `/grill-me`, `/learn`, `/owl`).
+     - **CLI TUI Specific (`cli`)**: Terminal interactive commands (`/add-dir`, `/agents`, `/artifact`, `/btw`, `/clear`, `/config`, `/context`, `/copy`, `/credits`, `/diff`, `/exit`, `/fast`, `/feedback`, `/fork`, `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model`, `/open`, `/permissions`, `/planning`, `/rename`, `/resume`, `/rewind`, `/skills`, `/statusline`, `/tasks`, `/title`, `/usage`, `/voice`).
+   * **CLI Flags & Interaction Modalities**: (e.g. `agy`, `agy -p`, `agy -c`, `agy --agent`, `agy --model`, `agy --sandbox`, `!cmd`, `@path`, `Tab`, `⌘+→`, `⌘+I`, `⌘+L`, `Esc`).
    * **Customization Discovery Paths**: Verify workspace (`.agents/`) vs. global (`~/.gemini/config/`) paths for Rules, Skills, Hooks, MCP Config, Plugins, and JSON declarations.
    * **Lifecycle Event Hooks (`hooks.json`)**: `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` matcher regex and action contracts (`allow`, `deny`, `ask`, `force_ask`, `overwrite`, `injectSteps`, `force_continue`, `continue`).
    * **IDE Settings & Security Policies**: Scope architecture (Global vs Project), permissions engine (`Deny` $\succ$ `Ask` $\succ$ `Allow`), execution policies (`Request Review`, `Always Proceed`, `Strict Mode`), and terminal sandbox engines (`sandbox-exec`, `nsjail`, `AppContainer`).
-   * **Context Mentions (`@` Mentions)**: `@file`, `@path`, `@conversation`, `@rules`, `@skills`, `@git`, `@diff`, `@terminal`, `@problems`, `@mcp`.
+   * **Context Mentions (`@` Mentions)**: `@file`, `@path`, `@conversation`, `@rules`, `@git`, `@diff`, `@terminal`, `@problems`, `@mcp` (note: skills are activated via `/` or auto-discovered, not `@`).
    * **Workflow Artifacts**: `implementation_plan.md`, `walkthrough.md`, `metadata.json` (Knowledge Items), `transcript.jsonl`, `scratch/`.
 
 ### Step 2: Content Synchronization Rules
 * **Verbatim Precision**: Command descriptions and action contracts must match official docs verbatim.
-* **Scope Tagging**: Maintain clear scope indicators (`all`, `cli`, `ide`) for slash commands and mentions.
+* **Scope Tagging**: Maintain clear scope indicators (`all`, `cli`, `ide`) for slash commands and mentions. Clarify that commands like `/help` and `/btw` are CLI-scoped (`cli`) while agent workflows like `/goal`, `/schedule`, `/grill-me`, `/learn`, `/owl` are universal (`all`).
 * **Deprecation & Additions**: Remove any removed or deprecated flags/commands; add newly introduced features in alphabetical or logical order.
 * **No Unnecessary Numbering**: Keep section titles clean and concise without numeric prefixes (e.g., `Slash Commands`, `Hooks`).
 
