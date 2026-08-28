@@ -156,7 +156,7 @@
     #v(1.8pt)
 
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[IDE]
+      #text(6.0pt, weight: "bold", fill: brand-color)[IDE Shortcuts]
       #v(0.3pt)
       #table(
         columns: (1.15fr, 1.85fr),
