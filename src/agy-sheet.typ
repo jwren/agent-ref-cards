@@ -338,20 +338,7 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
       #v(0.3pt)
       #text(4.6pt)[Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
       #v(0.3pt)
-      #grid(
-        columns: (1.2fr, 0.8fr),
-        gutter: 2.5pt,
-        [
-          #codeblock("{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]\n    }\n  }\n}")
-        ],
-        [
-          #text(4.4pt)[
-            *Tool Types*: \
-            • *Eager*: Directly registered as native tools (`mcp_<srv>_<tool>`). \
-            • *Lazy*: Dynamic on-demand schema loaded via `call_mcp_tool`.
-          ]
-        ]
-      )
+      #codeblock("{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]\n    }\n  }\n}")
       #v(0.2pt)
       #text(4.4pt)[*Precedence*: Workspace (`.agents/mcp_config.json`) $succ$ Global (`~/.gemini/config/mcp_config.json`).]
     ]
