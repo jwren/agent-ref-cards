@@ -124,7 +124,7 @@
     #v(1.8pt)
 
     #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Subagent Lifecycle States & Panel Navigation]
+      #text(6.0pt, weight: "bold", fill: brand-color)[CLI Subagent Lifecycle States & Panel Navigation]
       #v(0.3pt)
       #table(
         columns: (0.85fr, 2.45fr),
