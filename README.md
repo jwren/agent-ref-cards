@@ -49,6 +49,10 @@ All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
   ```bash
   typst compile --font-path assets/fonts src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
   ```
+* **OpenAI Codex Quick Reference Sheet**:
+  ```bash
+  typst compile --font-path assets/fonts src/codex-sheet.typ pdfs/codex-sheet.pdf
+  ```
 
 ### 2. Live Preview / Watch Mode
 
@@ -58,6 +62,8 @@ Typst features instant recompilation upon saving changes:
 typst watch --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
 # or
 typst watch --font-path assets/fonts src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+# or
+typst watch --font-path assets/fonts src/codex-sheet.typ pdfs/codex-sheet.pdf
 ```
 
 ### 3. Compile Markdown via Pandoc with Typst Engine
