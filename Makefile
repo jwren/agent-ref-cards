@@ -4,17 +4,23 @@ OUT_DIR := pdfs
 TYPST := typst
 
 AGY_SRC := $(SRC_DIR)/agy/agy-card.typ
+AGY_MASTER_SRC := $(SRC_DIR)/agy/agy-master-card.typ
 CLAUDE_SRC := $(SRC_DIR)/claude/claude-code-card.typ
 CODEX_SRC := $(SRC_DIR)/codex/codex-card.typ
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
 
-PDFS := $(OUT_DIR)/agy-card.pdf $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/codex-card.pdf
+PDFS := $(OUT_DIR)/agy-card.pdf $(OUT_DIR)/agy-master-card.pdf $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/codex-card.pdf
 
-.PHONY: all clean verify agy claude codex watch-agy watch-claude watch-codex help
+.PHONY: all clean verify agy agy-quick agy-master claude codex watch-agy watch-agy-master watch-claude watch-codex help
 
 all: $(PDFS)
 
 $(OUT_DIR)/agy-card.pdf: $(AGY_SRC) $(TEMPLATE_SRC)
+	@mkdir -p $(OUT_DIR)
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
+	@echo "✓ Compiled: $@"
+
+$(OUT_DIR)/agy-master-card.pdf: $(AGY_MASTER_SRC) $(TEMPLATE_SRC)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
@@ -29,12 +35,17 @@ $(OUT_DIR)/codex-card.pdf: $(CODEX_SRC) $(TEMPLATE_SRC)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-agy: $(OUT_DIR)/agy-card.pdf
+agy: $(OUT_DIR)/agy-card.pdf $(OUT_DIR)/agy-master-card.pdf
+agy-quick: $(OUT_DIR)/agy-card.pdf
+agy-master: $(OUT_DIR)/agy-master-card.pdf
 claude: $(OUT_DIR)/claude-code-card.pdf
 codex: $(OUT_DIR)/codex-card.pdf
 
 watch-agy:
 	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_SRC) $(OUT_DIR)/agy-card.pdf
+
+watch-agy-master:
+	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_MASTER_SRC) $(OUT_DIR)/agy-master-card.pdf
 
 watch-claude:
 	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CLAUDE_SRC) $(OUT_DIR)/claude-code-card.pdf
@@ -44,7 +55,7 @@ watch-codex:
 
 verify: all
 	@echo "Verifying 1-page constraints..."
-	@for src in $(AGY_SRC) $(CLAUDE_SRC) $(CODEX_SRC); do \
+	@for src in $(AGY_SRC) $(AGY_MASTER_SRC) $(CLAUDE_SRC) $(CODEX_SRC); do \
 		name=$$(basename $$src .typ); \
 		$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi 150 $$src $(OUT_DIR)/page-check-{p}.png; \
 		PAGES=$$(ls $(OUT_DIR)/page-check-*.png 2>/dev/null | wc -l | tr -d ' '); \
@@ -64,12 +75,15 @@ clean:
 
 help:
 	@echo "Available targets:"
-	@echo "  make all          - Compile all reference cards to pdfs/"
-	@echo "  make verify       - Verify all documents strictly fit on 1 page"
-	@echo "  make agy          - Compile Google Antigravity card"
-	@echo "  make claude       - Compile Anthropic Claude Code card"
-	@echo "  make codex        - Compile OpenAI Codex card"
-	@echo "  make watch-agy    - Live watch Antigravity card"
-	@echo "  make watch-claude - Live watch Claude Code card"
-	@echo "  make watch-codex  - Live watch Codex card"
-	@echo "  make clean        - Remove generated outputs in pdfs/"
+	@echo "  make all              - Compile all reference cards to pdfs/"
+	@echo "  make verify           - Verify all documents strictly fit on 1 page"
+	@echo "  make agy              - Compile both Google Antigravity cards (quick & master)"
+	@echo "  make agy-quick        - Compile Google Antigravity quick card"
+	@echo "  make agy-master       - Compile Google Antigravity Master card"
+	@echo "  make claude           - Compile Anthropic Claude Code card"
+	@echo "  make codex            - Compile OpenAI Codex card"
+	@echo "  make watch-agy        - Live watch Antigravity card"
+	@echo "  make watch-agy-master - Live watch Antigravity Master card"
+	@echo "  make watch-claude     - Live watch Claude Code card"
+	@echo "  make watch-codex      - Live watch Codex card"
+	@echo "  make clean            - Remove generated outputs in pdfs/"

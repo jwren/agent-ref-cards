@@ -29,13 +29,18 @@ pandoc --version
 │   └── fonts/      # Bundled font families (Roboto, Roboto Mono, Inter, Open Sans)
 ├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
 │   ├── template.typ        # Reusable typography and layout template component library
-│   ├── agy/                # Google Antigravity card source
-│   │   └── agy-card.typ
+│   ├── agy/                # Google Antigravity card sources
+│   │   ├── agy-card.typ        # Antigravity Quick Reference Card
+│   │   └── agy-master-card.typ # Antigravity Master Reference Card
 │   ├── claude/             # Anthropic Claude Code card source
 │   │   └── claude-code-card.typ
 │   └── codex/              # OpenAI Codex CLI card source
 │       └── codex-card.typ
 ├── pdfs/           # Generated PDF outputs (ignored by Git)
+│   ├── agy-card.pdf
+│   ├── agy-master-card.pdf
+│   ├── claude-code-card.pdf
+│   └── codex-card.pdf
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
 ├── Makefile        # Automated build and verification workflows
 └── README.md
@@ -51,6 +56,7 @@ All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
 ```bash
 make all      # Compile all reference cards
+make agy      # Compile both Antigravity cards (quick & master)
 make verify   # Verify 1-page constraints
 make clean    # Clean output PDFs
 ```
@@ -60,6 +66,10 @@ make clean    # Clean output PDFs
 * **Google Antigravity Reference Card**:
   ```bash
   typst compile --root . --font-path assets/fonts src/agy/agy-card.typ pdfs/agy-card.pdf
+  ```
+* **Google Antigravity Master Reference Card**:
+  ```bash
+  typst compile --root . --font-path assets/fonts src/agy/agy-master-card.typ pdfs/agy-master-card.pdf
   ```
 * **Claude Code Reference Card**:
   ```bash
@@ -76,6 +86,8 @@ Typst features instant recompilation upon saving changes:
 
 ```bash
 make watch-agy
+# or
+make watch-agy-master
 # or
 make watch-claude
 # or
