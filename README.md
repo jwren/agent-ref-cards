@@ -52,6 +52,17 @@ pandoc --version
 
 All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
+### Antigravity Card Architecture: Master vs. Handout
+
+The Antigravity reference card system is organized into two companion documents:
+
+* **`src/agy/agy-master-card.typ` (Master Knowledge Base & Idea Capture)**:
+  - The comprehensive, living master catalog containing every command, flag, workflow, lifecycle state, setting, and idea.
+  - When new features or concepts arise, capture them directly here. It is not restricted by single-page print limits.
+* **`src/agy/agy-card.typ` (Curated 1-Page Handout)**:
+  - The focused, highly readable single-page reference card designed to be physically printed and handed out.
+  - Content is curated and pulled over from the master card as needed, strictly complying with the 1-page layout budget and typography usability standards ($\ge 6.0\text{ pt}$ legibility floor).
+
 ### Quick Build with Make
 
 ```bash

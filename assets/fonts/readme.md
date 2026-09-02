@@ -1,4 +1,4 @@
-# Font Assets
+# Font Assets & Reference Card Workflow
 
 This directory contains TrueType (`.ttf`) font families downloaded from the official Google Fonts repository to ensure consistent, authentic Google typography when compiling printable reference cards with Typst.
 
@@ -23,14 +23,31 @@ This directory contains TrueType (`.ttf`) font families downloaded from the offi
 
 ---
 
-## 3. Typst Compilation Instructions
+## 3. Reference Card Architecture: Master vs. Handout
 
-When compiling documents that use these fonts, pass `--font-path assets/fonts` so Typst loads the local font assets:
+The repository maintains two distinct versions of the Google Antigravity card:
+
+* **`src/agy/agy-master-card.typ` (Master Knowledge Base & Idea Repository)**:
+  - Serves as the complete master list with everything on it.
+  - When you have a new command, flag, workflow, or idea to capture going forward, add it directly to this master file.
+  - Not constrained by single-page physical print limits.
+* **`src/agy/agy-card.typ` (Curated 1-Page Handout)**:
+  - The focused, highly readable single-page cheat sheet designed to be printed and handed out.
+  - Pull contents over from `agy-master-card.typ` as needed, curating for high-frequency daily use while strictly adhering to the 1-page layout constraint and usability typography standards ($\ge 6.0\text{ pt}$ legibility floor).
+
+---
+
+## 4. Typst Compilation Instructions
+
+When compiling documents that use these fonts, pass `--root .` and `--font-path assets/fonts` so Typst loads the local font assets from the repository root:
 
 ```bash
-# Compile PDF with local font assets
-typst compile --font-path assets/fonts src/agy-card.typ pdfs/agy-card.pdf
+# Compile 1-page handout card
+typst compile --root . --font-path assets/fonts src/agy/agy-card.typ pdfs/agy-card.pdf
 
-# Verify exact 1-page layout
-typst compile --font-path assets/fonts --format png --ppi 150 src/agy-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+# Compile master card
+typst compile --root . --font-path assets/fonts src/agy/agy-master-card.typ pdfs/agy-master-card.pdf
+
+# Verify exact 1-page layout on the handout card
+typst compile --root . --font-path assets/fonts --format png --ppi 150 src/agy/agy-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
 ```
