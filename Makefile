@@ -3,16 +3,30 @@ SRC_DIR := src
 OUT_DIR := pdfs
 TYPST := typst
 
-CARDS := agy-card claude-code-card codex-card
-PDFS := $(addprefix $(OUT_DIR)/, $(addsuffix .pdf, $(CARDS)))
+AGY_SRC := $(SRC_DIR)/agy/agy-card.typ
+CLAUDE_SRC := $(SRC_DIR)/claude/claude-code-card.typ
+CODEX_SRC := $(SRC_DIR)/codex/codex-card.typ
+TEMPLATE_SRC := $(SRC_DIR)/template.typ
 
-.PHONY: all clean verify $(CARDS) watch-agy watch-claude watch-codex help
+PDFS := $(OUT_DIR)/agy-card.pdf $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/codex-card.pdf
+
+.PHONY: all clean verify agy claude codex watch-agy watch-claude watch-codex help
 
 all: $(PDFS)
 
-$(OUT_DIR)/%.pdf: $(SRC_DIR)/%.typ $(SRC_DIR)/template.typ
+$(OUT_DIR)/agy-card.pdf: $(AGY_SRC) $(TEMPLATE_SRC)
 	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --font-path $(FONTS_DIR) $< $@
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
+	@echo "✓ Compiled: $@"
+
+$(OUT_DIR)/claude-code-card.pdf: $(CLAUDE_SRC) $(TEMPLATE_SRC)
+	@mkdir -p $(OUT_DIR)
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
+	@echo "✓ Compiled: $@"
+
+$(OUT_DIR)/codex-card.pdf: $(CODEX_SRC) $(TEMPLATE_SRC)
+	@mkdir -p $(OUT_DIR)
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
 agy: $(OUT_DIR)/agy-card.pdf
@@ -20,24 +34,25 @@ claude: $(OUT_DIR)/claude-code-card.pdf
 codex: $(OUT_DIR)/codex-card.pdf
 
 watch-agy:
-	$(TYPST) watch --font-path $(FONTS_DIR) $(SRC_DIR)/agy-card.typ $(OUT_DIR)/agy-card.pdf
+	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_SRC) $(OUT_DIR)/agy-card.pdf
 
 watch-claude:
-	$(TYPST) watch --font-path $(FONTS_DIR) $(SRC_DIR)/claude-code-card.typ $(OUT_DIR)/claude-code-card.pdf
+	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CLAUDE_SRC) $(OUT_DIR)/claude-code-card.pdf
 
 watch-codex:
-	$(TYPST) watch --font-path $(FONTS_DIR) $(SRC_DIR)/codex-card.typ $(OUT_DIR)/codex-card.pdf
+	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CODEX_SRC) $(OUT_DIR)/codex-card.pdf
 
 verify: all
 	@echo "Verifying 1-page constraints..."
-	@for c in $(CARDS); do \
-		$(TYPST) compile --font-path $(FONTS_DIR) --format png --ppi 150 $(SRC_DIR)/$$c.typ $(OUT_DIR)/page-check-{p}.png; \
+	@for src in $(AGY_SRC) $(CLAUDE_SRC) $(CODEX_SRC); do \
+		name=$$(basename $$src .typ); \
+		$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi 150 $$src $(OUT_DIR)/page-check-{p}.png; \
 		PAGES=$$(ls $(OUT_DIR)/page-check-*.png 2>/dev/null | wc -l | tr -d ' '); \
 		rm -f $(OUT_DIR)/page-check-*.png; \
 		if [ "$$PAGES" -eq 1 ]; then \
-			echo "✓ $$c: 1 page (PASS)"; \
+			echo "✓ $$name: 1 page (PASS)"; \
 		else \
-			echo "✗ $$c: $$PAGES pages (FAIL - Expected 1 page)"; \
+			echo "✗ $$name: $$PAGES pages (FAIL - Expected 1 page)"; \
 			exit 1; \
 		fi \
 	done

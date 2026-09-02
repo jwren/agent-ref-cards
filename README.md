@@ -29,9 +29,12 @@ pandoc --version
 │   └── fonts/      # Bundled font families (Roboto, Roboto Mono, Inter, Open Sans)
 ├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
 │   ├── template.typ        # Reusable typography and layout template component library
-│   ├── agy-card.typ        # Google Antigravity Reference Card
-│   ├── claude-code-card.typ # Anthropic Claude Code Reference Card
-│   └── codex-card.typ      # OpenAI Codex CLI Reference Card
+│   ├── agy/                # Google Antigravity card source
+│   │   └── agy-card.typ
+│   ├── claude/             # Anthropic Claude Code card source
+│   │   └── claude-code-card.typ
+│   └── codex/              # OpenAI Codex CLI card source
+│       └── codex-card.typ
 ├── pdfs/           # Generated PDF outputs (ignored by Git)
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
 ├── Makefile        # Automated build and verification workflows
@@ -56,15 +59,15 @@ make clean    # Clean output PDFs
 
 * **Google Antigravity Reference Card**:
   ```bash
-  typst compile --font-path assets/fonts src/agy-card.typ pdfs/agy-card.pdf
+  typst compile --root . --font-path assets/fonts src/agy/agy-card.typ pdfs/agy-card.pdf
   ```
 * **Claude Code Reference Card**:
   ```bash
-  typst compile --font-path assets/fonts src/claude-code-card.typ pdfs/claude-code-card.pdf
+  typst compile --root . --font-path assets/fonts src/claude/claude-code-card.typ pdfs/claude-code-card.pdf
   ```
 * **OpenAI Codex Reference Card**:
   ```bash
-  typst compile --font-path assets/fonts src/codex-card.typ pdfs/codex-card.pdf
+  typst compile --root . --font-path assets/fonts src/codex/codex-card.typ pdfs/codex-card.pdf
   ```
 
 ### 2. Live Preview / Watch Mode
@@ -94,13 +97,13 @@ pandoc src/example.md -o src/example.typ
 
 ### 4. Compile All Reference Cards in `src/` (Batch)
 
-To compile every reference card in `src/` (skipping `template.typ`) to `pdfs/`:
+To compile every reference card in `src/` to `pdfs/`:
 
 ```bash
-for file in src/*-card.typ; do
+for file in src/*/*-card.typ; do
   [ -e "$file" ] || continue
   name=$(basename "$file" .typ)
-  typst compile --font-path assets/fonts "$file" "pdfs/${name}.pdf"
+  typst compile --root . --font-path assets/fonts "$file" "pdfs/${name}.pdf"
 done
 ```
 
@@ -114,9 +117,9 @@ done
   ```
 * **Export pages as PNG images:**
   ```bash
-  typst compile --font-path assets/fonts --format png --ppi 300 src/agy-card.typ pdfs/agy-card-{p}.png
+  typst compile --root . --font-path assets/fonts --format png --ppi 300 src/agy/agy-card.typ pdfs/agy-card-{p}.png
   ```
 * **Export pages as SVG:**
   ```bash
-  typst compile --font-path assets/fonts --format svg src/agy-card.typ pdfs/agy-card-{p}.svg
+  typst compile --root . --font-path assets/fonts --format svg src/agy/agy-card.typ pdfs/agy-card-{p}.svg
   ```

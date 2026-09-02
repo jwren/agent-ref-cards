@@ -1,12 +1,12 @@
 ---
 name: sync-codex-card
 description: >-
-  Audit, update, and synchronize the OpenAI Codex CLI reference card (src/codex-card.typ) against official OpenAI documentation, Codex CLI command references, configuration architecture (AGENTS.md, config.toml), sandboxing policies, and release updates. Use whenever verifying Codex commands, discovering new flags/settings, updating approval rules, or maintaining 1-page Typst typesetting compliance.
+  Audit, update, and synchronize the OpenAI Codex CLI reference card (src/codex/codex-card.typ) against official OpenAI documentation, Codex CLI command references, configuration architecture (AGENTS.md, config.toml), sandboxing policies, and release updates. Use whenever verifying Codex commands, discovering new flags/settings, updating approval rules, or maintaining 1-page Typst typesetting compliance.
 ---
 
 # Sync OpenAI Codex Reference Card
 
-This skill guides agents in auditing, validating, and updating the single-page printable reference card for **OpenAI Codex CLI** located at [`src/codex-card.typ`](src/codex-card.typ).
+This skill guides agents in auditing, validating, and updating the single-page printable reference card for **OpenAI Codex CLI** located at [`src/codex/codex-card.typ`](src/codex/codex-card.typ).
 
 ---
 
@@ -60,9 +60,9 @@ Follow this step-by-step checklist to ensure accuracy and visual integrity:
 Always compile and verify single-page layout after any modification:
 
 ```bash
-# 1. Compile PDF with local font assets
-typst compile --font-path assets/fonts src/codex-card.typ pdfs/codex-card.pdf
+# 1. Compile PDF with local font assets and project root
+typst compile --root . --font-path assets/fonts src/codex/codex-card.typ pdfs/codex-card.pdf
 
 # 2. Verify exact 1-page rendering (ensure only page 1 is produced)
-typst compile --font-path assets/fonts --format png --ppi 150 src/codex-card.typ pdfs/codex-page-check-{p}.png && ls -lh pdfs/codex-page-check* && rm -f pdfs/codex-page-check*
+typst compile --root . --font-path assets/fonts --format png --ppi 150 src/codex/codex-card.typ pdfs/codex-page-check-{p}.png && ls -lh pdfs/codex-page-check* && rm -f pdfs/codex-page-check*
 ```

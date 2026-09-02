@@ -1,4 +1,4 @@
-#import "template.typ": *
+#import "../template.typ": *
 
 #show: ref-doc.with(
   title: "OpenAI Codex Quick Reference Card",
