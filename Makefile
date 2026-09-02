@@ -53,9 +53,11 @@ watch-claude:
 watch-codex:
 	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CODEX_SRC) $(OUT_DIR)/codex-card.pdf
 
+ONE_PAGE_CARDS := $(AGY_SRC) $(CLAUDE_SRC) $(CODEX_SRC)
+
 verify: all
-	@echo "Verifying 1-page constraints..."
-	@for src in $(AGY_SRC) $(AGY_MASTER_SRC) $(CLAUDE_SRC) $(CODEX_SRC); do \
+	@echo "Verifying 1-page constraints on handout cards..."
+	@for src in $(ONE_PAGE_CARDS); do \
 		name=$$(basename $$src .typ); \
 		$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi 150 $$src $(OUT_DIR)/page-check-{p}.png; \
 		PAGES=$$(ls $(OUT_DIR)/page-check-*.png 2>/dev/null | wc -l | tr -d ' '); \

@@ -1,261 +1,159 @@
 #import "../template.typ": *
 
 #show: ref-doc.with(
-  title: "Google Antigravity Quick Reference Card",
-  subtitle: "Google Antigravity 2.0 • August 2026",
-  font-size: 6.2pt,
-  margin: (x: 0.38cm, top: 0.26cm, bottom: 0.26cm),
-  leading: 0.32em,
-  spacing: 0.28em,
+  title: "Antigravity IDE Quick Reference Card",
+  subtitle: "Google Antigravity IDE 2.0 • Keyboard Shortcuts, Mentions, Customizations & Workflows",
+  font-size: 7.6pt,
+  raw-size: 7.0pt,
+  title-size: 13.0pt,
+  subtitle-size: 7.2pt,
+  margin: (x: 0.60cm, top: 0.62cm, bottom: 0.62cm),
+  leading: 0.37em,
+  spacing: 0.31em,
 )
 
 #grid(
-  columns: (1.03fr, 0.97fr),
-  gutter: 4pt,
+  columns: (1.05fr, 0.95fr),
+  gutter: 7pt,
   [
-    #card(title: "Slash Commands")[
+    #card(title: "Slash Commands", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
       #ref-table(
-        columns: (1.22fr, 0.32fr, 3.26fr),
-        headers: ([*Command*], [*Scope*], [*Official Description & Workflow*]),
-        [`/goal`], tag-all, [Runs the agent until the specified goal is fully achieved.],
-        [`/schedule`], tag-all, [Sets up a recurring instruction or a one-time timer.],
-        [`/grill-me`], tag-all, [Aligns on a plan through an interactive interview to resolve design decisions.],
-        [`/learn`], tag-all, [Analyzes user corrections or workflows and persists them as reusable skills.],
-        [`/owl`], tag-all, [Deep reasoning, strategic planning, multiple perspectives & verification.],
-        [`/add-dir`], tag-cli, [Adds an external directory path to the active workspace context.],
-        [`/agents`], tag-cli, [Opens the Agent Manager to monitor or switch background subagents.],
-        [`/artifact`], tag-cli, [Opens the interactive Artifact Review panel.],
-        [`/btw <q>`], tag-cli, [Asks a side question in the background without interrupting conversation.],
-        [`/clear`, `/new`], tag-cli, [Clears the terminal screen and resets active conversation contexts.],
-        [`/config`, `/settings`], tag-cli, [Opens interactive settings overlay for workspace behavior, editor, permissions.],
-        [`/context`], tag-cli, [Opens the context token usage and window visualization panel.],
-        [`/copy`], tag-cli, [Copies the last agent response to the system clipboard.],
-        [`/credits`, `/usage`, `/quota`], tag-cli, [Displays model quotas and AI credit usage.],
-        [`/diff`], tag-cli, [Opens interactive diff viewer to inspect turns, file changes, and commits.],
-        [`/exit`, `/quit`], tag-cli, [Terminates the active CLI session.],
-        [`/fast`], tag-cli, [Executes tasks directly (bypasses planning); ideal for simple, quick requests.],
-        [`/fork`, `/branch`], tag-cli, [Clones current conversation thread into a new parallel session.],
-        [`/help`], tag-cli, [Opens the help panel showing commands and shortcuts in the CLI.],
-        [`/hooks`], tag-cli, [Inspects and browses active lifecycle script hooks in the session.],
-        [`/keybindings`], tag-cli, [Opens interactive keyboard shortcut editor.],
-        [`/mcp`], tag-cli, [Opens the Model Context Protocol (MCP) server manager.],
-        [`/model`], tag-cli, [Selects active reasoning model backend (persists across sessions).],
-        [`/permissions`], tag-cli, [Manages fine-grained read/write authorization rules for tools and paths.],
-        [`/planning`], tag-cli, [Enables multi-turn plan generation mode for complex tasks.],
-        [`/resume`, `/switch`], tag-cli, [Opens conversation picker overlay to select and load previous threads.],
-        [`/rewind`, `/undo`], tag-cli, [Rolls back conversation history to a previous message.],
-        [`/skills`], tag-cli, [Lists all available project-scoped and global agent skills.],
-        [`/statusline`], tag-cli, [Toggles or configures the real-time CLI diagnostic status line.],
-        [`/tasks`], tag-cli, [Displays currently running background shell tasks and logs.],
-        [`/voice`, `/record`], tag-cli, [Dictates a prompt using your microphone.]
+        columns: (1.25fr, 3.25fr),
+        inset: (x: 2.8pt, top: 3.2pt, bottom: 2.8pt),
+        headers: ([*Command*], [*Workflow & Description*]),
+        [`/goal`], [Run autonomously until target objective is fully achieved; stays active across iterations.],
+        [`/schedule`], [Schedule a recurring cron job or a one-shot timer for reminders and background polling.],
+        [`/grill-me`], [Initiate an interactive interview to resolve ambiguity, flesh out requirements, and align plan.],
+        [`/learn`], [Analyze user corrections, workflows, and solutions, persisting them as reusable skills.],
+        [`/owl`], [Invoke deep strategic reasoning, multi-perspective architectural review, and strict verification.],
+        [`/<skill-name>`], [Directly invoke and execute a specialized project or global agent skill.]
       )
     ]
 
-    #v(1.0pt)
+    #v(3.5pt)
 
-    #card(title: "CLI Flags & Interaction Modalities")[
+    #card(title: "Keybindings", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
       #ref-table(
-        columns: (1.05fr, 2.1fr),
-        headers: ([*Flag / Key*], [*Operation & Modality*]),
-        [`agy`], [Launch interactive Antigravity CLI session in current directory.],
-        [`agy -p "prompt"`], [Execute single headless command with agent tools and exit.],
-        [`agy -c / --continue`], [Resume target conversation from local workspace cache.],
-        [`agy --agent <name>`], [Run specific customized agent or subagent workflow.],
-        [`agy --model <name>`], [Specify active LLM backend for session (e.g. Gemini Flash).],
-        [`agy --sandbox`], [Enforce isolated OS-level kernel sandbox mode for execution.],
-        [`!cmd`], [Prefix with `!` to run standard shell commands directly in prompt.],
-        [`@path`], [Type `@` to trigger file path autocomplete suggestions.],
-        [#kbd("Tab") / #kbd("Shift") + #kbd("Tab")], [*Autocomplete / Focus*: Accept suggestion or cycle focus.],
-        [#kbd("⌘") + #kbd("→") / #kbd("Ctrl") + #kbd("→")], [Accept code prediction word-by-word.],
-        [#kbd("⌘") + #kbd("I") / #kbd("Ctrl") + #kbd("I")], [*Inline Command*: Refactor or generate code in-place.],
-        [#kbd("⌘") + #kbd("L") / #kbd("Ctrl") + #kbd("L")], [*Sidebar Chat*: Open collaborative pair-programming pane.],
-        [#kbd("Esc")], [Interrupt active streaming response or clear prompt box.]
+        columns: (1.30fr, 2.70fr),
+        inset: (x: 2.8pt, top: 2.6pt, bottom: 2.2pt),
+        headers: ([*Shortcut*], [*Action & Workspace View*]),
+        [#kbd("⌘+Shift+P", size: 6.8pt) / #kbd("Ctrl+Shift+P", size: 6.8pt)], [*Command Palette*: Search all IDE actions, settings, and commands.],
+        [#kbd("⌘+P", size: 6.8pt) / #kbd("Ctrl+P", size: 6.8pt)], [*Quick Open*: Search and jump immediately to files by name.],
+        [#kbd("⌘+L", size: 6.8pt) / #kbd("Ctrl+L", size: 6.8pt)], [*Sidebar Chat*: Open and focus collaborative pair-programming pane.],
+        [#kbd("⌘+Shift+L", size: 6.8pt) / #kbd("Ctrl+Shift+L", size: 6.8pt)], [*New Chat*: Clear current conversation and start fresh session.],
+        [#kbd("⌘+I", size: 6.8pt) / #kbd("Ctrl+I", size: 6.8pt)], [*Inline Agent*: Refactor, edit, or generate code directly in active editor.],
+        [#kbd("⌘+→", size: 6.8pt) / #kbd("Ctrl+→", size: 6.8pt)], [*Word Completion*: Accept inline ghost code prediction word-by-word.],
+        [#kbd("Tab", size: 6.8pt) / #kbd("Shift+Tab", size: 6.8pt)], [*Autocomplete / Focus*: Accept suggestion or cycle focus in dialogs.],
+        [#kbd("⌘+Shift+F", size: 6.8pt) / #kbd("Ctrl+Shift+F", size: 6.8pt)], [*Global Search*: Text and regular expression search across workspace.],
+        [#kbd("⌘+Shift+G", size: 6.8pt) / #kbd("Ctrl+Shift+G", size: 6.8pt)], [*Source Control*: Review Git branch, inspect diffs, stage, and commit.],
+        [#kbd("⌘+Shift+E", size: 6.8pt) / #kbd("Ctrl+Shift+E", size: 6.8pt)], [*Explorer*: Browse project files, directory tree, and workspace outline.],
+        [#kbd("⌘+Shift+X", size: 6.8pt) / #kbd("Ctrl+Shift+X", size: 6.8pt)], [*Extensions*: Manage language packs, IDE plugins, and extensions.],
+        [#kbd("⌘+J", size: 6.8pt) / #kbd("Ctrl+J", size: 6.8pt)], [*Toggle Panel*: Show/hide bottom dock (Terminal, Output, Problems).],
+        [#kbd("Esc", size: 6.8pt)], [*Interrupt / Dismiss*: Cancel model streaming response or clear prompt.]
       )
     ]
 
-    #v(1.0pt)
+    #v(3.5pt)
 
-    #card(title: "CLI Subagent Lifecycle States & Panel Navigation")[
+    #card(title: "Security Policies & Execution Modes", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
       #ref-table(
-        columns: (0.85fr, 2.45fr),
-        headers: ([*Status*], [*State Definition & Behavior*]),
-        badge-running, [Active: Executing model turns, invoking tools, or running bash commands.],
-        badge-done, [Completed: Task objective achieved, final response returned to parent.],
-        badge-error, [Terminal Failure: Unrecoverable exception, tool crash, or loop limit reached.],
-        badge-killed, [Terminated: Aborted early by user interaction (#kbd("K")) or parent signal.]
-      )
-      #subhead("Agents Panel Keybindings (`/agents`)")
-      #ref-table(
-        columns: (0.9fr, 2.4fr),
-        headers: ([*Keybinding*], [*Action in Subagents Panel*]),
-        [#kbd("↑") / #kbd("↓")], [Navigate up and down between parallel subagent sessions.],
-        [#kbd("Enter")], [Expand selected subagent to view live stdout/stderr and tool call stream.],
-        [#kbd("A") / #kbd("D")], [Inline Tool Authorization: *Approve* (#kbd("A")) or *Deny* (#kbd("D")) pending tool call.],
-        [#kbd("K")], [Instantly kill the active or selected subagent session process.]
-      )
-    ]
-
-    #v(1.0pt)
-
-    #card(title: "IDE Shortcuts")[
-      #ref-table(
-        columns: (1.15fr, 1.85fr),
-        headers: ([*Shortcut (macOS / Windows)*], [*Action & Workspace View*]),
-        [#kbd("⌘") + #kbd("Shift") + #kbd("P") / #kbd("Ctrl") + #kbd("Shift") + #kbd("P")], [*Command Palette*: Search commands, settings, & actions.],
-        [#kbd("⌘") + #kbd("P") / #kbd("Ctrl") + #kbd("P")], [*Quick Open*: Search and jump to files by name.],
-        [#kbd("⌘") + #kbd("L") / #kbd("Ctrl") + #kbd("L")], [*Sidebar Chat*: Open collaborative pair-programming pane.],
-        [#kbd("⌘") + #kbd("Shift") + #kbd("L") / #kbd("Ctrl") + #kbd("Shift") + #kbd("L")], [*New Chat*: Clear and start a fresh conversation session.],
-        [#kbd("⌘") + #kbd("I") / #kbd("Ctrl") + #kbd("I")], [*Inline Agent*: Refactor or generate code in-place.],
-        [#kbd("⌘") + #kbd("Shift") + #kbd("E") / #kbd("Ctrl") + #kbd("Shift") + #kbd("E")], [*Explorer*: Project files, workspace tree, & outline.],
-        [#kbd("⌘") + #kbd("Shift") + #kbd("F") / #kbd("Ctrl") + #kbd("Shift") + #kbd("F")], [*Code Search*: Global text & regex workspace search.],
-        [#kbd("⌘") + #kbd("Shift") + #kbd("G") / #kbd("Ctrl") + #kbd("Shift") + #kbd("G")], [*Source Control*: Git status, diffs, stage, & commit.],
-        [#kbd("⌘") + #kbd("Shift") + #kbd("X") / #kbd("Ctrl") + #kbd("Shift") + #kbd("X")], [*Extensions*: Manage IDE extensions & language packs.],
-        [#kbd("⌘") + #kbd("J") / #kbd("Ctrl") + #kbd("J")], [*Panel*: Toggle bottom panel (Terminal, Output, Problems).]
-      )
-    ]
-
-    #v(1.0pt)
-
-    #card(title: "Security Policies & Execution Modes")[
-      #ref-table(
-        columns: (1.05fr, 2.35fr),
+        columns: (1.15fr, 2.85fr),
+        inset: (x: 2.8pt, top: 2.8pt, bottom: 2.4pt),
         headers: ([*Execution Policy*], [*Behavior & Approval Gates*]),
-        [`always-proceed`], [Executes terminal commands & tool calls automatically without confirmation prompts.],
-        [`request-review`], [Prompts for user review on state-modifying bash commands, tool calls, and scripts.],
-        [`strict`], [Requires explicit user confirmation for every file read/write, bash command, and tool call.],
-        [`proceed-in-sandbox`], [Auto-executes commands within a restricted OS kernel sandbox container.]
+        [`always-proceed`], [Autonomous execution of tools and commands without confirmation prompts.],
+        [`request-review`], [Prompts for confirmation before running state-modifying tools and scripts.],
+        [`strict`], [Requires explicit user confirmation for every file read/write and tool invocation.],
+        [`proceed-in-sandbox`], [Auto-executes terminal commands within a restricted OS kernel sandbox container.]
       )
-      #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Scopes*: Workspace root, Non-workspace files (`ask`), Network (`allow`/`deny`).]
+      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *External & Network*: Prompts review.]
     ]
   ],
   [
-    #card(title: "Context Mentions (`@` Mentions)")[
+    #card(title: "Context Mentions (`@` Mentions)", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
       #ref-table(
-        columns: (1.05fr, 0.42fr, 2.45fr),
-        headers: ([*Mention*], [*Scope*], [*Injected Context & Modality*]),
-        [`@file` / `@path`], tag-all, [Attaches targeted source file content or folder directory trees.],
-        [`@conversation`], tag-all, [References transcripts from previous chat sessions by ID/name.],
-        [`@rules`], tag-all, [Explicitly attaches project-scoped or global behavioral instruction rules.],
-        [`@git` / `@diff`], tag-ide, [Injects uncommitted working changes, branch status, or commit history.],
-        [`@terminal`], tag-ide, [Pulls active terminal buffer logs or command execution history.],
-        [`@problems`], tag-ide, [Feeds current compiler, lint errors, and diagnostic messages.],
-        [`@mcp`], tag-ide, [References tools, resources, and prompt schemas from connected MCP servers.]
+        columns: (1.10fr, 2.90fr),
+        inset: (x: 2.8pt, top: 2.8pt, bottom: 2.4pt),
+        headers: ([*Mention*], [*Injected Context & Modality*]),
+        [`@file` / `@path`], [Attaches targeted source file contents or folder directory trees.],
+        [`@conversation`], [References transcripts and message turns from previous sessions by ID/name.],
+        [`@rules`], [Attaches project-scoped or global behavioral instruction rules.],
+        [`@rules:<name>`], [Explicitly targets and injects a specific rule file by name.],
+        [`@git` / `@diff`], [Injects uncommitted working changes, current branch status, or diffs.],
+        [`@terminal`], [Pulls active terminal buffer logs and command execution outputs.],
+        [`@problems`], [Feeds current compiler errors, linter warnings, and diagnostic markers.],
+        [`@mcp`], [References tools, live resources, and prompt schemas from MCP servers.]
       )
     ]
 
-    #v(1.0pt)
+    #v(3.5pt)
 
-    #card(title: "Customization Discovery Paths & Precedence")[
+    #card(title: "Customization Discovery Paths & Precedence", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
       #ref-table(
-        columns: (0.9fr, 1.35fr, 1.35fr),
+        columns: (0.90fr, 1.45fr, 1.45fr),
+        inset: (x: 2.8pt, top: 2.5pt, bottom: 2.2pt),
         headers: ([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
         [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`], [`~/.gemini/config/rules/`],
         [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
         [*Custom Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
         [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
         [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
-        [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
-        [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
+        [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`]
       )
-      #note(top-spacing: 0.4pt, size: 5.4pt)[*Precedence*: Workspace CWD-to-root $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
+      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: Workspace CWD-to-root $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
     ]
 
-    #v(1.0pt)
+    #v(3.5pt)
 
-    #card(title: "Rules")[
-      #text(5.5pt)[Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
-      #v(0.4pt)
-      #codeblock("# Code Style & Quality Rules
+    #card(title: "Rules", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
+      #text(7.2pt)[Persistent instructions and guidelines loaded across sessions (`GEMINI.md` or `.agents/rules/`).]
+      #v(1.5pt)
+      #codeblock("# Code Quality Rules
 - Always run static analysis and unit tests before completing tasks.
-- Keep functions modular and use descriptive variable names.
-- Never hardcode secrets or credentials in source files.")
-      #note(top-spacing: 0.4pt)[*Precedence*: Subdirectory $succ$ Workspace (`.agents/rules/`, `GEMINI.md`) $succ$ Global `~/.gemini/config/rules/` • Deduplicated.]
+- Never hardcode secrets, credentials, or API keys in code files.")
     ]
 
-    #v(1.0pt)
+    #v(3.5pt)
 
-    #card(title: "Skills")[
-      #text(5.5pt)[On-demand specialized procedural capabilities; auto-discovered or triggered via `/<skill-name>`.]
-      #v(0.4pt)
-      #grid(
-        columns: (1.22fr, 0.88fr),
-        gutter: 2.5pt,
-        [
-          #codeblock("skill-name/
-├── SKILL.md (spec)
-├── scripts/ (tools, optional)
-├── references/ (docs, optional)
-├── examples/ (samples, optional)
-└── resources/ (data, optional)")
-        ],
-        [
-          #codeblock("---
-name: technical-doc
-description: Write docs
----
-# Instructions
-Follow style guide...")
-        ]
-      )
-      #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/skills/`) $succ$ Declared (`skills.json`) $succ$ Global (`~/.gemini/config/skills/`) $succ$ Built-in Defaults.]
-    ]
-
-    #v(1.0pt)
-
-    #card(title: "Custom Agents")[
-      #text(5.5pt)[Specialized subagents tailored for domain workflows, distinct system prompts, and tool permissions.]
-      #v(0.4pt)
+    #card(title: "Skills", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
+      #text(7.2pt)[On-demand procedural workflows in `.agents/skills/<name>/SKILL.md`:]
+      #v(1.5pt)
       #codeblock("---
-name: code-auditor
-description: Specialized static analysis & security auditor
-tools: [run_command, view_file, grep_search]
-model: flash
+name: code-review
+description: Systematic PR diff analysis and lint inspection workflow
 ---
-You are an expert security review subagent. Focus on finding vulnerabilities...")
-      #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/agents/`) $succ$ Global (`~/.gemini/config/agents/`).]
+# Instructions ...")
     ]
 
-    #v(1.0pt)
+    #v(3.5pt)
 
-    #card(title: "Hooks")[
-      #text(5.5pt)[Deterministic lifecycle event triggers to intercept tool executions, inject context, or enforce quality gates.]
-      #v(0.4pt)
+    #card(title: "Hooks", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
       #ref-table(
-        columns: (0.85fr, 0.95fr, 1.7fr),
+        columns: (0.95fr, 0.95fr, 1.80fr),
+        inset: (x: 2.8pt, top: 2.5pt, bottom: 2.2pt),
         headers: ([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
-        [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
-        [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool execution cleanup, lint checks, and auto-formatting diagnostics.],
-        [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or steps before model call (`injectSteps`).],
-        [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
-        [`Stop`], [N/A (flat array)], [Block agent termination if background tasks or tests are pending (`continue`).]
+        [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate tool calls (`allow`, `deny`, `ask`, `overwrite`).],
+        [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-execution cleanup, linting, and diagnostics.],
+        [`PreInvocation`], [Flat array], [Inject instructions before model call (`injectSteps`).],
+        [`PostInvocation`], [Flat array], [Inspect model outputs; control loop (`force_continue`).],
+        [`Stop`], [Flat array], [Block termination if background tasks are running.]
       )
-      #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`).]
-    ]
-
-    #v(1.0pt)
-
-    #card(title: "MCP (Model Context Protocol)")[
-      #text(5.5pt)[Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
-      #v(0.4pt)
-      #codeblock("{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]\n    }\n  }\n}")
-      #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/mcp_config.json`) $succ$ Global (`~/.gemini/config/mcp_config.json`).]
     ]
   ]
 )
 
-#v(1.0pt)
+#v(3.5pt)
 
-#card(title: "Workflow Artifacts", inset: (x: 2.8pt, top: 2.0pt, bottom: 2.0pt))[
+#card(title: "Workflow Artifacts & Storage Locations", title-size: 8.8pt, inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
   #ref-table(
-    columns: (0.9fr, 1.5fr, 2.2fr),
-    inset: (x: 2.5pt, top: 1.4pt, bottom: 1.2pt),
+    columns: (1.00fr, 1.55fr, 2.30fr),
+    inset: (x: 2.8pt, top: 2.6pt, bottom: 2.3pt),
     headers: ([*Artifact Item*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
-    [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component modifications, open questions, and test plans; approved before code edits.],
-    [*Walkthrough & Diffs*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing changes made, test outputs, and visual diffs.],
-    [*Browser Recordings*], [`<appData>/brain/<id>/*.webp`], [Automated animated WebP recordings of browser subagent sessions and visual UI flows.],
-    [*Knowledge Items*], [`<appData>/knowledge/` (`metadata.json`)], [Curated repository snapshots, established idioms, architectural patterns, and known gotchas.],
-    [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Full chronological JSONL record (`transcript.jsonl`) of conversation steps, tool calls, and model outputs.],
-    [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Temporary test scripts, dry-run data, and scratchpads generated during tasks.]
+    [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component edits, and verification steps approved before changes.],
+    [*Walkthrough*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing accomplishments, diffs, and test results.],
+    [*Browser Recordings*], [`<appData>/brain/<id>/*.webp`], [Automated animated WebP session recordings capturing browser subagent visual flows.],
+    [*Knowledge Items*], [`<appData>/knowledge/` (`metadata.json`)], [Curated repository snapshots, architectural patterns, idioms, and debugging gotchas.],
+    [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Complete chronological JSONL record (`transcript.jsonl`) of turns, tool calls, and logs.],
+    [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Disposable test scripts, dry-run data, and scratchpads generated during tasks.]
   )
-  #note(top-spacing: 0.4pt, size: 5.5pt, fill: luma(80))[*`<appData>` Base Paths*: CLI: `~/.gemini/antigravity-cli/` • IDE: `~/.gemini/antigravity-ide/` • App 2.0: `~/.gemini/antigravity/`]
+  #note(top-spacing: 1.6pt, size: 6.8pt, fill: luma(80))[*`<appData>` Base Path*: `~/.gemini/antigravity-ide/` • Antigravity 2.0: `~/.gemini/antigravity/`]
 ]

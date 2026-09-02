@@ -5,24 +5,24 @@
 #let default-header-fill = luma(242)
 #let default-border-color = luma(180)
 
-// Keyboard shortcut pill
+// Keyboard shortcut pill (enforcing human-readable minimum floor)
 #let kbd(k, size: auto) = box(
   fill: luma(248),
   stroke: 0.4pt + luma(140),
-  inset: (x: 1.6pt, y: 0.7pt),
+  inset: (x: 1.8pt, y: 0.8pt),
   radius: 1.5pt,
   baseline: 0%,
-  text(size: if size == auto { 0.86em } else { size }, weight: "bold", k)
+  text(size: if size == auto { 6.0pt } else { size }, weight: "bold", k)
 )
 
 // Scope tags
 #let tag(label, fill: luma(235), stroke: luma(180), text-fill: luma(20), size: auto, weight: "bold") = box(
   fill: fill,
   stroke: 0.3pt + stroke,
-  inset: (x: 2pt, y: 0.6pt),
+  inset: (x: 2pt, y: 0.7pt),
   radius: 1.5pt,
   baseline: 0%,
-  text(size: if size == auto { 0.81em } else { size }, weight: weight, fill: text-fill, label)
+  text(size: if size == auto { 6.0pt } else { size }, weight: weight, fill: text-fill, label)
 )
 
 #let tag-cli = tag("cli")
@@ -33,10 +33,10 @@
 #let badge(label, fill: luma(235), stroke: luma(120), text-fill: luma(10), size: auto) = box(
   fill: fill,
   stroke: 0.4pt + stroke,
-  inset: (x: 2pt, y: 0.6pt),
+  inset: (x: 2pt, y: 0.7pt),
   radius: 1.5pt,
   baseline: 0%,
-  text(size: if size == auto { 0.81em } else { size }, weight: "bold", fill: text-fill, label)
+  text(size: if size == auto { 6.0pt } else { size }, weight: "bold", fill: text-fill, label)
 )
 
 #let badge-running = badge("running", fill: luma(235), stroke: luma(120), text-fill: luma(10))
@@ -51,18 +51,18 @@
   inset: (x: 2.5pt, y: 1.4pt),
   radius: 1.5pt,
   width: 100%,
-  text(size: if size == auto { 0.81em } else { size }, font: font, c)
+  text(size: if size == auto { 6.0pt } else { size }, font: font, c)
 )
 
 // Subsection header within a card
-#let subhead(title, size: 6.6pt, brand-color: default-brand-color, top-spacing: 0.6pt, bottom-spacing: 0.6pt) = {
+#let subhead(title, size: 7.2pt, brand-color: default-brand-color, top-spacing: 0.6pt, bottom-spacing: 0.6pt) = {
   v(top-spacing)
   text(size, weight: "bold", fill: brand-color)[#title]
   v(bottom-spacing)
 }
 
-// Subtle note / annotation text
-#let note(content, size: 5.3pt, fill: black, top-spacing: 0.4pt) = {
+// Subtle note / annotation text (enforces 6.0pt minimum floor)
+#let note(content, size: 6.0pt, fill: black, top-spacing: 0.4pt) = {
   v(top-spacing)
   text(size, fill: fill)[#content]
 }
@@ -73,7 +73,7 @@
   border-color: default-border-color,
   brand-color: default-brand-color,
   inset: (x: 2.6pt, top: 1.8pt, bottom: 2.0pt),
-  title-size: 7.2pt,
+  title-size: 7.8pt,
   title-spacing: 0.6pt,
   body
 ) = block(
@@ -93,7 +93,7 @@
   columns: (),
   headers: (),
   inset: (x: 2.0pt, top: 1.3pt, bottom: 1.1pt),
-  align: horizon,
+  align: top,
   brand-color: default-brand-color,
   border-color: default-border-color,
   header-fill: default-header-fill,
@@ -116,9 +116,11 @@
   paper: "us-letter",
   margin: (x: 0.38cm, top: 0.26cm, bottom: 0.26cm),
   font-family: ("Roboto", "Helvetica Neue", "Arial"),
-  font-size: 6.2pt,
-  title-size: 11.0pt,
-  subtitle-size: 5.9pt,
+  font-size: 6.8pt,
+  raw-font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"),
+  raw-size: 6.2pt,
+  title-size: 11.5pt,
+  subtitle-size: 6.5pt,
   title-spacing: 0.1pt,
   header-spacing: 0.6pt,
   leading: 0.32em,
@@ -128,7 +130,8 @@
 ) = {
   set page(paper: paper, margin: margin)
   set text(font: font-family, size: font-size)
-  set par(justify: true, leading: leading, spacing: spacing)
+  set par(justify: false, leading: leading, spacing: spacing)
+  show raw: set text(font: raw-font, size: raw-size)
 
   align(center)[#text(title-size, weight: "bold", fill: brand-color)[#title] \ #v(title-spacing) #text(subtitle-size, fill: luma(90))[#subtitle]]
   v(header-spacing)
