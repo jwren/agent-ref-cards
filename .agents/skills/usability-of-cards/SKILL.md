@@ -103,12 +103,22 @@ Instead of shrinking fonts below 6.0 pt, **curate and condense the prose**:
   - Column width: **3.6 – 4.0 in (90 – 100 mm)**.
 
 ### Margins & Gutters
-* **Outer Margins**: `0.25 – 0.38 in (6.0 – 9.5 mm)`. Maximizes printable area while clearing typical printer unprintable border margins (usually 4–5 mm).
+* **Outer Margins (Printer-Safe Standard)**: **`0.25 – 0.38 in (6.35 – 9.5 mm / 18 – 27 pt)`**.
+  - Recommended Typst settings: `margin: (x: 0.60cm, top: 0.62cm, bottom: 0.62cm)`.
 * **Column Gutter**: `3.0 – 5.0 mm (8 – 14 pt)`. Too narrow (< 2mm) causes adjacent columns to visually blend; too wide (> 8mm) wastes space.
 * **Line Leading (Vertical Spacing)**:
   - Optimal: **`1.15x – 1.30x`** of font size (e.g., `6.5 pt` font with `0.30em – 0.35em` leading in Typst).
   - Less than `1.1x`: Ascenders and descenders collide.
   - Greater than `1.4x`: Destroys vertical density.
+
+### Physical Printer Hardware Margins & Non-Printable Gripper Zones
+> [!WARNING]
+> **Beware the Mechanical Feed Roller / Gripper Exclusion Zone!**
+> Most office and consumer laser/inkjet printers (**Brother**, HP, Canon, Epson, Xerox) have physical paper-handling rollers and drum grippers that cannot apply toner within **0.17 to 0.25 inches (4.3 to 6.35 mm)** of the paper edges.
+> 
+> * **Brother Laser Printers**: Typically enforce a hardware unprintable margin of **`0.17" – 0.25"` (~4.3 mm – 6.35 mm / 12 – 18 pt)** on top, bottom, and sides.
+> * **The "Chopped Header" Trap**: Setting digital page margins below `0.50 cm` (e.g., `0.28 cm / 2.8 mm`) will look fine on screen, but the physical printer will **cut off the top title bar** or bottom footnotes when printed at 100% scale ("Actual Size").
+> * **The 0.25 in / 18 pt Gold Standard**: Always maintain at least **`0.25 in` (`6.35 mm` / `18.0 pt` / `~0.62 cm`)** clearance from all outer page boundaries. This prevents clipping without forcing users to use lossy "Fit to Printable Area" scaling (which shrinks fonts by 4–6%).
 
 ### Text Justification Rule: Ragged Right Only
 > [!CAUTION]
@@ -180,7 +190,8 @@ When designing a landscape 3-panel folding card (like JetBrains keymap):
 Before finalizing any reference card, execute this verification workflow:
 
 ### Checklist
-- [ ] **Physical Print Test**: Printed at **100% scale** (no "fit to printable area") on a physical printer.
+- [ ] **Physical Print Test**: Printed at **100% scale** ("Actual Size", no "fit to printable area") on a physical printer.
+- [ ] **Hardware Margin Safety**: Outer margins are $\ge 0.25\text{ in}$ ($6.35\text{ mm} / 18.0\text{ pt}$) so Brother/HP feed rollers never clip headers or footers.
 - [ ] **Arm's-Length Glance Test**: Placed on a desk next to a keyboard; readable from 50 cm without leaning forward.
 - [ ] **Absolute Legibility Floor**: Zero body text or keycaps below **6.0 pt**.
 - [ ] **Telegraphic Phrasing**: All descriptions start with action verbs and omit wordy boilerplate.
@@ -189,15 +200,15 @@ Before finalizing any reference card, execute this verification workflow:
 - [ ] **Monochrome Verification**: Contrast remains crisp when printed or previewed in pure grayscale.
 - [ ] **Single-Page Conformance**: Typst output compiles to exactly 1 page with no spillover.
 
-### Executing the Automated Font Audit Script
-A standalone CLI script is provided in this skill at [`scripts/audit_card_fonts.py`](scripts/audit_card_fonts.py):
+### Executing the Automated Font & Margin Audit Script
+A standalone CLI script is provided in this skill at [`scripts/audit_card_fonts.py`](scripts/audit_card_fonts.py) that validates font legibility floors, printer margin clearances, and page counts:
 
 ```bash
-# Run audit against any compiled PDF (defaults to 6.0 pt floor)
+# Run audit against any compiled PDF (validates 6.0 pt font floor & 18 pt / 0.25 in margin safety)
 .agents/skills/usability-of-cards/scripts/audit_card_fonts.py pdfs/agy-card.pdf
 
-# Test with a custom minimum floor
-.agents/skills/usability-of-cards/scripts/audit_card_fonts.py pdfs/claude-code-card.pdf --floor 6.5
+# Test with custom minimum floor or margin threshold
+.agents/skills/usability-of-cards/scripts/audit_card_fonts.py pdfs/claude-code-card.pdf --floor 6.5 --min-margin 18.0
 ```
 
 ---
