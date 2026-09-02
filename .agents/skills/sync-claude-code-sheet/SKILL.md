@@ -1,12 +1,12 @@
 ---
 name: sync-claude-code-sheet
 description: >-
-  Audit, update, and synchronize the Anthropic Claude Code reference sheet (src/claude-code-sheet.typ) against official Anthropic documentation, CLI commands reference, configuration hierarchy, and release updates. Use whenever verifying Claude Code commands, updating permission rules/hooks, discovering new flags, or ensuring 1-page Typst typesetting compliance.
+  Audit, update, and synchronize the Anthropic Claude Code reference card (src/claude-code-card.typ) against official Anthropic documentation, CLI commands reference, configuration hierarchy, and release updates. Use whenever verifying Claude Code commands, updating permission rules/hooks, discovering new flags, or ensuring 1-page Typst typesetting compliance.
 ---
 
-# Sync Anthropic Claude Code Reference Sheet
+# Sync Anthropic Claude Code Reference Card
 
-This skill guides agents in auditing, validating, and updating the single-page printable reference sheet for **Anthropic Claude Code** located at [`src/claude-code-sheet.typ`](src/claude-code-sheet.typ).
+This skill guides agents in auditing, validating, and updating the single-page printable reference card for **Anthropic Claude Code** located at [`src/claude-code-card.typ`](src/claude-code-card.typ).
 
 ---
 
@@ -66,9 +66,9 @@ Follow this step-by-step checklist to ensure accuracy and visual integrity:
 Always compile and verify single-page layout after any modification:
 
 ```bash
-# 1. Compile PDF
-typst compile src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+# 1. Compile PDF with local font assets
+typst compile --font-path assets/fonts src/claude-code-card.typ pdfs/claude-code-card.pdf
 
 # 2. Verify exact 1-page rendering (ensure only page 1 is produced)
-typst compile --format png --ppi 150 src/claude-code-sheet.typ pdfs/claude-page-check-{p}.png && ls -lh pdfs/claude-page-check* && rm -f pdfs/claude-page-check*
+typst compile --font-path assets/fonts --format png --ppi 150 src/claude-code-card.typ pdfs/claude-page-check-{p}.png && ls -lh pdfs/claude-page-check* && rm -f pdfs/claude-page-check*
 ```

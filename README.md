@@ -1,6 +1,6 @@
-# agentic-slash-cmds
+# agent-ref-cards
 
-Modern, automated Markdown-to-PDF and Typst typesetting pipeline for developer workflows.
+Modern, automated Markdown-to-PDF and Typst typesetting pipeline for AI Agent Reference Cards.
 
 ---
 
@@ -27,9 +27,14 @@ pandoc --version
 .
 ├── assets/         # Project assets (fonts, icons, etc.)
 │   └── fonts/      # Bundled font families (Roboto, Roboto Mono, Inter, Open Sans)
-├── src/            # Source Typst (.typ) and Markdown (.md) documents
+├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
+│   ├── template.typ        # Reusable typography and layout template component library
+│   ├── agy-card.typ        # Google Antigravity Reference Card
+│   ├── claude-code-card.typ # Anthropic Claude Code Reference Card
+│   └── codex-card.typ      # OpenAI Codex CLI Reference Card
 ├── pdfs/           # Generated PDF outputs (ignored by Git)
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
+├── Makefile        # Automated build and verification workflows
 └── README.md
 ```
 
@@ -39,19 +44,27 @@ pandoc --version
 
 All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
-### 1. Compile Sheets
+### Quick Build with Make
 
-* **Antigravity Quick Reference Sheet**:
+```bash
+make all      # Compile all reference cards
+make verify   # Verify 1-page constraints
+make clean    # Clean output PDFs
+```
+
+### 1. Compile Reference Cards (CLI)
+
+* **Google Antigravity Reference Card**:
   ```bash
-  typst compile --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
+  typst compile --font-path assets/fonts src/agy-card.typ pdfs/agy-card.pdf
   ```
-* **Claude Code Quick Reference Sheet**:
+* **Claude Code Reference Card**:
   ```bash
-  typst compile --font-path assets/fonts src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+  typst compile --font-path assets/fonts src/claude-code-card.typ pdfs/claude-code-card.pdf
   ```
-* **OpenAI Codex Quick Reference Sheet**:
+* **OpenAI Codex Reference Card**:
   ```bash
-  typst compile --font-path assets/fonts src/codex-sheet.typ pdfs/codex-sheet.pdf
+  typst compile --font-path assets/fonts src/codex-card.typ pdfs/codex-card.pdf
   ```
 
 ### 2. Live Preview / Watch Mode
@@ -59,11 +72,11 @@ All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 Typst features instant recompilation upon saving changes:
 
 ```bash
-typst watch --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
+make watch-agy
 # or
-typst watch --font-path assets/fonts src/claude-code-sheet.typ pdfs/claude-code-sheet.pdf
+make watch-claude
 # or
-typst watch --font-path assets/fonts src/codex-sheet.typ pdfs/codex-sheet.pdf
+make watch-codex
 ```
 
 ### 3. Compile Markdown via Pandoc with Typst Engine
@@ -79,12 +92,12 @@ Or export Markdown directly to native `.typ` source:
 pandoc src/example.md -o src/example.typ
 ```
 
-### 4. Compile All Documents in `src/` (Batch)
+### 4. Compile All Reference Cards in `src/` (Batch)
 
-To compile every `.typ` file in `src/` to `pdfs/`:
+To compile every reference card in `src/` (skipping `template.typ`) to `pdfs/`:
 
 ```bash
-for file in src/*.typ; do
+for file in src/*-card.typ; do
   [ -e "$file" ] || continue
   name=$(basename "$file" .typ)
   typst compile --font-path assets/fonts "$file" "pdfs/${name}.pdf"
@@ -101,9 +114,9 @@ done
   ```
 * **Export pages as PNG images:**
   ```bash
-  typst compile --font-path assets/fonts --format png --ppi 300 src/agy-sheet.typ pdfs/agy-sheet-{p}.png
+  typst compile --font-path assets/fonts --format png --ppi 300 src/agy-card.typ pdfs/agy-card-{p}.png
   ```
 * **Export pages as SVG:**
   ```bash
-  typst compile --font-path assets/fonts --format svg src/agy-sheet.typ pdfs/agy-sheet-{p}.svg
+  typst compile --font-path assets/fonts --format svg src/agy-card.typ pdfs/agy-card-{p}.svg
   ```

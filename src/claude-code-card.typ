@@ -1,60 +1,26 @@
-#set page(
-  paper: "us-letter",
-  margin: (x: 0.42cm, top: 0.35cm, bottom: 0.35cm)
+#import "template.typ": *
+
+#show: ref-doc.with(
+  title: "Anthropic Claude Code Quick Reference Sheet",
+  subtitle: "Anthropic Claude Code • August 2026",
+  font-size: 5.15pt,
+  title-size: 9.2pt,
+  subtitle-size: 4.9pt,
+  header-spacing: 0.8pt,
+  margin: (x: 0.42cm, top: 0.35cm, bottom: 0.35cm),
+  leading: 0.28em,
 )
-#set text(
-  font: ("Roboto", "Helvetica Neue", "Arial"),
-  size: 5.15pt
-)
-#set par(justify: true, leading: 0.28em)
-
-#let brand-color = black
-#let header-fill = luma(242)
-#let border-color = luma(180)
-
-#let tag-cli = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(20), "cli"))
-#let tag-ide = box(fill: luma(235), stroke: 0.3pt + luma(180), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, weight: "bold", fill: luma(20), "ide"))
-#let tag-all = box(fill: luma(242), stroke: 0.3pt + luma(190), inset: (x: 2pt, y: 0.6pt), radius: 1.5pt, baseline: 0%, text(size: 4.2pt, fill: luma(60), "all"))
-
-#let kbd(k) = box(
-  fill: luma(248),
-  stroke: 0.4pt + luma(140),
-  inset: (x: 1.6pt, y: 0.7pt),
-  radius: 1.5pt,
-  baseline: 0%,
-  text(size: 4.4pt, weight: "bold", k)
-)
-
-#let codeblock(c) = box(
-  fill: luma(247),
-  stroke: 0.3pt + luma(190),
-  inset: (x: 2.5pt, y: 1.4pt),
-  radius: 1.5pt,
-  width: 100%,
-  text(size: 4.2pt, font: ("Roboto Mono", "Menlo", "Courier"), c)
-)
-
-#align(center)[
-  #text(9.2pt, weight: "bold", fill: brand-color)[Anthropic Claude Code Quick Reference Sheet] \
-  #v(0.1pt)
-  #text(4.9pt, fill: luma(90))[Anthropic Claude Code • August 2026]
-]
-
-#v(0.8pt)
 
 #grid(
   columns: (1.03fr, 0.97fr),
   gutter: 4pt,
   [
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Slash Commands]
-      #v(0.3pt)
-      #table(
+    #card(title: "Slash Commands", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
+      #ref-table(
         columns: (0.95fr, 0.75fr, 2.7fr),
         inset: (x: 1.9pt, y: 0.72pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Command*], [*Aliases*], [*Official Description & Workflow*]),
+        header-stroke: 0.7pt,
+        headers: ([*Command*], [*Aliases*], [*Official Description & Workflow*]),
         [`/init`], [---], [Analyzes project and creates starter `CLAUDE.md` context file.],
         [`/help`], [`?`], [Opens interactive help panel showing commands, shortcuts, and active modes.],
         [`/clear`], [---], [Clears conversation history and resets active context memory.],
@@ -86,15 +52,12 @@
 
     #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[CLI Flags & Terminal Modalities]
-      #v(0.3pt)
-      #table(
+    #card(title: "CLI Flags & Terminal Modalities", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
+      #ref-table(
         columns: (1.1fr, 2.05fr),
         inset: (x: 2.0pt, y: 0.95pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Flag / Key*], [*Operation & Modality*]),
+        header-stroke: 0.7pt,
+        headers: ([*Flag / Key*], [*Operation & Modality*]),
         [`claude`], [Launch interactive TUI session in current working directory.],
         [`claude -p "prompt"`], [Execute single headless command with tools and exit (`--print`).],
         [`claude -c / --continue`], [Resume most recent conversation session from workspace cache.],
@@ -116,36 +79,27 @@
 
     #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Permissions & Security Engine]
-      #v(0.3pt)
-      #table(
+    #card(title: "Permissions & Security Engine", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
+      #ref-table(
         columns: (1.05fr, 2.35fr),
         inset: (x: 2.0pt, y: 0.85pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Permission Level*], [*Behavior & Approval Gates*]),
+        header-stroke: 0.7pt,
+        headers: ([*Permission Level*], [*Behavior & Approval Gates*]),
         [`Allow`], [Auto-approves tool execution without confirmation prompts.],
         [`Ask`], [Prompts user for interactive review on state-modifying bash commands and tools.],
         [`Deny`], [Hard-blocks tool calls immediately and prevents agent execution.],
         [`--dangerously-skip`], [Bypasses all interactive approval gates for headless automation.]
       )
-      #v(0.2pt)
-      #text(4.4pt)[
-        *Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `FileRead(path)`, `FileEdit(path)`, `GlobTool`, `GrepTool`, `MCP(server)`.
-      ]
+      #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `FileRead(path)`, `FileEdit(path)`, `GlobTool`, `GrepTool`, `MCP(server)`.]
     ]
   ],
   [
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Context Mentions (`@` Mentions)]
-      #v(0.3pt)
-      #table(
+    #card(title: "Context Mentions (`@` Mentions)", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
+      #ref-table(
         columns: (1.05fr, 0.42fr, 2.45fr),
         inset: (x: 2.0pt, y: 0.95pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Mention*], [*Scope*], [*Injected Context & Modality*]),
+        header-stroke: 0.7pt,
+        headers: ([*Mention*], [*Scope*], [*Injected Context & Modality*]),
         [`@file` / `@path`], tag-all, [Attaches targeted source file content or folder directory trees.],
         [`@git` / `@diff`], tag-ide, [Injects uncommitted working changes, git diffs, or commit history.],
         [`@terminal`], tag-ide, [Pulls active terminal buffer logs or command execution history.],
@@ -156,15 +110,12 @@
 
     #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Customization Discovery Paths & Precedence]
-      #v(0.3pt)
-      #table(
+    #card(title: "Customization Discovery Paths & Precedence", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
+      #ref-table(
         columns: (0.9fr, 1.35fr, 1.35fr),
         inset: (x: 2.0pt, y: 0.9pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
+        header-stroke: 0.7pt,
+        headers: ([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
         [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `rules/`],
         [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
         [*Custom Prompts*], [`.claude/commands/`], [`~/.claude/commands/`],
@@ -173,17 +124,12 @@
         [*Plugins*], [`.claude/plugins/<name>/`], [`~/.claude/plugins/`],
         [*JSON Configs*], [`.claude/settings.local.json`], [`~/.claude/settings.json`]
       )
-      #v(0.3pt)
-      #text(4.5pt)[
-        *Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Defaults. (`CLAUDE.md` concatenates root-to-CWD).
-      ]
+      #note(top-spacing: 0.3pt, size: 4.5pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
     ]
 
     #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Rules (`CLAUDE.md`)]
-      #v(0.3pt)
+    #card(title: "Rules (`CLAUDE.md`)", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
       #text(4.6pt)[Persistent architecture context, style conventions, and build instructions loaded automatically on startup.]
       #v(0.3pt)
       #codeblock("# Build & Test Commands
@@ -192,15 +138,12 @@
 # Code Style & Guidelines
 - Use TypeScript strict mode and explicit return types.
 - Never commit secrets, API keys, or raw .env files.")
-      #v(0.2pt)
-      #text(4.4pt)[*Precedence*: Subdir $succ$ Project Root (`CLAUDE.md`, `.claude/rules/`) $succ$ Global `~/.claude/` • Concatenated root-to-CWD.]
+      #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Subdir $succ$ Project Root (`CLAUDE.md`, `.claude/rules/`) $succ$ Global `~/.claude/` • Concatenated root-to-CWD.]
     ]
 
     #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Skills]
-      #v(0.3pt)
+    #card(title: "Skills", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
       #text(4.6pt)[On-demand specialized procedural workflows; auto-discovered or triggered via `/<skill-name>`.]
       #v(0.3pt)
       #grid(
@@ -223,58 +166,47 @@ description: Write docs
 Follow style guide...")
         ]
       )
-      #v(0.2pt)
-      #text(4.4pt)[*Precedence*: Project (`.claude/skills/`) $succ$ Global (`~/.claude/skills/`) $succ$ Built-in Defaults.]
+      #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Project (`.claude/skills/`) $succ$ Global (`~/.claude/skills/`) $succ$ Built-in Defaults.]
     ]
 
     #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[Hooks]
-      #v(0.3pt)
+    #card(title: "Hooks", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
       #text(4.6pt)[Deterministic lifecycle event triggers to intercept tool executions, validate safety, or run linters.]
       #v(0.3pt)
-      #table(
+      #ref-table(
         columns: (0.85fr, 0.95fr, 1.7fr),
         inset: (x: 2.0pt, y: 0.85pt),
-        stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-        fill: (x, y) => if y == 0 { header-fill } else { none },
-        table.header([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
+        header-stroke: 0.7pt,
+        headers: ([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
         [`PreToolUse`], [Tool regex (`*`, `Bash`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, validator script exit codes).],
         [`PostToolUse`], [Tool regex (`*`, `Bash`)], [Post-tool execution cleanup, lint auto-fixes, and test validation diagnostics.],
         [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or context prompts before model turn.],
         [`PostInvocation`], [N/A (flat array)], [Inspect model outputs, audit token consumption, and response telemetry.],
         [`Stop`], [N/A (flat array)], [Block agent exit if background processes or unverified tests remain.]
       )
-      #v(0.2pt)
-      #text(4.4pt)[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`).]
+      #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`).]
     ]
 
     #v(1.8pt)
 
-    #block(stroke: border-color, inset: 2.6pt, radius: 2pt, width: 100%)[
-      #text(6.0pt, weight: "bold", fill: brand-color)[MCP (Model Context Protocol)]
-      #v(0.3pt)
+    #card(title: "MCP (Model Context Protocol)", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.6pt)[
       #text(4.6pt)[Connects external tool servers, enterprise APIs, and live resources via JSON-RPC.]
       #v(0.3pt)
       #codeblock("{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"]\n    }\n  }\n}")
-      #v(0.2pt)
-      #text(4.4pt)[*Precedence*: Project (`.claude/mcp.json`) $succ$ User (`~/.claude/mcp.json`).]
+      #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Project (`.claude/mcp.json`) $succ$ User (`~/.claude/mcp.json`).]
     ]
   ]
 )
 
 #v(2.2pt)
 
-#block(stroke: border-color, inset: 2.8pt, radius: 2pt, width: 100%)[
-  #text(6.0pt, weight: "bold", fill: brand-color)[Memory & Workspace Architecture]
-  #v(0.3pt)
-  #table(
+#card(title: "Memory & Workspace Architecture", title-size: 6.0pt, title-spacing: 0.3pt, inset: 2.8pt)[
+  #ref-table(
     columns: (0.9fr, 1.5fr, 2.2fr),
     inset: (x: 2.5pt, y: 1.05pt),
-    stroke: (x, y) => if y == 0 { (bottom: 0.7pt + brand-color) } else { (bottom: 0.2pt + border-color) },
-    fill: (x, y) => if y == 0 { header-fill } else { none },
-    table.header([*Architecture Item*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
+    header-stroke: 0.7pt,
+    headers: ([*Architecture Item*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
     [*Project Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned project patterns, codebase indexing, and architectural context.],
     [*User Memory*], [`~/.claude/memory/`], [Global user preferences, workflow habits, and stylistic constraints across all local repositories.],
@@ -282,8 +214,5 @@ Follow style guide...")
     [*Session Transcripts*], [`~/.claude/history/`], [Full chronological JSONL record of conversation steps, tool calls, model outputs, and cost metrics.],
     [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific tool permissions, model overrides, and local paths.]
   )
-  #v(0.3pt)
-  #text(4.6pt, fill: luma(80))[
-    *Storage & Cache Paths*: Global Config: `~/.claude/` • Project Config: `<project>/.claude/` • History: `~/.claude/history/`
-  ]
+  #note(top-spacing: 0.3pt, size: 4.6pt, fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.claude/` • Project Config: `<project>/.claude/` • History: `~/.claude/history/`]
 ]

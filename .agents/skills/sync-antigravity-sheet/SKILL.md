@@ -1,12 +1,12 @@
 ---
 name: sync-antigravity-sheet
 description: >-
-  Audit, update, and synchronize the Google Antigravity 2.0 reference sheet (src/agy-sheet.typ) against the latest official Google Antigravity documentation, CLI reference, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
+  Audit, update, and synchronize the Google Antigravity 2.0 reference card (src/agy-card.typ) against the latest official Google Antigravity documentation, CLI reference, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
 ---
 
-# Sync Google Antigravity Reference Sheet
+# Sync Google Antigravity Reference Card
 
-This skill guides agents in auditing, validating, and updating the single-page printable reference sheet for **Google Antigravity 2.0** located at [`src/agy-sheet.typ`](src/agy-sheet.typ).
+This skill guides agents in auditing, validating, and updating the single-page printable reference card for **Google Antigravity 2.0** located at [`src/agy-card.typ`](src/agy-card.typ).
 
 ---
 
@@ -62,8 +62,8 @@ Always compile and verify single-page layout after any modification using the lo
 
 ```bash
 # 1. Compile PDF with local font assets
-typst compile --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
+typst compile --font-path assets/fonts src/agy-card.typ pdfs/agy-card.pdf
 
 # 2. Verify exact 1-page rendering (ensure only page 1 is produced)
-typst compile --font-path assets/fonts --format png --ppi 150 src/agy-sheet.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+typst compile --font-path assets/fonts --format png --ppi 150 src/agy-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
 ```
