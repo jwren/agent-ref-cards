@@ -1,6 +1,6 @@
 # Font Assets
 
-This directory contains TrueType (`.ttf`) font families downloaded from the official Google Fonts repository to ensure consistent, authentic Google typography when compiling printable reference sheets with Typst.
+This directory contains TrueType (`.ttf`) font families downloaded from the official Google Fonts repository to ensure consistent, authentic Google typography when compiling printable reference cards with Typst.
 
 ---
 
@@ -29,8 +29,8 @@ When compiling documents that use these fonts, pass `--font-path assets/fonts` s
 
 ```bash
 # Compile PDF with local font assets
-typst compile --font-path assets/fonts src/agy-sheet.typ pdfs/agy-sheet.pdf
+typst compile --font-path assets/fonts src/agy-card.typ pdfs/agy-card.pdf
 
 # Verify exact 1-page layout
-typst compile --font-path assets/fonts --format png --ppi 150 src/agy-sheet.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+typst compile --font-path assets/fonts --format png --ppi 150 src/agy-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
 ```

@@ -1,5 +1,5 @@
 ---
-name: sync-codex-sheet
+name: sync-codex-card
 description: >-
   Audit, update, and synchronize the OpenAI Codex CLI reference card (src/codex-card.typ) against official OpenAI documentation, Codex CLI command references, configuration architecture (AGENTS.md, config.toml), sandboxing policies, and release updates. Use whenever verifying Codex commands, discovering new flags/settings, updating approval rules, or maintaining 1-page Typst typesetting compliance.
 ---
@@ -49,7 +49,7 @@ Follow this step-by-step checklist to ensure accuracy and visual integrity:
 * **No Unnecessary Numbering**: Section headers must remain clean without numeric prefixes (e.g. `Slash Commands`, `Hooks`).
 
 ### Step 3: Typography & Layout Constraints
-* **Single-Page Constraint**: The reference sheet **must fit on exactly 1 page** (US Letter).
+* **Single-Page Constraint**: The reference card **must fit on exactly 1 page** (US Letter).
 * **Print Styling**: Use monochrome/grayscale luma tones (`luma(235..248)`) for badges/keycaps and high-contrast text for B&W printing.
 * **Grid Balance**: Maintain equal vertical balance between left and right columns.
 

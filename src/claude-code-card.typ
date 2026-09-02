@@ -1,7 +1,7 @@
 #import "template.typ": *
 
 #show: ref-doc.with(
-  title: "Anthropic Claude Code Quick Reference Sheet",
+  title: "Anthropic Claude Code Quick Reference Card",
   subtitle: "Anthropic Claude Code • August 2026",
   font-size: 5.15pt,
   title-size: 9.2pt,

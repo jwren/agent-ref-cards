@@ -111,7 +111,7 @@
 
 // Document Template Wrapper
 #let ref-doc(
-  title: "Google Antigravity Quick Reference Sheet",
+  title: "AI Agent Quick Reference Card",
   subtitle: "",
   paper: "us-letter",
   margin: (x: 0.38cm, top: 0.26cm, bottom: 0.26cm),
