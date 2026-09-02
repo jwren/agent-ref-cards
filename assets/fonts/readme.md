@@ -23,17 +23,17 @@ This directory contains TrueType (`.ttf`) font families downloaded from the offi
 
 ---
 
-## 3. Reference Card Architecture: Master vs. Handout
+## 3. Reference Card Architecture: Master vs. Handout Cards
 
-The repository maintains two distinct versions of the Google Antigravity card:
+The repository maintains two distinct versions for each tool family (Antigravity, Claude Code, and Codex):
 
-* **`src/agy/agy-master-card.typ` (Master Knowledge Base & Idea Repository)**:
-  - Serves as the complete master list with everything on it.
-  - When you have a new command, flag, workflow, or idea to capture going forward, add it directly to this master file.
+* **Master Catalog Cards (`*-master-card.typ`)**:
+  - Serves as the complete master list with everything on it (commands, flags, settings, workflows).
+  - When you have a new idea or feature to capture going forward, add it directly to the respective master file.
   - Not constrained by single-page physical print limits.
-* **`src/agy/agy-card.typ` (Curated 1-Page Handout)**:
-  - The focused, highly readable single-page cheat sheet designed to be printed and handed out.
-  - Pull contents over from `agy-master-card.typ` as needed, curating for high-frequency daily use while strictly adhering to the 1-page layout constraint and usability typography standards ($\ge 6.0\text{ pt}$ legibility floor).
+* **Quick Reference Handout Cards (`*-card.typ`)**:
+  - The focused, highly readable single-page cheat sheets designed to be printed and handed out.
+  - Pull contents over from the respective master card as needed, curating for high-frequency daily use while strictly adhering to the 1-page layout constraint and usability typography standards ($\ge 6.0\text{ pt}$ legibility floor, $\ge 0.25\text{ in}$ printer margins).
 
 ---
 

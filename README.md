@@ -30,17 +30,21 @@ pandoc --version
 ├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
 │   ├── template.typ        # Reusable typography and layout template component library
 │   ├── agy/                # Google Antigravity card sources
-│   │   ├── agy-card.typ        # Antigravity Quick Reference Card
-│   │   └── agy-master-card.typ # Antigravity Master Reference Card
-│   ├── claude/             # Anthropic Claude Code card source
-│   │   └── claude-code-card.typ
-│   └── codex/              # OpenAI Codex CLI card source
-│       └── codex-card.typ
+│   │   ├── agy-card.typ        # Antigravity IDE Quick Reference Card (1-Page Handout)
+│   │   └── agy-master-card.typ # Antigravity Master Reference Card (Comprehensive Catalog)
+│   ├── claude/             # Anthropic Claude Code card sources
+│   │   ├── claude-code-card.typ        # Claude Code Quick Reference Card (1-Page Handout)
+│   │   └── claude-code-master-card.typ # Claude Code Master Reference Card (Comprehensive Catalog)
+│   └── codex/              # OpenAI Codex CLI card sources
+│       ├── codex-card.typ        # Codex CLI Quick Reference Card (1-Page Handout)
+│       └── codex-master-card.typ # Codex CLI Master Reference Card (Comprehensive Catalog)
 ├── pdfs/           # Generated PDF outputs (ignored by Git)
 │   ├── agy-card.pdf
 │   ├── agy-master-card.pdf
 │   ├── claude-code-card.pdf
-│   └── codex-card.pdf
+│   ├── claude-code-master-card.pdf
+│   ├── codex-card.pdf
+│   └── codex-master-card.pdf
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
 ├── Makefile        # Automated build and verification workflows
 └── README.md
@@ -52,43 +56,45 @@ pandoc --version
 
 All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
-### Antigravity Card Architecture: Master vs. Handout
+### Reference Card Architecture: Master vs. Handout Cards
 
-The Antigravity reference card system is organized into two companion documents:
+Each tool family in this repository follows a two-tier card architecture:
 
-* **`src/agy/agy-master-card.typ` (Master Knowledge Base & Idea Capture)**:
-  - The comprehensive, living master catalog containing every command, flag, workflow, lifecycle state, setting, and idea.
-  - When new features or concepts arise, capture them directly here. It is not restricted by single-page print limits.
-* **`src/agy/agy-card.typ` (Curated 1-Page Handout)**:
-  - The focused, highly readable single-page reference card designed to be physically printed and handed out.
-  - Content is curated and pulled over from the master card as needed, strictly complying with the 1-page layout budget and typography usability standards ($\ge 6.0\text{ pt}$ legibility floor).
+* **Master Catalog Cards (`*-master-card.typ`)**:
+  - The comprehensive, living master knowledge base containing every command, flag, workflow, setting, permission rule, and newly captured idea.
+  - When new capabilities or concepts arise, capture them directly here.
+  - Master cards are not constrained to a single page.
+* **Quick Reference Handout Cards (`*-card.typ`)**:
+  - Curated, high-density single-page reference sheets designed to be physically printed and handed out.
+  - Content is curated and pulled over from the master catalog as needed, strictly complying with the 1-page layout budget, physical print-safe margins ($\ge 0.25\text{ in} / 0.62\text{ cm}$), and typography usability standards ($\ge 6.0\text{ pt}$ legibility floor).
 
 ### Quick Build with Make
 
 ```bash
-make all      # Compile all reference cards
-make agy      # Compile both Antigravity cards (quick & master)
-make verify   # Verify 1-page constraints
-make clean    # Clean output PDFs
+make all                 # Compile all 6 reference cards (quick & master)
+make agy                 # Compile both Antigravity cards (quick & master)
+make claude              # Compile both Claude Code cards (quick & master)
+make codex               # Compile both Codex cards (quick & master)
+make verify              # Verify 1-page constraints on all handout cards
+make clean               # Clean output PDFs
 ```
 
 ### 1. Compile Reference Cards (CLI)
 
-* **Google Antigravity Reference Card**:
+* **Google Antigravity Cards**:
   ```bash
   typst compile --root . --font-path assets/fonts src/agy/agy-card.typ pdfs/agy-card.pdf
-  ```
-* **Google Antigravity Master Reference Card**:
-  ```bash
   typst compile --root . --font-path assets/fonts src/agy/agy-master-card.typ pdfs/agy-master-card.pdf
   ```
-* **Claude Code Reference Card**:
+* **Claude Code Cards**:
   ```bash
   typst compile --root . --font-path assets/fonts src/claude/claude-code-card.typ pdfs/claude-code-card.pdf
+  typst compile --root . --font-path assets/fonts src/claude/claude-code-master-card.typ pdfs/claude-code-master-card.pdf
   ```
-* **OpenAI Codex Reference Card**:
+* **OpenAI Codex Cards**:
   ```bash
   typst compile --root . --font-path assets/fonts src/codex/codex-card.typ pdfs/codex-card.pdf
+  typst compile --root . --font-path assets/fonts src/codex/codex-master-card.typ pdfs/codex-master-card.pdf
   ```
 
 ### 2. Live Preview / Watch Mode
@@ -96,13 +102,9 @@ make clean    # Clean output PDFs
 Typst features instant recompilation upon saving changes:
 
 ```bash
-make watch-agy
-# or
-make watch-agy-master
-# or
-make watch-claude
-# or
-make watch-codex
+make watch-agy           # or make watch-agy-master
+make watch-claude        # or make watch-claude-master
+make watch-codex         # or make watch-codex-master
 ```
 
 ### 3. Compile Markdown via Pandoc with Typst Engine
