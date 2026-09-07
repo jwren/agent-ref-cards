@@ -112,7 +112,7 @@ def audit_pdf(pdf_path: str, floor: float = 6.0, min_margin: float = 18.0) -> bo
 
 def main():
     parser = argparse.ArgumentParser(description="Audit PDF fonts and printer margin usability.")
-    parser.add_argument("pdf", nargs="?", default="pdfs/agy-card.pdf", help="Path to PDF file to audit")
+    parser.add_argument("pdf", nargs="?", default="pdfs/agy-ide-card.pdf", help="Path to PDF file to audit")
     parser.add_argument("--floor", type=float, default=6.0, help="Minimum font size in points (default: 6.0)")
     parser.add_argument("--min-margin", type=float, default=18.0, help="Minimum printer margin in points (default: 18.0 pt / 0.25 in)")
     args = parser.parse_args()

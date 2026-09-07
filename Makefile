@@ -3,7 +3,7 @@ SRC_DIR := src
 OUT_DIR := pdfs
 TYPST := typst
 
-AGY_SRC := $(SRC_DIR)/agy/agy-card.typ
+AGY_SRC := $(SRC_DIR)/agy/agy-ide-card.typ
 AGY_MASTER_SRC := $(SRC_DIR)/agy/agy-master-card.typ
 CLAUDE_SRC := $(SRC_DIR)/claude/claude-code-card.typ
 CLAUDE_MASTER_SRC := $(SRC_DIR)/claude/claude-code-master-card.typ
@@ -11,20 +11,20 @@ CODEX_SRC := $(SRC_DIR)/codex/codex-card.typ
 CODEX_MASTER_SRC := $(SRC_DIR)/codex/codex-master-card.typ
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
 
-PDFS := $(OUT_DIR)/agy-card.pdf $(OUT_DIR)/agy-master-card.pdf \
+PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf \
         $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/claude-code-master-card.pdf \
         $(OUT_DIR)/codex-card.pdf $(OUT_DIR)/codex-master-card.pdf
 
-.PHONY: all clean verify agy agy-quick agy-master \
+.PHONY: all clean verify agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
-        watch-agy watch-agy-master \
+        watch-agy watch-agy-ide watch-agy-master \
         watch-claude watch-claude-master \
         watch-codex watch-codex-master help
 
 all: $(PDFS)
 
-$(OUT_DIR)/agy-card.pdf: $(AGY_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/agy-ide-card.pdf: $(AGY_SRC) $(TEMPLATE_SRC)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
@@ -55,8 +55,9 @@ $(OUT_DIR)/codex-master-card.pdf: $(CODEX_MASTER_SRC) $(TEMPLATE_SRC)
 	@echo "✓ Compiled: $@"
 
 # Group compilation targets
-agy: $(OUT_DIR)/agy-card.pdf $(OUT_DIR)/agy-master-card.pdf
-agy-quick: $(OUT_DIR)/agy-card.pdf
+agy: $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf
+agy-quick: $(OUT_DIR)/agy-ide-card.pdf
+agy-ide: $(OUT_DIR)/agy-ide-card.pdf
 agy-master: $(OUT_DIR)/agy-master-card.pdf
 
 claude: $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/claude-code-master-card.pdf
@@ -69,7 +70,9 @@ codex-master: $(OUT_DIR)/codex-master-card.pdf
 
 # Watch targets
 watch-agy:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_SRC) $(OUT_DIR)/agy-card.pdf
+	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_SRC) $(OUT_DIR)/agy-ide-card.pdf
+
+watch-agy-ide: watch-agy
 
 watch-agy-master:
 	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_MASTER_SRC) $(OUT_DIR)/agy-master-card.pdf
@@ -113,8 +116,9 @@ help:
 	@echo "Available targets:"
 	@echo "  make all                 - Compile all 6 reference cards (quick & master) to pdfs/"
 	@echo "  make verify              - Verify 1-page constraints on all handout cards"
-	@echo "  make agy                 - Compile both Google Antigravity cards (quick & master)"
-	@echo "  make agy-quick           - Compile Antigravity 1-page handout card"
+	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
+	@echo "  make agy-quick           - Compile Antigravity IDE 1-page handout card"
+	@echo "  make agy-ide             - Compile Antigravity IDE 1-page handout card"
 	@echo "  make agy-master          - Compile Antigravity master catalog card"
 	@echo "  make claude              - Compile both Claude Code cards (quick & master)"
 	@echo "  make claude-quick        - Compile Claude Code 1-page handout card"
@@ -122,7 +126,8 @@ help:
 	@echo "  make codex               - Compile both OpenAI Codex cards (quick & master)"
 	@echo "  make codex-quick         - Compile Codex 1-page handout card"
 	@echo "  make codex-master        - Compile Codex master catalog card"
-	@echo "  make watch-agy           - Live watch Antigravity handout card"
+	@echo "  make watch-agy           - Live watch Antigravity IDE handout card"
+	@echo "  make watch-agy-ide       - Live watch Antigravity IDE handout card"
 	@echo "  make watch-agy-master    - Live watch Antigravity master card"
 	@echo "  make watch-claude        - Live watch Claude Code handout card"
 	@echo "  make watch-claude-master - Live watch Claude Code master card"

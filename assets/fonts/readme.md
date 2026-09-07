@@ -43,11 +43,11 @@ When compiling documents that use these fonts, pass `--root .` and `--font-path 
 
 ```bash
 # Compile 1-page handout card
-typst compile --root . --font-path assets/fonts src/agy/agy-card.typ pdfs/agy-card.pdf
+typst compile --root . --font-path assets/fonts src/agy/agy-ide-card.typ pdfs/agy-ide-card.pdf
 
 # Compile master card
 typst compile --root . --font-path assets/fonts src/agy/agy-master-card.typ pdfs/agy-master-card.pdf
 
 # Verify exact 1-page layout on the handout card
-typst compile --root . --font-path assets/fonts --format png --ppi 150 src/agy/agy-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+typst compile --root . --font-path assets/fonts --format png --ppi 150 src/agy/agy-ide-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
 ```

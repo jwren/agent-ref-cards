@@ -1,12 +1,12 @@
 ---
 name: sync-antigravity-card
 description: >-
-  Audit, update, and synchronize the Google Antigravity 2.0 reference card (src/agy/agy-card.typ) against the latest official Google Antigravity documentation, CLI reference, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
+  Audit, update, and synchronize the Google Antigravity IDE 2.0 reference card (src/agy/agy-ide-card.typ) against the latest official Google Antigravity documentation, CLI reference, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
 ---
 
 # Sync Google Antigravity Reference Card
 
-This skill guides agents in auditing, validating, and updating the single-page printable reference card for **Google Antigravity 2.0** located at [`src/agy/agy-card.typ`](src/agy/agy-card.typ).
+This skill guides agents in auditing, validating, and updating the single-page printable reference card for **Google Antigravity 2.0** located at [`src/agy/agy-ide-card.typ`](src/agy/agy-ide-card.typ).
 
 ---
 
@@ -62,8 +62,8 @@ Always compile and verify single-page layout after any modification using the lo
 
 ```bash
 # 1. Compile PDF with local font assets and project root
-typst compile --root . --font-path assets/fonts src/agy/agy-card.typ pdfs/agy-card.pdf
+typst compile --root . --font-path assets/fonts src/agy/agy-ide-card.typ pdfs/agy-ide-card.pdf
 
 # 2. Verify exact 1-page rendering (ensure only page 1 is produced)
-typst compile --root . --font-path assets/fonts --format png --ppi 150 src/agy/agy-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+typst compile --root . --font-path assets/fonts --format png --ppi 150 src/agy/agy-ide-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
 ```

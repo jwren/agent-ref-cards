@@ -205,7 +205,7 @@ A standalone CLI script is provided in this skill at [`scripts/audit_card_fonts.
 
 ```bash
 # Run audit against any compiled PDF (validates 6.0 pt font floor & 18 pt / 0.25 in margin safety)
-.agents/skills/usability-of-cards/scripts/audit_card_fonts.py pdfs/agy-card.pdf
+.agents/skills/usability-of-cards/scripts/audit_card_fonts.py pdfs/agy-ide-card.pdf
 
 # Test with custom minimum floor or margin threshold
 .agents/skills/usability-of-cards/scripts/audit_card_fonts.py pdfs/claude-code-card.pdf --floor 6.5 --min-margin 18.0

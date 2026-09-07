@@ -30,7 +30,7 @@ pandoc --version
 ├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
 │   ├── template.typ        # Reusable typography and layout template component library
 │   ├── agy/                # Google Antigravity card sources
-│   │   ├── agy-card.typ        # Antigravity IDE Quick Reference Card (1-Page Handout)
+│   │   ├── agy-ide-card.typ    # Antigravity IDE Quick Reference Card (1-Page Handout)
 │   │   └── agy-master-card.typ # Antigravity Master Reference Card (Comprehensive Catalog)
 │   ├── claude/             # Anthropic Claude Code card sources
 │   │   ├── claude-code-card.typ        # Claude Code Quick Reference Card (1-Page Handout)
@@ -39,7 +39,7 @@ pandoc --version
 │       ├── codex-card.typ        # Codex CLI Quick Reference Card (1-Page Handout)
 │       └── codex-master-card.typ # Codex CLI Master Reference Card (Comprehensive Catalog)
 ├── pdfs/           # Generated PDF outputs (ignored by Git)
-│   ├── agy-card.pdf
+│   ├── agy-ide-card.pdf
 │   ├── agy-master-card.pdf
 │   ├── claude-code-card.pdf
 │   ├── claude-code-master-card.pdf
@@ -72,7 +72,7 @@ Each tool family in this repository follows a two-tier card architecture:
 
 ```bash
 make all                 # Compile all 6 reference cards (quick & master)
-make agy                 # Compile both Antigravity cards (quick & master)
+make agy                 # Compile both Antigravity cards (IDE & master)
 make claude              # Compile both Claude Code cards (quick & master)
 make codex               # Compile both Codex cards (quick & master)
 make verify              # Verify 1-page constraints on all handout cards
@@ -83,7 +83,7 @@ make clean               # Clean output PDFs
 
 * **Google Antigravity Cards**:
   ```bash
-  typst compile --root . --font-path assets/fonts src/agy/agy-card.typ pdfs/agy-card.pdf
+  typst compile --root . --font-path assets/fonts src/agy/agy-ide-card.typ pdfs/agy-ide-card.pdf
   typst compile --root . --font-path assets/fonts src/agy/agy-master-card.typ pdfs/agy-master-card.pdf
   ```
 * **Claude Code Cards**:
@@ -142,9 +142,9 @@ done
   ```
 * **Export pages as PNG images:**
   ```bash
-  typst compile --root . --font-path assets/fonts --format png --ppi 300 src/agy/agy-card.typ pdfs/agy-card-{p}.png
+  typst compile --root . --font-path assets/fonts --format png --ppi 300 src/agy/agy-ide-card.typ pdfs/agy-ide-card-{p}.png
   ```
 * **Export pages as SVG:**
   ```bash
-  typst compile --root . --font-path assets/fonts --format svg src/agy/agy-card.typ pdfs/agy-card-{p}.svg
+  typst compile --root . --font-path assets/fonts --format svg src/agy/agy-ide-card.typ pdfs/agy-ide-card-{p}.svg
   ```
