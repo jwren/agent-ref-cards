@@ -95,6 +95,7 @@
         [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`], [`~/.gemini/config/rules/`],
         [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
         [*Custom Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
+        [*Sidecars*], [`.agents/sidecars/<id>/sidecar.json`], [`~/.gemini/config/sidecars/`],
         [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
         [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
         [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`]

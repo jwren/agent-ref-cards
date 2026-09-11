@@ -40,14 +40,14 @@ Follow this step-by-step checklist to ensure accuracy and visual integrity:
    * **Customization Discovery Paths**:
      * Rules: `CLAUDE.md`, `.claude/rules/*.md` vs. global `~/.claude/CLAUDE.md`, `~/.claude/rules/`
      * Skills: `.claude/skills/<name>/SKILL.md` vs. global `~/.claude/skills/`
+     * Subagents: `.claude/agents/*.md` vs. global `~/.claude/agents/*.md`
      * Hooks: `.claude/settings.json` (`hooks`) vs. global `~/.claude/settings.json`
-     * MCP Config: `.claude/mcp.json` vs. global `~/.claude/mcp.json`
-     * Plugins: `.claude/plugins/<name>/` vs. global `~/.claude/plugins/`
+     * MCP Config: `.claude/mcp.json` vs. global `~/.claude.json` / `~/.claude/mcp.json`
      * JSON Configs: `.claude/settings.local.json` vs. `settings.json` vs. `~/.claude/settings.json`
    * **Configuration Precedence**: `CLI Flags` $\succ$ `Local (settings.local.json)` $\succ$ `Project (.claude/settings.json)` $\succ$ `User (~/.claude/settings.json)` $\succ$ `Managed Defaults`. Note: `CLAUDE.md` files concatenate root-to-CWD.
-   * **Hooks Event Handlers**: `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` matcher targets and validation contracts.
-   * **Permissions & Security Engine**: `Allow` $\succ$ `Ask` $\succ$ `Deny` precedence, tool matchers (`Bash`, `FileRead`, `FileEdit`, `GlobTool`, `GrepTool`, `MCP`), and MCP JSON-RPC architecture.
-   * **Memory & Project Architecture**: `CLAUDE.md` build/test/style rules, Project memory (`~/.claude/projects/<id>/memory/`), User memory (`~/.claude/memory/`), and `/compact` compaction.
+   * **Hooks Event Handlers**: `PreToolUse`, `PostToolUse`, and `WorktreeCreate` matcher targets, shell commands, and exit code validation contracts.
+   * **Permissions & Security Engine**: `Deny` $\succ$ `Ask` $\succ$ `Allow` precedence, tool matchers (`Bash`, `FileRead`, `FileEdit`, `GlobTool`, `GrepTool`, `MCP`), and MCP JSON-RPC architecture.
+   * **Memory & Project Architecture**: `CLAUDE.md` build/test/style rules, Project memory (`~/.claude/projects/<id>/memory/`), Subagent memory (`.claude/agent-memory/<name>/`), User memory (`~/.claude/memory/`), and `/compact` compaction.
 
 ### Step 2: Content Synchronization Rules
 * **Verbatim Accuracy**: Ensure command descriptions match official Anthropic documentation.
