@@ -100,7 +100,7 @@
         [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
         [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`]
       )
-      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: Workspace CWD-to-root $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
+      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
     ]
 
     #v(3.5pt)

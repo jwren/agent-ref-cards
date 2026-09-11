@@ -92,20 +92,20 @@
         columns: (0.90fr, 1.45fr, 1.45fr),
         inset: (x: 2.8pt, top: 2.5pt, bottom: 2.2pt),
         headers: ([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
-        [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `rules/`],
+        [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `~/.claude/rules/`],
         [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
-        [*Commands*], [`.claude/commands/`], [`~/.claude/commands/`],
+        [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
         [*Hooks*], [`.claude/settings.json` (`hooks`)], [`~/.claude/settings.json` (`hooks`)],
-        [*MCP Config*], [`.claude/mcp.json`, `settings.json`], [`~/.claude/mcp.json`],
+        [*MCP Config*], [`.claude/mcp.json`, `.mcp.json`], [`~/.claude.json`, `~/.claude/mcp.json`],
         [*JSON Configs*], [`.claude/settings.local.json`], [`~/.claude/settings.json`]
       )
-      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ Global (`~/.claude/`) $succ$ Defaults.]
+      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project $succ$ Global. Rules concatenate root-to-CWD.]
     ]
 
     #v(3.5pt)
 
-    #card(title: "Rules (`CLAUDE.md`)", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
-      #text(7.2pt)[Persistent architecture context and style conventions in `CLAUDE.md`:]
+    #card(title: "Rules (`CLAUDE.md` & `rules/`)", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
+      #text(7.2pt)[Persistent architecture context (`CLAUDE.md`) and path-gated rules (`paths:` in `rules/*.md`):]
       #v(1.5pt)
       #codeblock("# Build & Test Commands
 - npm run build: Compile TypeScript source
@@ -128,17 +128,16 @@ description: Systematic PR diff analysis and lint inspection workflow
 
     #v(3.5pt)
 
-    #card(title: "Hooks", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
+    #card(title: "Lifecycle Hooks", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
       #ref-table(
-        columns: (0.95fr, 0.95fr, 1.80fr),
+        columns: (0.95fr, 1.05fr, 1.70fr),
         inset: (x: 2.8pt, top: 2.5pt, bottom: 2.2pt),
         headers: ([*Event*], [*Matcher Target*], [*Purpose & Control Contract*]),
-        [`PreToolUse`], [Tool regex (`*`, `Bash`)], [Gate tool calls (`allow`, `deny`, `ask`, validator exit code).],
-        [`PostToolUse`], [Tool regex (`*`, `Bash`)], [Post-tool execution cleanup, lint auto-fixes, diagnostics.],
-        [`PreInvocation`], [Flat array], [Inject instructions or context prompts before model turn.],
-        [`PostInvocation`], [Flat array], [Inspect model outputs, audit tokens, and telemetry.],
-        [`Stop`], [Flat array], [Block termination if background tasks are running.]
+        [`PreToolUse`], [Tool regex (`*`, `Bash`, `Edit`)], [Gate execution; exit `0` allows, exit `2` blocks and returns stderr.],
+        [`PostToolUse`], [Tool regex (`*`, `Edit|Write`)], [Post-tool execution: auto-formatters (Prettier/Black), lint fixes.],
+        [`WorktreeCreate`], [Shell command], [Environment setup when Claude initializes an isolated Git worktree.]
       )
+      #note(top-spacing: 1.6pt, size: 6.8pt)[*Config*: `.claude/settings.json` • *Contract*: JSON via stdin; deterministic shell exit codes.]
     ]
   ]
 )
@@ -152,6 +151,7 @@ description: Systematic PR diff analysis and lint inspection workflow
     headers: ([*Architecture Item*], [*Storage Location*], [*Purpose & Lifecycle Role*]),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
     [*Project Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned project patterns, codebase indexing, and architectural context.],
+    [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory and learnings across invocations of specialized subagents.],
     [*User Memory*], [`~/.claude/memory/`], [Global user preferences, workflow habits, and stylistic constraints across all local repositories.],
     [*Compacted History*], [`/compact` command], [Summarizes conversational transcript into dense context when context window fills up.],
     [*Session Transcripts*], [`~/.claude/history/`], [Full chronological JSONL record of conversation steps, tool calls, model outputs, and cost metrics.],
