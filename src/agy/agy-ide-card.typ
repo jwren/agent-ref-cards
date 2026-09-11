@@ -92,7 +92,7 @@
         columns: (0.90fr, 1.45fr, 1.45fr),
         inset: (x: 2.8pt, top: 2.5pt, bottom: 2.2pt),
         headers: ([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
-        [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`], [`~/.gemini/config/rules/`],
+        [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md`], [`~/.gemini/config/rules/`],
         [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
         [*Custom Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
         [*Sidecars*], [`.agents/sidecars/<id>/sidecar.json`], [`~/.gemini/config/sidecars/`],
@@ -106,7 +106,7 @@
     #v(3.5pt)
 
     #card(title: "Rules", title-size: 8.8pt, inset: (x: 3.4pt, top: 2.8pt, bottom: 2.8pt))[
-      #text(7.2pt)[Persistent instructions and guidelines loaded across sessions (`GEMINI.md` or `.agents/rules/`).]
+      #text(7.2pt)[Persistent instructions and guidelines loaded across sessions (`GEMINI.md`, `AGENTS.md`, or `.agents/rules/`).]
       #v(1.5pt)
       #codeblock("# Code Quality Rules
 - Always run static analysis and unit tests before completing tasks.
