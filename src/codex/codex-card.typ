@@ -65,7 +65,7 @@
         [`never` / `full-auto`], [Executes terminal commands and tool calls automatically without prompts.],
         [`isolated-sandbox`], [Enforces restricted OS kernel container sandbox (Landlock/seccomp).]
       )
-      #note(top-spacing: 1.8pt, size: 6.8pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Sandboxes*: Landlock (Linux), sandbox-exec (macOS).]
+      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Sandboxes*: Landlock (Linux), sandbox-exec (macOS), AppContainer (Win).]
     ]
   ],
   [
@@ -85,27 +85,27 @@
       )
     ]
 
-    #v(4.2pt)
+    #v(3.8pt)
 
     #card(title: "Customization Discovery Paths & Precedence", title-size: 8.8pt, inset: (x: 3.4pt, top: 3.0pt, bottom: 3.0pt))[
       #ref-table(
         columns: (0.90fr, 1.45fr, 1.45fr),
         inset: (x: 2.8pt, top: 2.7pt, bottom: 2.4pt),
         headers: ([*Customization*], [*Workspace Path (High Pri)*], [*Global Path (Fallback)*]),
-        [*Rules*], [`AGENTS.md`, `.codex/rules/*.md`], [`~/.codex/AGENTS.md`, `rules/`],
+        [*Rules*], [`AGENTS.md`, `.codex/rules/*.md`], [`~/.codex/AGENTS.md`, `~/.codex/rules/`],
         [*Skills*], [`.codex/skills/<name>/SKILL.md`], [`~/.codex/skills/`],
         [*Config*], [`.codex/config.toml`], [`~/.codex/config.toml`],
         [*Hooks*], [`.codex/hooks.json`], [`~/.codex/hooks.json`],
         [*MCP Config*], [`[mcp_servers.<name>]` in config], [`~/.codex/config.toml`],
-        [*JSON Configs*], [`.codex/settings.json`], [`~/.codex/settings.json`]
+        [*Local Config*], [`.codex/config.local.toml`], [---]
       )
-      #note(top-spacing: 1.8pt, size: 6.8pt)[*Precedence*: CLI Flags $succ$ Workspace (`.codex/config.toml`) $succ$ Global (`~/.codex/`) $succ$ Defaults.]
+      #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: CLI Flags $succ$ Local (`config.local.toml`) $succ$ Workspace $succ$ Global. Rules walk CWD-to-root.]
     ]
 
-    #v(4.2pt)
+    #v(3.8pt)
 
-    #card(title: "Rules (`AGENTS.md`)", title-size: 8.8pt, inset: (x: 3.4pt, top: 3.0pt, bottom: 3.0pt))[
-      #text(7.2pt)[Persistent architecture context and style conventions in `AGENTS.md`:]
+    #card(title: "Rules (`AGENTS.md` & `rules/`)", title-size: 8.8pt, inset: (x: 3.4pt, top: 3.0pt, bottom: 3.0pt))[
+      #text(7.2pt)[Persistent architecture context (`AGENTS.md`) and path-gated rules (`.codex/rules/*.md`):]
       #v(1.8pt)
       #codeblock("# Build & Test Commands
 - pytest tests/: Run unit and integration tests
@@ -114,7 +114,7 @@
 - Follow PEP 8 standards; enforce explicit type annotations.")
     ]
 
-    #v(4.2pt)
+    #v(3.8pt)
 
     #card(title: "Skills", title-size: 8.8pt, inset: (x: 3.4pt, top: 3.0pt, bottom: 3.0pt))[
       #text(7.2pt)[On-demand procedural workflows in `.codex/skills/<name>/SKILL.md`:]
@@ -126,7 +126,7 @@ description: Systematic PR diff analysis and lint inspection workflow
 # Instructions ...")
     ]
 
-    #v(4.2pt)
+    #v(3.8pt)
 
     #card(title: "Hooks", title-size: 8.8pt, inset: (x: 3.4pt, top: 3.0pt, bottom: 3.0pt))[
       #ref-table(
