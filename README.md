@@ -1,6 +1,33 @@
-# agent-ref-cards
+# agent-ref-cards Blueprint
 
+## System Overview
 Modern, automated Markdown-to-PDF and Typst typesetting pipeline for AI Agent Reference Cards.
+
+This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools (Google Antigravity 2.0, Anthropic Claude Code, OpenAI Codex).
+
+## Subdirectories & System Boundaries
+- [`src`](./src/README.md): Central source tree containing card source documents and the shared layout template library (`template.typ`).
+  - [`src/agy`](./src/agy/README.md): Google Antigravity 2.0 reference card definitions (IDE handout and master catalog).
+  - [`src/claude`](./src/claude/README.md): Anthropic Claude Code reference card definitions (handout and master catalog).
+  - [`src/codex`](./src/codex/README.md): OpenAI Codex CLI reference card definitions (handout and master catalog).
+- `assets/fonts`: Bundled typography assets (Roboto, Roboto Mono, Inter, Open Sans) utilized by the Typst compiler.
+- `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control).
+- `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-claude-code-card`, `sync-codex-card`, `typst`, `usability-of-cards`).
+
+## Global Invariants
+- **Two-Tier Card Architecture**:
+  - **Quick Reference Handout Cards (`*-card.typ`)**: Must strictly comply with the 1-page layout budget (1 page only), physical print-safe margins ($\ge 0.25\text{ in} / 0.60\text{ cm}$), and typography usability floor ($\ge 6.0\text{ pt}$).
+  - **Master Catalog Cards (`*-master-card.typ`)**: Comprehensive, living knowledge bases unconstrained by single-page limits; newly released commands, flags, workflows, settings, or permissions must be cataloged here first.
+- **Verification Integrity**: Any change to handout cards must pass `make verify` (renders at 150 PPI and asserts exact 1-page output count).
+- **Font Dependency**: Compilation must reference the repository fonts root (`--font-path assets/fonts`).
+
+## Global Side Effects
+- Compilation generates output PDFs in [`pdfs/`](./pdfs/) and temporary PNG artifacts during 1-page verification (`page-check-*.png`).
+- No external network calls, database connections, or background daemon processes.
+
+## System Verification
+- Run: `make verify` (Validates 1-page constraint across all handout cards)
+- Run: `make all` (Compiles all quick reference and master catalog cards into `pdfs/`)
 
 ---
 
@@ -56,18 +83,6 @@ pandoc --version
 
 All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
-### Reference Card Architecture: Master vs. Handout Cards
-
-Each tool family in this repository follows a two-tier card architecture:
-
-* **Master Catalog Cards (`*-master-card.typ`)**:
-  - The comprehensive, living master knowledge base containing every command, flag, workflow, setting, permission rule, and newly captured idea.
-  - When new capabilities or concepts arise, capture them directly here.
-  - Master cards are not constrained to a single page.
-* **Quick Reference Handout Cards (`*-card.typ`)**:
-  - Curated, high-density single-page reference sheets designed to be physically printed and handed out.
-  - Content is curated and pulled over from the master catalog as needed, strictly complying with the 1-page layout budget, physical print-safe margins ($\ge 0.25\text{ in} / 0.62\text{ cm}$), and typography usability standards ($\ge 6.0\text{ pt}$ legibility floor).
-
 ### Quick Build with Make
 
 ```bash
@@ -86,7 +101,7 @@ make clean               # Clean output PDFs
   typst compile --root . --font-path assets/fonts src/agy/agy-ide-card.typ pdfs/agy-ide-card.pdf
   typst compile --root . --font-path assets/fonts src/agy/agy-master-card.typ pdfs/agy-master-card.pdf
   ```
-* **Claude Code Cards**:
+* **Anthropic Claude Code Cards**:
   ```bash
   typst compile --root . --font-path assets/fonts src/claude/claude-code-card.typ pdfs/claude-code-card.pdf
   typst compile --root . --font-path assets/fonts src/claude/claude-code-master-card.typ pdfs/claude-code-master-card.pdf
