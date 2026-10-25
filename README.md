@@ -10,6 +10,7 @@ This repository publishes high-density, print-ready quick reference handout card
   - [`src/agy`](./src/agy/README.md): Google Antigravity 2.0 reference card definitions (IDE handout and master catalog).
   - [`src/claude`](./src/claude/README.md): Anthropic Claude Code reference card definitions (handout and master catalog).
   - [`src/codex`](./src/codex/README.md): OpenAI Codex CLI reference card definitions (handout and master catalog).
+  - [`src/egm`](./src/egm/README.md): Elephant-Goldfish Model (EGM) reference card definitions (handout).
 - `assets/fonts`: Bundled typography assets (Roboto, Roboto Mono, Inter, Open Sans) utilized by the Typst compiler.
 - `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control).
 - `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-claude-code-card`, `sync-codex-card`, `typst`, `usability-of-cards`).
@@ -62,16 +63,19 @@ pandoc --version
 │   ├── claude/             # Anthropic Claude Code card sources
 │   │   ├── claude-code-card.typ        # Claude Code Quick Reference Card (1-Page Handout)
 │   │   └── claude-code-master-card.typ # Claude Code Master Reference Card (Comprehensive Catalog)
-│   └── codex/              # OpenAI Codex CLI card sources
-│       ├── codex-card.typ        # Codex CLI Quick Reference Card (1-Page Handout)
-│       └── codex-master-card.typ # Codex CLI Master Reference Card (Comprehensive Catalog)
+│   ├── codex/              # OpenAI Codex CLI card sources
+│   │   ├── codex-card.typ        # Codex CLI Quick Reference Card (1-Page Handout)
+│   │   └── codex-master-card.typ # Codex CLI Master Reference Card (Comprehensive Catalog)
+│   └── egm/                # Elephant-Goldfish Model (EGM) card sources
+│       └── egm-card.typ          # EGM Quick Reference Card (1-Page Handout)
 ├── pdfs/           # Generated PDF outputs (ignored by Git)
 │   ├── agy-ide-card.pdf
 │   ├── agy-master-card.pdf
 │   ├── claude-code-card.pdf
 │   ├── claude-code-master-card.pdf
 │   ├── codex-card.pdf
-│   └── codex-master-card.pdf
+│   ├── codex-master-card.pdf
+│   └── egm-card.pdf
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
 ├── Makefile        # Automated build and verification workflows
 └── README.md
@@ -86,10 +90,11 @@ All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 ### Quick Build with Make
 
 ```bash
-make all                 # Compile all 6 reference cards (quick & master)
+make all                 # Compile all reference cards (quick & master)
 make agy                 # Compile both Antigravity cards (IDE & master)
 make claude              # Compile both Claude Code cards (quick & master)
 make codex               # Compile both Codex cards (quick & master)
+make egm                 # Compile Elephant-Goldfish Model 1-page handout card
 make verify              # Verify 1-page constraints on all handout cards
 make clean               # Clean output PDFs
 ```
@@ -111,6 +116,10 @@ make clean               # Clean output PDFs
   typst compile --root . --font-path assets/fonts src/codex/codex-card.typ pdfs/codex-card.pdf
   typst compile --root . --font-path assets/fonts src/codex/codex-master-card.typ pdfs/codex-master-card.pdf
   ```
+* **Elephant-Goldfish Model (EGM) Card**:
+  ```bash
+  typst compile --root . --font-path assets/fonts src/egm/egm-card.typ pdfs/egm-card.pdf
+  ```
 
 ### 2. Live Preview / Watch Mode
 
@@ -120,6 +129,7 @@ Typst features instant recompilation upon saving changes:
 make watch-agy           # or make watch-agy-master
 make watch-claude        # or make watch-claude-master
 make watch-codex         # or make watch-codex-master
+make watch-egm           # live watch EGM handout card
 ```
 
 ### 3. Compile Markdown via Pandoc with Typst Engine

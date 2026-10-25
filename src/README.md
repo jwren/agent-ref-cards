@@ -17,9 +17,10 @@ Root source directory containing all Typst reference card definitions and the co
   - [`agy`](./agy/README.md): Google Antigravity 2.0 IDE quick reference handout and master catalog cards.
   - [`claude`](./claude/README.md): Anthropic Claude Code quick reference handout and master catalog cards.
   - [`codex`](./codex/README.md): OpenAI Codex CLI quick reference handout and master catalog cards.
+  - [`egm`](./egm/README.md): Elephant-Goldfish Model (EGM) quick reference handout card.
 
 ## Invariants
-- **Separation of Style & Content**: Document files (`agy/*.typ`, `claude/*.typ`, `codex/*.typ`) consume `template.typ` primitives rather than defining ad-hoc page frames or low-level layout rules.
+- **Separation of Style & Content**: Document files (`agy/*.typ`, `claude/*.typ`, `codex/*.typ`, `egm/*.typ`) consume `template.typ` primitives rather than defining ad-hoc page frames or low-level layout rules.
 - **Minimum Usability Floor**: `template.typ` primitives enforce a strict minimum legible text floor ($\ge 6.0\text{ pt}$ for annotations/tags/badges, typically $7.0\text{ pt}$ to $7.6\text{ pt}$ for table content).
 - **Consistent Page Geometry**: All handout cards target `us-letter` with physical print-safe margins ($\ge 0.60\text{ cm}$).
 
