@@ -10,21 +10,24 @@ CLAUDE_MASTER_SRC := $(SRC_DIR)/claude/claude-code-master-card.typ
 CODEX_SRC := $(SRC_DIR)/codex/codex-card.typ
 CODEX_MASTER_SRC := $(SRC_DIR)/codex/codex-master-card.typ
 EGM_SRC := $(SRC_DIR)/egm/egm-card.typ
+JJ_SRC := $(SRC_DIR)/jj/jj-card.typ
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
 
 PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf \
         $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/claude-code-master-card.pdf \
         $(OUT_DIR)/codex-card.pdf $(OUT_DIR)/codex-master-card.pdf \
-        $(OUT_DIR)/egm-card.pdf
+        $(OUT_DIR)/egm-card.pdf \
+        $(OUT_DIR)/jj-card.pdf
 
 .PHONY: all clean verify agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
         egm egm-quick \
+        jj jj-quick \
         watch-agy watch-agy-ide watch-agy-master \
         watch-claude watch-claude-master \
         watch-codex watch-codex-master \
-        watch-egm help
+        watch-egm watch-jj help
 
 all: $(PDFS)
 
@@ -63,6 +66,11 @@ $(OUT_DIR)/egm-card.pdf: $(EGM_SRC) $(TEMPLATE_SRC)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
+$(OUT_DIR)/jj-card.pdf: $(JJ_SRC) $(TEMPLATE_SRC)
+	@mkdir -p $(OUT_DIR)
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
+	@echo "✓ Compiled: $@"
+
 # Group compilation targets
 agy: $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf
 agy-quick: $(OUT_DIR)/agy-ide-card.pdf
@@ -79,6 +87,9 @@ codex-master: $(OUT_DIR)/codex-master-card.pdf
 
 egm: $(OUT_DIR)/egm-card.pdf
 egm-quick: $(OUT_DIR)/egm-card.pdf
+
+jj: $(OUT_DIR)/jj-card.pdf
+jj-quick: $(OUT_DIR)/jj-card.pdf
 
 # Watch targets
 watch-agy:
@@ -104,8 +115,11 @@ watch-codex-master:
 watch-egm:
 	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(EGM_SRC) $(OUT_DIR)/egm-card.pdf
 
+watch-jj:
+	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(JJ_SRC) $(OUT_DIR)/jj-card.pdf
+
 # Verification targets (validates 1-page constraints on handout cards)
-ONE_PAGE_CARDS := $(AGY_SRC) $(CLAUDE_SRC) $(CODEX_SRC) $(EGM_SRC)
+ONE_PAGE_CARDS := $(AGY_SRC) $(CLAUDE_SRC) $(CODEX_SRC) $(EGM_SRC) $(JJ_SRC)
 
 verify: all
 	@echo "Verifying 1-page constraints on handout cards..."
@@ -143,6 +157,8 @@ help:
 	@echo "  make codex-master        - Compile Codex master catalog card"
 	@echo "  make egm                 - Compile Elephant-Goldfish Model 1-page handout card"
 	@echo "  make egm-quick           - Compile Elephant-Goldfish Model 1-page handout card"
+	@echo "  make jj                  - Compile Jujutsu (jj) 1-page handout card"
+	@echo "  make jj-quick            - Compile Jujutsu (jj) 1-page handout card"
 	@echo "  make watch-agy           - Live watch Antigravity IDE handout card"
 	@echo "  make watch-agy-ide       - Live watch Antigravity IDE handout card"
 	@echo "  make watch-agy-master    - Live watch Antigravity master card"
@@ -151,4 +167,5 @@ help:
 	@echo "  make watch-codex         - Live watch Codex handout card"
 	@echo "  make watch-codex-master  - Live watch Codex master card"
 	@echo "  make watch-egm           - Live watch Elephant-Goldfish Model handout card"
+	@echo "  make watch-jj            - Live watch Jujutsu (jj) handout card"
 	@echo "  make clean               - Remove generated outputs in pdfs/"
