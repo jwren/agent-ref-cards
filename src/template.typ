@@ -91,10 +91,13 @@
   brand-color: default-brand-color,
   border-color: default-border-color,
   inset: default-card-inset,
+  dense: false,
   ..args
 ) = {
   let pos = args.pos()
   let named = args.named()
+
+  let is-dense = if "dense" in named { named.dense } else { dense }
 
   let resolved-title = if title != none {
     title
@@ -107,9 +110,9 @@
   }
 
   let body = if pos.len() > 1 { pos.at(1) } else if pos.len() == 1 { pos.at(0) } else { [] }
-  let resolved-inset = if "inset" in named { named.inset } else { inset }
-  let resolved-title-size = if "title-size" in named { named.at("title-size") } else { title-size }
-  let resolved-title-spacing = if "title-spacing" in named { named.at("title-spacing") } else { title-spacing }
+  let resolved-inset = if "inset" in named { named.inset } else if is-dense { 2.6pt } else { inset }
+  let resolved-title-size = if "title-size" in named { named.at("title-size") } else if is-dense { 6.0pt } else { title-size }
+  let resolved-title-spacing = if "title-spacing" in named { named.at("title-spacing") } else if is-dense { 0.3pt } else { title-spacing }
 
   block(
     stroke: border-color,
@@ -123,6 +126,9 @@
     }
   )
 }
+
+// Compact/Dense card for master catalog cards
+#let dense-card(..args) = card(dense: true, ..args)
 
 // Reusable Reference Table with smart header auto-bolding & optional zebra stripes
 #let ref-table(
