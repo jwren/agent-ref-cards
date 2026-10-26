@@ -6,9 +6,10 @@ Root source directory containing all Typst reference card definitions and the co
 ## Interface
 - [`template.typ`](./template.typ): Shared Typst template library exporting core layout and styling primitives:
   - `ref-doc(title, subtitle, paper, margin, font-family, font-size, ...)`: Document wrapper enforcing page geometry, base typography, and running headers.
-  - `card(title, border-color, brand-color, inset, title-size, title-spacing, body)`: Standard bordered card container.
-  - `ref-table(columns, headers, inset, align, brand-color, border-color, ...)`: Styled data grid for commands, shortcuts, and descriptions.
-  - `kbd(k, size)`: Keycap badge enforcing a visual legibility floor for keyboard shortcuts.
+  - `card(title, ...)` / `#card("Title")[body]`: Standard bordered card container accepting positional or named titles with ergonomic defaults.
+  - `two-col(left, right, columns, gutter)`: Clean 2-column layout helper replacing raw nested `#grid` calls.
+  - `ref-table(columns, headers, inset, align, zebra, condensed, ...)`: Styled data grid for commands and shortcuts with auto-bold string headers and optional zebra striping.
+  - `kbd(k, size)` / `keys(..items, sep)` / `kbd-pair(mac, win)`: Keycap badge and shortcut pair builders that auto-scale without manual size repetition.
   - `tag(label, fill, stroke, text-fill, size, weight)` / `tag-cli`, `tag-ide`, `tag-all`: Scope tagging badges.
   - `badge(label, fill, stroke, text-fill, size)` / `badge-running`, `badge-done`, `badge-error`, `badge-killed`: Status indicators.
   - `codeblock(c, size, font)`: Syntax/monospace display box.

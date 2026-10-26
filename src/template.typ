@@ -1,19 +1,35 @@
 // template.typ — Reusable layout and styling template for Reference Cards / Quick References
-// Complies with typst best practices: clean separation of layout/styling from content.
+// Complies with Typst best practices: clean separation of layout/styling from content.
 
 #let default-brand-color = black
 #let default-header-fill = luma(242)
 #let default-border-color = luma(180)
+#let default-card-inset = (x: 3.4pt, top: 2.8pt, bottom: 2.8pt)
+#let default-table-inset = (x: 2.8pt, top: 2.6pt, bottom: 2.2pt)
 
-// Keyboard shortcut pill (enforcing human-readable minimum floor)
+// Keyboard shortcut pill
 #let kbd(k, size: auto) = box(
   fill: luma(248),
   stroke: 0.4pt + luma(140),
   inset: (x: 1.8pt, y: 0.8pt),
   radius: 1.5pt,
   baseline: 0%,
-  text(size: if size == auto { 6.0pt } else { size }, weight: "bold", k)
+  text(size: if size == auto { 0.90em } else { size }, weight: "bold", k)
 )
+
+// Convenient multi-key / platform shortcut pair: #keys("⌘+P", "Ctrl+P") or #keys("Tab", "Shift+Tab")
+#let keys(..items, sep: " / ") = {
+  let list = items.pos()
+  let elements = ()
+  for (i, item) in list.enumerate() {
+    if i > 0 { elements.push(sep) }
+    elements.push(if type(item) == str { kbd(item) } else { item })
+  }
+  elements.join()
+}
+
+// Pair shortcut alias
+#let kbd-pair(mac, win, sep: " / ") = keys(mac, win, sep: sep)
 
 // Scope tags
 #let tag(label, fill: luma(235), stroke: luma(180), text-fill: luma(20), size: auto, weight: "bold") = box(
@@ -51,7 +67,7 @@
   inset: (x: 2.5pt, y: 1.4pt),
   radius: 1.5pt,
   width: 100%,
-  text(size: if size == auto { 6.0pt } else { size }, font: font, c)
+  text(size: if size == auto { 6.2pt } else { size }, font: font, c)
 )
 
 // Subsection header within a card
@@ -62,51 +78,105 @@
 }
 
 // Subtle note / annotation text (enforces 6.0pt minimum floor)
-#let note(content, size: 6.0pt, fill: black, top-spacing: 0.4pt) = {
+#let note(content, size: 6.8pt, fill: black, top-spacing: 1.6pt) = {
   v(top-spacing)
   text(size, fill: fill)[#content]
 }
 
-// Section card component
+// Section card component — accepts both positional #card("Title")[Body] and named #card(title: "Title")[Body]
 #let card(
   title: none,
-  border-color: default-border-color,
+  title-size: 8.8pt,
+  title-spacing: 0.8pt,
   brand-color: default-brand-color,
-  inset: (x: 2.6pt, top: 1.8pt, bottom: 2.0pt),
-  title-size: 7.8pt,
-  title-spacing: 0.6pt,
-  body
-) = block(
-  stroke: border-color,
-  inset: inset,
-  radius: 2pt,
-  width: 100%,
-  if title != none {
-    text(title-size, weight: "bold", fill: brand-color)[#title] + v(title-spacing) + body
-  } else {
-    body
-  }
-)
+  border-color: default-border-color,
+  inset: default-card-inset,
+  ..args
+) = {
+  let pos = args.pos()
+  let named = args.named()
 
-// Reusable Reference Table
+  let resolved-title = if title != none {
+    title
+  } else if "title" in named {
+    named.title
+  } else if pos.len() > 1 {
+    pos.at(0)
+  } else {
+    none
+  }
+
+  let body = if pos.len() > 1 { pos.at(1) } else if pos.len() == 1 { pos.at(0) } else { [] }
+  let resolved-inset = if "inset" in named { named.inset } else { inset }
+  let resolved-title-size = if "title-size" in named { named.at("title-size") } else { title-size }
+  let resolved-title-spacing = if "title-spacing" in named { named.at("title-spacing") } else { title-spacing }
+
+  block(
+    stroke: border-color,
+    inset: resolved-inset,
+    radius: 2pt,
+    width: 100%,
+    if resolved-title != none {
+      text(resolved-title-size, weight: "bold", fill: brand-color)[#resolved-title] + v(resolved-title-spacing) + body
+    } else {
+      body
+    }
+  )
+}
+
+// Reusable Reference Table with smart header auto-bolding & optional zebra stripes
 #let ref-table(
   columns: (),
   headers: (),
-  inset: (x: 2.0pt, top: 1.3pt, bottom: 1.1pt),
+  inset: default-table-inset,
   align: top,
   brand-color: default-brand-color,
   border-color: default-border-color,
   header-fill: default-header-fill,
   header-stroke: 0.6pt,
+  zebra: false,
+  zebra-fill: luma(250),
+  condensed: false,
   ..cells
-) = table(
+) = {
+  let formatted-headers = headers.map(h => if type(h) == str { [*#h*] } else { h })
+  let cell-fill = (x, y) => if y == 0 {
+    header-fill
+  } else if zebra and calc.even(y) {
+    zebra-fill
+  } else {
+    none
+  }
+
+  let tbl = table(
+    columns: columns,
+    inset: inset,
+    align: align,
+    stroke: (x, y) => if y == 0 { (bottom: header-stroke + brand-color) } else { (bottom: 0.2pt + border-color) },
+    fill: cell-fill,
+    table.header(..formatted-headers),
+    ..cells
+  )
+
+  if condensed {
+    set text(stretch: 75%)
+    tbl
+  } else {
+    tbl
+  }
+}
+
+// Reusable 2-Column Grid Layout Helper
+#let two-col(
+  left,
+  right,
+  columns: (1.05fr, 0.95fr),
+  gutter: 7pt
+) = grid(
   columns: columns,
-  inset: inset,
-  align: align,
-  stroke: (x, y) => if y == 0 { (bottom: header-stroke + brand-color) } else { (bottom: 0.2pt + border-color) },
-  fill: (x, y) => if y == 0 { header-fill } else { none },
-  table.header(..headers),
-  ..cells
+  gutter: gutter,
+  left,
+  right
 )
 
 // Document Template Wrapper
@@ -114,16 +184,17 @@
   title: "AI Agent Quick Reference Card",
   subtitle: "",
   paper: "us-letter",
-  margin: (x: 0.38cm, top: 0.26cm, bottom: 0.26cm),
+  margin: (x: 0.60cm, top: 0.60cm, bottom: 0.60cm),
   font-family: ("Roboto", "Helvetica Neue", "Arial"),
-  font-size: 6.8pt,
+  title-font: ("Google Sans", "Plus Jakarta Sans", "Roboto", "Helvetica Neue", "Arial"),
+  font-size: 7.4pt,
   raw-font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"),
-  raw-size: 6.2pt,
-  title-size: 11.5pt,
-  subtitle-size: 6.5pt,
+  raw-size: 6.6pt,
+  title-size: 13.0pt,
+  subtitle-size: 7.2pt,
   title-spacing: 0.1pt,
   header-spacing: 0.6pt,
-  leading: 0.32em,
+  leading: 0.35em,
   spacing: 0.28em,
   brand-color: default-brand-color,
   body
@@ -133,7 +204,11 @@
   set par(justify: false, leading: leading, spacing: spacing)
   show raw: set text(font: raw-font, size: raw-size)
 
-  align(center)[#text(title-size, weight: "bold", fill: brand-color)[#title] \ #v(title-spacing) #text(subtitle-size, fill: luma(90))[#subtitle]]
+  align(center)[
+    #text(title-size, weight: "bold", font: title-font, fill: brand-color)[#title] \
+    #v(title-spacing)
+    #text(subtitle-size, fill: luma(90))[#subtitle]
+  ]
   v(header-spacing)
   body
 }
