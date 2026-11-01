@@ -2,12 +2,12 @@
 
 #show: ref-doc.with(
   title: "Jujutsu (jj) Quick Reference Card",
-  subtitle: "Git-Compatible Distributed Version Control • Mental Models, Workflows & Git Migration",
+  subtitle: "Git-Compatible Distributed Version Control • Mental Models, Workflows, Revsets & Git Migration",
   font-size: 7.3pt,
   raw-size: 6.4pt,
   title-size: 13.0pt,
   subtitle-size: 7.2pt,
-  margin: (x: 0.60cm, top: 0.58cm, bottom: 0.58cm),
+  margin: (x: 0.60cm, top: 0.60cm, bottom: 0.60cm),
   leading: 0.34em,
   spacing: 0.26em,
 )
@@ -38,6 +38,7 @@
       [`jj new [<rev>]`], [*Advance Work*: Finalize current commit and open a new empty working copy revision (default parent: current `@`).],
       [`jj commit -m "..."`], [*Describe & Advance*: Describe active change and immediately advance to a new working copy in one atomic step.],
       [`jj squash`], [*Fold Backward*: Move changes from working copy into parent commit; use `-i` for interactive file selection.],
+      [`jj absorb`], [*Auto-Absorb Stack*: Automatically route each modified hunk in `@` into the mutable ancestor that last touched those lines.],
       [`jj restore [<paths>]`], [*Discard / Restore File*: Reset file to `@-` parent state; use `--from <rev>` to pull from a specific revision.],
       [`jj split`], [*Partition Change*: Interactively divide current revision into two or more distinct, sequential commits.],
       [`jj rebase -d <dest>`], [*Move History*: Rebase revision (and its descendants) onto a new destination commit target.],
@@ -48,21 +49,48 @@
 
   #v(3.0pt)
 
-  #card("Revision Selectors & Revset Pointers")[
+  #card("Revset Functions & Built-in Selectors")[
     #ref-table(
-      columns: (1.10fr, 1.35fr, 2.05fr),
-      headers: ("JJ Selector", "Git Equivalent", "Target Revision / Meaning"),
-      [`@`], [`HEAD`], [Active working copy revision],
-      [`@-`], [`HEAD~1` / `HEAD^`], [Immediate parent commit],
-      [`@+`], [*(None)*], [Immediate child commit (step forward)],
-      [`trunk()`], [`origin/main`], [Default remote integration branch head],
-      [`mine()`], [`--author=you`], [All revisions authored by current user],
-      [`conflicts()`], [*(None)*], [Revisions with unresolved merge conflicts],
-      [`root()`], [`(Initial commit)`], [Repository root / empty genesis commit],
-      [`x::y`], [`x` to `y` (inclusive)], [Full DAG range between revisions `x` and `y`]
+      columns: (1.30fr, 1.10fr, 2.10fr),
+      headers: ("Revset Function", "Git Equivalent", "Target Revision Set & Filtering Contract"),
+      [`trunk()`], [`origin/main`], [*Integration Head*: Head of default branch (`main`/`master`) on `upstream` or `origin`.],
+      [`root()` / `all()`], [*(Genesis)* / `--all`], [*Bounds*: Virtual genesis commit (`root()`) or all visible repo commits (`all()`).],
+      [`mutable()` / `immutable()`], [*(Local / Locked)*], [*Rewrite Safety*: Editable commits (`~immutable()`) vs locked trunk/tags.],
+      [`mine()` / `author(p)`], [`--author=p`], [*Authorship*: Revisions authored by current user (`mine()`) or matching name/email `p`.],
+      [`empty()` / `merges()`], [*(No diff)* / `--merges`], [*Commit Shape*: Revisions modifying no files (`empty()`) or merge commits (`merges()`).],
+      [`conflicts()` / `divergent()`], [*(Unmerged)*], [*Anomalies*: Revisions with unresolved merge conflicts or divergent Change IDs.],
+      [`heads(x)` / `roots(x)`], [*(Tips / Bases)*], [*Set Boundaries*: Tip-most (`x ~ ::x-`) or base-most (`x ~ x+::`) commits in set `x`.],
+      [`fork_point(x)`], [`git merge-base`], [*Common Base*: Greatest common ancestor(s) where commits in set `x` diverged.],
+      [`ancestors(x, d)`], [`x~d..x`], [*Depth-Limited*: Ancestors of `x` up to depth `d` (also `descendants(x, d)`).],
+      [`reachable(s, d)`], [*(Subgraph walk)*], [*Scoped Stack*: Commits connected to `s` within domain `d` (e.g., `mutable()`).],
+      [`bookmarks([p])` / `tags([p])`], [`--branches` / `--tags`], [*Ref Targets*: All local bookmark or tag targets matching optional pattern `p`.],
+      [`description(p)` / `files(p)`], [`--grep` / `-- <path>`], [*Content Filter*: Match commit text (`description`), line diffs (`diff_lines`), or paths (`files`).],
+      [`present(x)` / `latest(x, n)`], [*(Safe ref)* / `-n`], [*Utilities*: Return `none()` if `x` is missing (`present`); newest `n` commits (`latest`).]
     )
+    #note(top-spacing: 2.5pt, size: 6.5pt)[*Idioms*: `trunk()..@` (branch) • `(trunk()..@)::` (with children) • `mutable() & ~empty()`]
   ]
 ][
+  #card("Revset Symbols & Operators")[
+    #ref-table(
+      columns: (1.20fr, 1.12fr, 2.18fr),
+      headers: ("Symbol / Operator", "Git / Set Equiv.", "Resolution, DAG Traversal & Set Semantics"),
+      [`@` / `<ws>@`], [`HEAD` / worktree], [*Working Copy*: Active workspace commit (`@`) or named workspace commit (`<ws>@`).],
+      [`<change>` / `<id>`], [`<sha>` prefix], [*Identifier*: Unique prefix of stable Change ID (`kkmp`) or Commit hash; `/n` selects divergent offset.],
+      [`<name>@<remote>`], [`<remote>/<ref>`], [*Named Ref*: Local tag/bookmark or remote ref (`main@origin`). Priority: Tag $arrow.r$ Bookmark $arrow.r$ ID.],
+      [`x-` / `x+`], [`x^` / *(Child step)*], [*Parent / Child*: Immediate parent (`x-`) or child (`x+`); chainable (`@--` = grandparent).],
+      [`::x` / `..x`], [`x` *(ancestors)*], [*Ancestors*: All ancestors up to and including `x` (`::x` includes `root()`; `..x` excludes `root()`).],
+      [`x::` / `x..`], [*(Descendants)*], [*Descendants / Post*: `x` and all descendants (`x::`), or all commits *not* ancestors of `x` (`x..`).],
+      [`x::y`], [`--ancestry-path`], [*DAG Lineage Range*: Descendants of `x` that are also ancestors of `y` (`x:: & ::y`, inclusive).],
+      [`x..y`], [`x..y`], [*Ancestor Difference*: Ancestors of `y` that are *not* ancestors of `x` (`::y ~ ::x`).],
+      [`x | y` / `x & y`], [*Union / Intersect*], [*Boolean Set Logic*: Revisions in either set (`|` OR) or in both sets (`&` AND).],
+      [`x ~ y` / `~x`], [`x ^y` / `--not x`], [*Difference / Negate*: Revisions in `x` excluding `y` (`x ~ y`), or all revisions except `x` (`~x`).],
+      [`kind:pattern`], [`--grep` / glob], [*Pattern Prefix*: `glob:` (default), `exact:`, `substring:`, `regex:` (append `-i` for case-insensitive).]
+    )
+    #note(top-spacing: 2.0pt, size: 6.5pt)[*Precedence (High $arrow.r$ Low)*: `f(x)` $arrow.r$ `x-`/`x+` $arrow.r$ `kind:p` $arrow.r$ `::`/`..` $arrow.r$ `~x` $arrow.r$ `&`/`~` $arrow.r$ `|`]
+  ]
+
+  #v(3.0pt)
+
   #card("Git-to-JJ Direct Translation Matrix")[
     #ref-table(
       columns: (1.20fr, 1.35fr, 1.95fr),
