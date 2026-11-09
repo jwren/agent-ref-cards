@@ -183,3 +183,17 @@ done
   ```bash
   typst compile --root . --font-path assets/fonts --format svg src/agy/agy-ide-card.typ pdfs/agy-ide-card-{p}.svg
   ```
+
+---
+
+## Ideas for future cards
+
+* Languages/ tools such as:
+  * Mathematica
+  * Go (lang)
+  * Rust
+  * EGM
+  * Flutter
+  * React Native
+  * Flutter compared to React Native
+  
