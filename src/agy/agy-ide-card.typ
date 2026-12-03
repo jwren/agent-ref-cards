@@ -5,7 +5,7 @@
 
 #show: ref-doc.with(
   title: "Antigravity IDE Reference Card",
-  subtitle: "Google Antigravity IDE 2.0 • Keyboard Shortcuts, Mentions, Customizations & Workflows",
+  subtitle: "v2026.12.03",
   font-size: 7.6pt,
   raw-size: 7.0pt,
   title-size: 13.0pt,

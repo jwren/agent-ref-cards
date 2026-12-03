@@ -5,7 +5,7 @@
 
 #show: ref-doc.with(
   title: "Claude Code Reference Card",
-  subtitle: "Anthropic Claude Code • Commands, Keybindings, Customizations & Workflows",
+  subtitle: "v2026.12.03",
   font-size: 7.6pt,
   raw-size: 7.0pt,
   title-size: 13.0pt,

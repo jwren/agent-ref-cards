@@ -5,7 +5,7 @@
 
 #show: ref-doc.with(
   title: "Elephant-Goldfish Model (EGM) Reference Card",
-  subtitle: "Spec-Driven Development (SDD) • Philosophy, Personas, Skills & Review Protocols",
+  subtitle: "v2026.12.03",
   font-size: 7.5pt,
   raw-size: 6.6pt,
   title-size: 13.0pt,

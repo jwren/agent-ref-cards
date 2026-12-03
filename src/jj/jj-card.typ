@@ -5,7 +5,7 @@
 
 #show: ref-doc.with(
   title: "Jujutsu (jj) Reference Card",
-  subtitle: "Git-Compatible Distributed Version Control • Mental Models, Workflows, Revsets & Git Migration",
+  subtitle: "v2026.12.03",
   font-size: 7.3pt,
   raw-size: 6.4pt,
   title-size: 13.0pt,
