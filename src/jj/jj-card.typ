@@ -4,7 +4,7 @@
 #import "../template.typ": *
 
 #show: ref-doc.with(
-  title: "Jujutsu (jj) Quick Reference Card",
+  title: "Jujutsu (jj) Reference Card",
   subtitle: "Git-Compatible Distributed Version Control • Mental Models, Workflows, Revsets & Git Migration",
   font-size: 7.3pt,
   raw-size: 6.4pt,

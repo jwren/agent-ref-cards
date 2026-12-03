@@ -4,7 +4,7 @@
 #import "../template.typ": *
 
 #show: ref-doc.with(
-  title: "OpenAI Codex Quick Reference Card",
+  title: "OpenAI Codex Reference Card",
   subtitle: "OpenAI Codex CLI • Commands, Keybindings, Customizations & Workflows",
   font-size: 7.6pt,
   raw-size: 7.0pt,

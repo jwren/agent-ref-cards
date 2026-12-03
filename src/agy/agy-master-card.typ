@@ -4,7 +4,7 @@
 #import "../template.typ": *
 
 #show: ref-doc.with(
-  title: "Google Antigravity Quick Reference Card",
+  title: "Google Antigravity Reference Card",
   subtitle: "Google Antigravity 2.0 • August 2026",
   font-size: 6.2pt,
   margin: (x: 0.38cm, top: 0.26cm, bottom: 0.95cm),

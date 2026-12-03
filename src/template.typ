@@ -194,7 +194,7 @@
 
 // Document Template Wrapper
 #let ref-doc(
-  title: "AI Agent Quick Reference Card",
+  title: "AI Agent Reference Card",
   subtitle: "",
   author: default-author,
   copyright: default-copyright,

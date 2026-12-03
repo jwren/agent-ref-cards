@@ -4,7 +4,7 @@
 #import "../template.typ": *
 
 #show: ref-doc.with(
-  title: "Claude Code Quick Reference Card",
+  title: "Claude Code Reference Card",
   subtitle: "Anthropic Claude Code • Commands, Keybindings, Customizations & Workflows",
   font-size: 7.6pt,
   raw-size: 7.0pt,

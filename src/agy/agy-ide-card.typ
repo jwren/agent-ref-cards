@@ -4,7 +4,7 @@
 #import "../template.typ": *
 
 #show: ref-doc.with(
-  title: "Antigravity IDE Quick Reference Card",
+  title: "Antigravity IDE Reference Card",
   subtitle: "Google Antigravity IDE 2.0 • Keyboard Shortcuts, Mentions, Customizations & Workflows",
   font-size: 7.6pt,
   raw-size: 7.0pt,
