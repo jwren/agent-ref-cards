@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Jaime Wren
+// SPDX-License-Identifier: MIT
+
 #import "../template.typ": *
 
 #show: ref-doc.with(
@@ -7,7 +10,7 @@
   title-size: 9.2pt,
   subtitle-size: 4.9pt,
   header-spacing: 0.8pt,
-  margin: (x: 0.42cm, top: 0.35cm, bottom: 0.35cm),
+  margin: (x: 0.42cm, top: 0.35cm, bottom: 0.95cm),
   leading: 0.28em,
 )
 

@@ -4,6 +4,11 @@ description: >-
   Audit, update, and synchronize the Google Antigravity IDE 2.0 reference card (src/agy/agy-ide-card.typ) against the latest official Google Antigravity documentation, CLI reference, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
 ---
 
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Sync Google Antigravity Reference Card
 
 This skill guides agents in auditing, validating, and updating the single-page printable reference card for **Google Antigravity 2.0** located at [`src/agy/agy-ide-card.typ`](src/agy/agy-ide-card.typ).

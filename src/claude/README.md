@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Anthropic Claude Code Reference Cards (`src/claude`)
 
 ## Overview

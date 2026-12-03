@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Flutter vs. React Native (Expo) Reference Card
 
 *   **Author:** Jaime Wren

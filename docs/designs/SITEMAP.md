@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Design Documents Sitemap (`docs/designs`)
 
 | Document | Date | Author | Components | Status | Summary |

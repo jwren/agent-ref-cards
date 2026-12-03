@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # OpenAI Codex Reference Cards (`src/codex`)
 
 ## Overview

@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Typst In-Depth Reference & Cheatsheet
 
 ## 1. Data Types & Operations

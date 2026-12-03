@@ -4,6 +4,11 @@ description: >-
   Usability and design guidelines, typography standards, layout principles, and verification workflows for printable technical reference cards and cheat sheets. Use whenever designing, reviewing, or optimizing reference cards (Typst/PDF) for print readability, visual hierarchy, ergonomics, and physical desk usability.
 ---
 
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Usability of Cards (Print & Technical Reference Card Design Guide)
 
 This skill provides comprehensive ergonomic, typographic, layout, and visual usability guidelines for designing **printable quick reference cards, cheat sheets, and desk reference cards**. It is tailored for single-page and multi-column technical documents (such as Typst templates, IDE keymaps, CLI reference cards, and laminated cheat sheets).

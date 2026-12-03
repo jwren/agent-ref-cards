@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Source Documents & Component Templates (`src`)
 
 ## Overview
@@ -5,7 +10,7 @@ Root source directory containing all Typst reference card definitions and the co
 
 ## Interface
 - [`template.typ`](./template.typ): Shared Typst template library exporting core layout and styling primitives:
-  - `ref-doc(title, subtitle, paper, margin, font-family, font-size, ...)`: Document wrapper enforcing page geometry, base typography, and running headers.
+  - `ref-doc(title, subtitle, author, copyright, license, license-url, paper, margin, footer-descent, footer-size, font-family, font-size, ...)`: Document wrapper enforcing page geometry, PDF document metadata, print-safe copyright/MIT footer, base typography, and running headers.
   - `card(title, ...)` / `#card("Title")[body]`: Standard bordered card container accepting positional or named titles with ergonomic defaults.
   - `two-col(left, right, columns, gutter)`: Clean 2-column layout helper replacing raw nested `#grid` calls.
   - `ref-table(columns, headers, inset, align, zebra, condensed, ...)`: Styled data grid for commands and shortcuts with auto-bold string headers and optional zebra striping.

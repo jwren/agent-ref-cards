@@ -4,6 +4,11 @@ description: >-
   Audit, update, and synchronize the OpenAI Codex CLI reference card (src/codex/codex-card.typ) against official OpenAI documentation, Codex CLI command references, configuration architecture (AGENTS.md, config.toml), sandboxing policies, and release updates. Use whenever verifying Codex commands, discovering new flags/settings, updating approval rules, or maintaining 1-page Typst typesetting compliance.
 ---
 
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Sync OpenAI Codex Reference Card
 
 This skill guides agents in auditing, validating, and updating the single-page printable reference card for **OpenAI Codex CLI** located at [`src/codex/codex-card.typ`](src/codex/codex-card.typ).

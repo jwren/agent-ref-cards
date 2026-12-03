@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Google Antigravity Reference Cards (`src/agy`)
 
 ## Overview

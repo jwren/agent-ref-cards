@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # agent-ref-cards Blueprint
 
 ## System Overview
@@ -81,6 +86,7 @@ pandoc --version
 │   ├── egm-card.pdf
 │   └── jj-card.pdf
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
+├── LICENSE         # MIT Open Source License
 ├── Makefile        # Automated build and verification workflows
 └── README.md
 ```
@@ -196,4 +202,12 @@ done
   * Flutter
   * React Native
   * Flutter compared to React Native
+
+---
+
+## License
+
+This project (source templates, reference card definitions, documentation, and compiled reference cards) is licensed under the [MIT License](https://opensource.org/license/mit) — see the [LICENSE](./LICENSE) file for details. Copyright (c) 2026 Jaime Wren.
+
+> **Third-Party Fonts**: Bundled font files in [`assets/fonts/`](./assets/fonts/readme.md) are third-party assets licensed separately under the [SIL Open Font License 1.1](./assets/fonts/LICENSE-OFL.txt) (see [`assets/fonts/readme.md`](./assets/fonts/readme.md)) and are not covered by the MIT License.
   

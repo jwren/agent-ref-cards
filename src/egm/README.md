@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Elephant-Goldfish Model Reference Cards (`src/egm`)
 
 ## Overview

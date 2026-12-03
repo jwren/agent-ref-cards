@@ -1,6 +1,13 @@
+// Copyright (c) 2026 Jaime Wren
+// SPDX-License-Identifier: MIT
+//
 // template.typ — Reusable layout and styling template for Reference Cards / Quick References
 // Complies with Typst best practices: clean separation of layout/styling from content.
 
+#let default-author = "Jaime Wren"
+#let default-copyright = "Copyright (c) 2026 Jaime Wren"
+#let default-license = "MIT License"
+#let default-license-url = "https://opensource.org/license/mit"
 #let default-brand-color = black
 #let default-header-fill = luma(242)
 #let default-border-color = luma(180)
@@ -189,8 +196,14 @@
 #let ref-doc(
   title: "AI Agent Quick Reference Card",
   subtitle: "",
+  author: default-author,
+  copyright: default-copyright,
+  license: default-license,
+  license-url: default-license-url,
   paper: "us-letter",
-  margin: (x: 0.60cm, top: 0.60cm, bottom: 0.60cm),
+  margin: (x: 0.60cm, top: 0.60cm, bottom: 1.05cm),
+  footer-descent: 0.14cm,
+  footer-size: 6.0pt,
   font-family: ("Roboto", "Helvetica Neue", "Arial"),
   title-font: ("Google Sans", "Plus Jakarta Sans", "Roboto", "Helvetica Neue", "Arial"),
   font-size: 7.4pt,
@@ -205,7 +218,25 @@
   brand-color: default-brand-color,
   body
 ) = {
-  set page(paper: paper, margin: margin)
+  set document(
+    title: title,
+    author: author,
+    description: if subtitle != "" {
+      subtitle + " • " + copyright + " (" + license + ")"
+    } else {
+      copyright + " (" + license + ")"
+    },
+  )
+  set page(
+    paper: paper,
+    margin: margin,
+    footer-descent: footer-descent,
+    footer: align(center)[
+      #text(footer-size, fill: luma(90))[
+        #copyright • Licensed under the #link(license-url)[#license]
+      ]
+    ],
+  )
   set text(font: font-family, size: font-size)
   set par(justify: false, leading: leading, spacing: spacing)
   show raw: set text(font: raw-font, size: raw-size)

@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Font Assets & Reference Card Workflow
 
 This directory contains TrueType (`.ttf`) and OpenType (`.otf`) font families downloaded from official Google Fonts and CTAN repositories to ensure consistent typography and deterministic compilation when compiling printable reference cards with Typst.
@@ -30,7 +35,7 @@ This directory contains TrueType (`.ttf`) and OpenType (`.otf`) font families do
   curl -fsSL -o assets/fonts/NewCM10-Regular.otf "https://mirrors.mit.edu/CTAN/fonts/newcomputermodern/otf/NewCM10-Regular.otf"
   curl -fsSL -o assets/fonts/NewCMMath-Regular.otf "https://mirrors.mit.edu/CTAN/fonts/newcomputermodern/otf/NewCMMath-Regular.otf"
   ```
-* **License**: [SIL Open Font License, Version 1.1 (OFL-1.1)](https://openfontlicense.org)
+* **License**: [SIL Open Font License, Version 1.1 (OFL-1.1)](https://openfontlicense.org) — see [`LICENSE-OFL.txt`](./LICENSE-OFL.txt)
 
 ---
 

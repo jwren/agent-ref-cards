@@ -4,6 +4,11 @@ description: >-
   Audit, update, and synchronize the Anthropic Claude Code reference card (src/claude/claude-code-card.typ) against official Anthropic documentation, CLI commands reference, configuration hierarchy, and release updates. Use whenever verifying Claude Code commands, updating permission rules/hooks, discovering new flags, or ensuring 1-page Typst typesetting compliance.
 ---
 
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Sync Anthropic Claude Code Reference Card
 
 This skill guides agents in auditing, validating, and updating the single-page printable reference card for **Anthropic Claude Code** located at [`src/claude/claude-code-card.typ`](src/claude/claude-code-card.typ).

@@ -4,6 +4,11 @@ description: >-
   Expert guidance for writing, formatting, compiling, and templating Typst (.typ) documents and PDF generation pipelines. Use this skill whenever the user is writing, modifying, debugging, or converting Typst documents, setting up Typst templates, using Pandoc with Typst engine, or compiling Typst files via the CLI.
 ---
 
+<!--
+Copyright (c) 2026 Jaime Wren
+SPDX-License-Identifier: MIT
+-->
+
 # Typst Expert Skill
 
 This skill provides comprehensive instructions, patterns, and best practices for creating, structuring, styling, and compiling documents with [Typst](https://typst.app/docs/) (a modern, fast, markup-based typesetting system).
