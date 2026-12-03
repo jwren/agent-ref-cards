@@ -9,19 +9,19 @@
 #let default-license = "MIT License"
 #let default-license-url = "https://opensource.org/license/mit"
 #let default-brand-color = black
-#let default-header-fill = luma(242)
-#let default-border-color = luma(180)
+#let default-header-fill = luma(240)
+#let default-border-color = luma(165)
 #let default-card-inset = (x: 3.4pt, top: 2.8pt, bottom: 2.8pt)
 #let default-table-inset = (x: 2.8pt, top: 2.6pt, bottom: 2.2pt)
 
 // Keyboard shortcut pill
 #let kbd(k, size: auto) = box(
-  fill: luma(248),
-  stroke: 0.4pt + luma(140),
+  fill: luma(246),
+  stroke: 0.45pt + luma(130),
   inset: (x: 1.8pt, y: 0.8pt),
   radius: 1.5pt,
   baseline: 0%,
-  text(size: if size == auto { 0.90em } else { size }, weight: "bold", k)
+  text(size: if size == auto { 0.90em } else { size }, weight: "bold", fill: black, k)
 )
 
 // Convenient multi-key / platform shortcut pair: #keys("⌘+P", "Ctrl+P") or #keys("Tab", "Shift+Tab")
@@ -146,9 +146,9 @@
   brand-color: default-brand-color,
   border-color: default-border-color,
   header-fill: default-header-fill,
-  header-stroke: 0.6pt,
+  header-stroke: 0.7pt,
   zebra: false,
-  zebra-fill: luma(250),
+  zebra-fill: luma(249),
   condensed: false,
   ..cells
 ) = {
@@ -232,7 +232,7 @@
     margin: margin,
     footer-descent: footer-descent,
     footer: align(center)[
-      #text(footer-size, fill: luma(90))[
+      #text(footer-size, fill: luma(65))[
         #copyright • Licensed under the #link(license-url)[#license]
       ]
     ],
@@ -244,7 +244,7 @@
   align(center)[
     #text(title-size, weight: "bold", font: title-font, fill: brand-color)[#title] \
     #v(title-spacing)
-    #text(subtitle-size, fill: luma(90))[#subtitle]
+    #text(subtitle-size, fill: luma(65))[#subtitle]
   ]
   v(header-spacing)
   body
