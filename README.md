@@ -18,7 +18,7 @@ This repository publishes high-density, print-ready quick reference handout card
   - [`src/egm`](./src/egm/README.md): Elephant-Goldfish Model (EGM) reference card definitions (handout).
   - [`src/jj`](./src/jj/README.md): Jujutsu (jj) distributed version control reference card definitions (handout).
 - `assets/fonts`: Bundled typography assets (Roboto, Roboto Mono, Inter, Open Sans) utilized by the Typst compiler.
-- `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control).
+- `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control to keep repository size small).
 - `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `typst`, `usability-of-cards`).
 
 ## Global Invariants
@@ -76,7 +76,7 @@ pandoc --version
 │   │   └── egm-card.typ          # EGM Quick Reference Card (1-Page Handout)
 │   └── jj/                 # Jujutsu (jj) card sources
 │       └── jj-card.typ           # Jujutsu Quick Reference Card (1-Page Handout)
-├── pdfs/           # Generated PDF outputs (ignored by Git)
+├── pdfs/           # Generated PDF outputs (not committed to keep repo size small)
 │   ├── agy-ide-card.pdf
 │   ├── agy-master-card.pdf
 │   ├── claude-code-card.pdf
@@ -96,6 +96,9 @@ pandoc --version
 ## Usage
 
 All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
+
+> [!NOTE]
+> Compiled PDFs are intentionally **not committed** to this repository (excluded via `.gitignore`) to keep the repository small and free of binary churn. Run `make all` to generate them locally anytime.
 
 ### Quick Build with Make
 
