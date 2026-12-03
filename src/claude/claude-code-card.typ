@@ -20,12 +20,14 @@
     #ref-table(
       columns: (1.25fr, 3.25fr),
       headers: ("Command", "Workflow & Description"),
-      [`/init`], [Analyzes repository and generates starter `CLAUDE.md` architecture guide.],
-      [`/compact`], [Summarizes conversation history to preserve key context and prune tokens.],
-      [`/plan`], [Enables planning mode to formulate, refine, and review design before execution.],
-      [`/review`], [Runs automated code review on uncommitted working git changes or PRs.],
-      [`/model`], [Switches reasoning model (`claude-3-7-sonnet`, `claude-opus-4`) and effort.],
-      [`/<skill-name>`], [Directly invokes and executes a specialized project or global agent skill.]
+      [`/init`], [Analyze repository and generate starter `CLAUDE.md` guide.],
+      [`/compact`], [Summarize conversation history (optional focus) to free context.],
+      [`/clear`], [Reset conversation history to start fresh (`/reset`, `/new`).],
+      [`/plan`], [Enter read-only plan mode to design and review before editing.],
+      [`/review`], [Run automated code review on uncommitted git changes or PRs.],
+      [`/model`], [Switch model (`sonnet`, `opus`, `haiku`, `opusplan`) and effort.],
+      [`/rewind`], [Roll back conversation and code to a prior checkpoint (`/undo`).],
+      [`/<skill-name>`], [Invoke a specialized project, user, or plugin agent skill.]
     )
   ]
 
@@ -35,48 +37,48 @@
     #ref-table(
       columns: (1.30fr, 2.70fr),
       headers: ("Shortcut", "Action & Terminal View"),
-      [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Complete file paths, commands, or cycle focus.],
-      [#keys("Shift+Enter", "Ctrl+J")], [*Newline*: Insert multiline line break in prompt box without submitting.],
-      [#kbd("Ctrl+C")], [*Interrupt*: Stop model streaming response or abort active tool execution.],
-      [#kbd("Ctrl+D")], [*Exit Session*: Terminate and exit interactive session from empty prompt.],
-      [#kbd("!cmd")], [*Shell Command*: Prefix with `!` to run bash shell commands directly.],
-      [#kbd("@path")], [*Path Picker*: Trigger interactive file and folder path autocomplete.],
-      [#kbd("Esc")], [*Dismiss / Cancel*: Cancel current input, dismiss overlays, or clear prompt.],
-      [#keys("↑", "↓")], [*History Navigation*: Scroll through previous prompt history entries.],
-      [#kbd("Ctrl+L")], [*Clear Terminal*: Redraw screen and clear terminal viewport buffer.],
-      [#kbd("Ctrl+R")], [*Reverse Search*: Interactively search through previous prompt history.],
-      [#kbd("Ctrl+O")], [*Verbose Mode*: Toggle detailed tool execution traces and debug logs.],
-      [#kbd("Ctrl+U")], [*Erase Line*: Clear all characters to the left of the active cursor.],
-      [#kbd("Ctrl+K")], [*Kill to End*: Delete all characters from active cursor to line end.]
+      [#kbd("Tab")], [*Autocomplete*: Complete file paths, slash commands, or `@` mentions.],
+      [#kbd("Shift+Tab")], [*Cycle Modes*: Toggle `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan` mode.],
+      [#keys("Shift+Enter", "Ctrl+J")], [*Newline*: Insert multiline line break without submitting (`\`+Enter).],
+      [#keys("Esc", "Esc Esc")], [*Stop / Rewind*: Cancel active turn (`Esc`) or rewind checkpoint (`Esc Esc`).],
+      [#kbd("Ctrl+C")], [*Interrupt*: Stop streaming response, abort tool, or clear idle prompt.],
+      [#kbd("Ctrl+D")], [*Exit Session*: Press twice from empty prompt to exit Claude Code.],
+      [#kbd("!cmd")], [*Shell Command*: Prefix with `!` to run bash and inject output into context.],
+      [#kbd("Ctrl+B")], [*Background*: Send running bash command or agent to background.],
+      [#kbd("Ctrl+T")], [*Task List*: Show or hide Claude's live task checklist.],
+      [#kbd("Ctrl+G")], [*External Editor*: Open current prompt draft in default text editor.],
+      [#kbd("Ctrl+R")], [*Reverse Search*: Search interactively through prior prompt history.],
+      [#kbd("Ctrl+O")], [*Verbose Mode*: Toggle detailed transcript and tool execution logs.],
+      [#kbd("Ctrl+V")], [*Paste Image*: Paste screenshot or image directly from clipboard.]
     )
   ]
 
   #v(3.5pt)
 
-  #card("Permissions & Security Engine")[
+  #card("Permissions & Execution Modes")[
     #ref-table(
       columns: (1.15fr, 2.85fr),
-      headers: ("Permission Level", "Behavior & Approval Gates"),
-      [`allow`], [Auto-approves tool execution without confirmation prompts.],
-      [`ask`], [Prompts for user review on state-modifying bash commands and tools.],
-      [`deny`], [Hard-blocks tool calls immediately and prevents agent execution.],
-      [`--dangerously-skip`], [Bypasses all interactive approval gates for headless automation.]
+      headers: ("Mode / Rule", "Behavior & Approval Gates"),
+      [`default` / `ask`], [Prompts for confirmation on file edits, `Bash`, and network/MCP calls.],
+      [`acceptEdits`], [Auto-approves file edits; still prompts on general `Bash` commands.],
+      [`auto` / `allow`], [AI classifier approves safe actions (`auto`) or rule auto-allows (`allow`).],
+      [`plan` / `deny`], [Read-only planning (`plan`) or hard-blocks matching tools (`deny`).],
+      [`bypassPermissions`], [Skips all approval prompts (`--dangerously-skip-permissions`; containers).]
     )
-    #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `FileEdit(path)`, `MCP(server)`.]
+    #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read`, `Edit`, `Write`, `mcp__*`.]
   ]
 ][
-  #card("Context Mentions (`@` Mentions)")[
+  #card("Context Mentions (`@`) & CLI Flags")[
     #ref-table(
-      columns: (1.10fr, 2.90fr),
-      headers: ("Mention", "Injected Context & Modality"),
-      [`@file` / `@path`], [Attaches targeted source file contents or folder directory trees.],
-      [`@conversation`], [References transcripts and session message turns by ID or name.],
-      [`@rules`], [Attaches project-scoped (`CLAUDE.md`) or global behavioral instruction rules.],
-      [`@rules:<name>`], [Explicitly targets and injects a specific rule file by name.],
-      [`@git` / `@diff`], [Injects uncommitted working changes, git diffs, or commit history.],
-      [`@terminal`], [Pulls active terminal buffer logs or command execution history.],
-      [`@problems`], [Feeds compiler diagnostics, lint errors, and language server alerts.],
-      [`@mcp`], [References tools, live resources, and prompt schemas from connected MCP servers.]
+      columns: (1.15fr, 2.85fr),
+      headers: ("Mention / Flag", "Injected Context or Launch Modality"),
+      [`@file` / `@path`], [Attach file contents or directory tree (`Tab` autocomplete).],
+      [`@server:uri`], [Attach MCP resource (e.g. `@github:issue://123`).],
+      [`@<agent-name>`], [Route or delegate prompt to a custom subagent.],
+      [`@<session>`], [Reference or message another active parallel session.],
+      [`claude -p "..."`], [Run headless print command with tools and exit (`--print`).],
+      [`claude -w <name>`], [Launch isolated Git worktree (`.claude/worktrees/<name>`).],
+      [`claude --effort`], [Set reasoning effort (`low`, `medium`, `high`, `max`).]
     )
   ]
 
@@ -90,8 +92,8 @@
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
       [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
       [*Hooks*], [`.claude/settings.json` (`hooks`)], [`~/.claude/settings.json` (`hooks`)],
-      [*MCP Config*], [`.claude/mcp.json`, `.mcp.json`], [`~/.claude.json`, `~/.claude/mcp.json`],
-      [*JSON Configs*], [`.claude/settings.local.json`], [`~/.claude/settings.json`]
+      [*MCP Config*], [`.mcp.json`, `.claude/mcp.json`], [`~/.claude.json`, `~/.claude/mcp.json`],
+      [*JSON & Keys*], [`.claude/settings.local.json`], [`~/.claude/settings.json`, `keybindings`]
     )
     #note(top-spacing: 1.6pt, size: 6.8pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project $succ$ Global. Rules concatenate root-to-CWD.]
   ]
@@ -124,13 +126,16 @@ description: Systematic PR diff analysis and lint inspection workflow
 
   #card("Lifecycle Hooks")[
     #ref-table(
-      columns: (0.95fr, 1.05fr, 1.70fr),
+      columns: (1.05fr, 0.95fr, 1.70fr),
       headers: ("Event", "Matcher Target", "Purpose & Control Contract"),
-      [`PreToolUse`], [Tool regex (`*`, `Bash`, `Edit`)], [Gate execution; exit `0` allows, exit `2` blocks and returns stderr.],
-      [`PostToolUse`], [Tool regex (`*`, `Edit|Write`)], [Post-tool execution: auto-formatters (Prettier/Black), lint fixes.],
-      [`WorktreeCreate`], [Shell command], [Environment setup when Claude initializes an isolated Git worktree.]
+      [`SessionStart`], [Session lifecycle], [Inject startup context via `stdout` on new/resumed sessions.],
+      [`UserPromptSubmit`], [Per-turn], [Validate prompt or inject context via `stdout` before model runs.],
+      [`PreToolUse`], [Tool regex (`Bash`, `Edit`)], [Gate calls; exit `0` allows, exit `2` or JSON denies.],
+      [`PermissionRequest`], [Tool regex], [Auto-approve/deny dialogs via JSON `behavior` decision.],
+      [`PostToolUse`], [Tool regex (`Edit|Write`)], [Post-tool auto-formatters (Prettier/Black) and lint feedback.],
+      [`WorktreeCreate`], [Git worktree], [Initialize isolated Git worktree environment (`claude -w`).]
     )
-    #note(top-spacing: 1.6pt, size: 6.8pt)[*Config*: `.claude/settings.json` • *Contract*: JSON via stdin; deterministic shell exit codes.]
+    #note(top-spacing: 1.6pt, size: 6.8pt)[*Config*: `.claude/settings.json` • *Types*: `command`, `http`, `prompt`, `agent`.]
   ]
 ]
 
@@ -142,7 +147,7 @@ description: Systematic PR diff analysis and lint inspection workflow
     inset: (x: 2.8pt, top: 2.6pt, bottom: 2.3pt),
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
-    [*Project Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned project patterns, codebase indexing, and architectural context.],
+    [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned project patterns and `MEMORY.md` auto-saved by Claude.],
     [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory and learnings across invocations of specialized subagents.],
     [*User Memory*], [`~/.claude/memory/`], [Global user preferences, workflow habits, and stylistic constraints across all local repositories.],
     [*Compacted History*], [`/compact` command], [Summarizes conversational transcript into dense context when context window fills up.],

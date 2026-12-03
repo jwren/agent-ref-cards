@@ -5,7 +5,7 @@
 
 #show: ref-doc.with(
   title: "Anthropic Claude Code Reference Card",
-  subtitle: "Anthropic Claude Code • August 2026",
+  subtitle: "Anthropic Claude Code • December 2026",
   font-size: 5.15pt,
   title-size: 9.2pt,
   subtitle-size: 4.9pt,
@@ -23,26 +23,33 @@
       headers: ("Command", "Aliases", "Official Description & Workflow"),
       [`/init`], [---], [Analyzes project and creates starter `CLAUDE.md` context file.],
       [`/help`], [`?`], [Opens interactive help panel showing commands, shortcuts, and active modes.],
-      [`/clear`], [---], [Clears conversation history and resets active context memory.],
-      [`/compact`], [---], [Summarizes conversation history to preserve key context and reduce token usage.],
-      [`/plan`], [---], [Enables planning mode to formulate, refine, and review design before execution.],
+      [`/clear`], [`/reset`, `/new`], [Clears conversation history and resets active context memory.],
+      [`/compact`], [---], [Summarizes conversation history (optional focus prompt) to free context.],
+      [`/plan`], [---], [Enables read-only plan mode to design and review changes before editing.],
       [`/review`], [---], [Initiates automated code review on uncommitted local git changes or PRs.],
+      [`/diff`], [---], [Opens interactive diff viewer to inspect changes made during the session.],
+      [`/btw <q>`], [---], [Asks a quick side question without adding to main conversation history.],
       [`/config`], [`/settings`], [Opens interactive settings overlay for model, permissions, and tool preferences.],
-      [`/model`], [---], [Switches active model (`claude-3-7-sonnet`, `claude-3-5-sonnet`, `claude-opus-4`).],
-      [`/effort`], [---], [Adjusts reasoning effort and extended thinking depth for complex tasks.],
+      [`/model`], [---], [Switches active model (`sonnet`, `opus`, `haiku`, `opusplan`, or full ID).],
+      [`/effort`], [---], [Adjusts reasoning effort depth (`low`, `medium`, `high`, `max`).],
       [`/fast`], [---], [Toggles fast mode for direct tool execution without multi-turn planning.],
       [`/permissions`], [---], [Manages fine-grained tool authorization rules (`allow`, `ask`, `deny`).],
+      [`/hooks`], [---], [Inspects and configures deterministic lifecycle hooks interactively.],
+      [`/agents`], [---], [Lists and configures custom subagents and active subagent workflows.],
+      [`/skills`], [---], [Lists and manages available project and user skills (`SKILL.md`).],
+      [`/plugin`], [---], [Installs, manages, and browses Claude Code plugins and marketplaces.],
       [`/mcp`], [---], [Lists, registers, authenticates, and manages connected MCP server tools.],
-      [`/cost`], [---], [Displays session token consumption metrics and estimated API cost breakdown.],
+      [`/cost`], [`/usage`], [Displays session token consumption, estimated cost, and plan usage limits.],
       [`/context`], [---], [Visualizes context window usage, loaded memory items, and token breakdown.],
       [`/doctor`], [---], [Runs environment, Node, and network diagnostics to troubleshoot installation.],
-      [`/bug`], [---], [Submits bug reports with session diagnostic context directly to Anthropic.],
-      [`/resume`], [---], [Lists and resumes previous conversation sessions by ID or timestamp.],
+      [`/keybindings`], [---], [Opens or creates `~/.claude/keybindings.json` to customize shortcuts.],
+      [`/rename`], [---], [Assigns a custom name to the active session for easy resumption.],
+      [`/resume`], [---], [Lists and resumes previous conversation sessions by ID or name.],
       [`/fork`], [---], [Branches current conversation thread into a new parallel session.],
-      [`/rewind`], [---], [Rolls back conversation history and file changes to a previous message.],
+      [`/rewind`], [`/undo`], [Rolls back conversation history and file changes to an earlier checkpoint.],
       [`/tasks`], [---], [Displays active background processes, subagents, and command logs.],
-      [`/memory`], [---], [Inspects and refines persistent project rules and user memories.],
-      [`/status`], [---], [Displays current CLI environment status, active model, and loaded rules.],
+      [`/memory`], [---], [Inspects and edits `CLAUDE.md` rules and auto-memory files.],
+      [`/status`], [---], [Displays current CLI version, active model, account, and connectivity.],
       [`/vim`], [---], [Toggles Vim-style modal navigation and editing inside prompt box.],
       [`/login`], [---], [Authenticates CLI with Anthropic API or Claude subscription account.],
       [`/logout`], [---], [Signs out of current active account and clears cached auth credentials.],
@@ -61,19 +68,24 @@
       [`claude`], [Launch interactive TUI session in current working directory.],
       [`claude -p "prompt"`], [Execute single headless command with tools and exit (`--print`).],
       [`claude -c / --continue`], [Resume most recent conversation session from workspace cache.],
-      [`claude --model <id>`], [Force specific Claude model backend for invocation (e.g. `claude-3-7-sonnet`).],
+      [`claude --model <id>`], [Set session model alias (`sonnet`, `opus`, `haiku`, `opusplan`) or model ID.],
+      [`claude --effort <lvl>`], [Set reasoning effort depth (`low`, `medium`, `high`, `max`).],
+      [`claude -w / --worktree`], [Start session in an isolated Git worktree (`.claude/worktrees/<name>`).],
       [`claude --add-dir <path>`], [Add external directories or packages into active context.],
       [`claude --verbose`], [Enable detailed debugging logs and tool execution traces.],
       [`claude --output-format json`], [Format headless output as structured JSON.],
       [`claude --allowedTools <t>`], [Grant immediate permission rules for specified tools.],
       [`claude --disallowedTools <t>`], [Explicitly block execution of specified tools.],
-      [`claude --dangerously-skip-permissions`], [Bypass interactive confirmation prompts (CI/headless).],
-      [`!cmd`], [Prefix with `!` to run standard shell commands directly in prompt.],
-      [`@path`], [Type `@` to trigger file path and folder autocomplete suggestions.],
-      [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Complete paths/commands or cycle focus.],
-      [#keys("Shift+Enter", "Ctrl+J")], [Insert multiline newline in prompt without submitting.],
-      [#kbd("Ctrl+C")], [Interrupt active model streaming response or running tool process.],
-      [#kbd("Ctrl+D")], [Exit interactive session from empty prompt box.]
+      [`claude --dangerously-skip-permissions`], [Bypass interactive confirmation prompts (isolated CI/containers only).],
+      [`!cmd`], [Prefix with `!` to run shell command and inject output into context.],
+      [`@path`], [Type `@` to autocomplete files, MCP resources, subagents, or sessions.],
+      [#kbd("Tab")], [*Autocomplete*: Complete file paths, slash commands, or mentions.],
+      [#kbd("Shift+Tab")], [*Cycle Modes*: Toggle `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan` mode.],
+      [#keys("Shift+Enter", "Ctrl+J")], [Insert multiline newline in prompt without submitting (`\`+Enter also works).],
+      [#keys("Esc", "Esc Esc")], [Interrupt active turn (`Esc`) or open checkpoint rewind menu (`Esc Esc`).],
+      [#keys("Ctrl+B", "Ctrl+T")], [Send task/agent to background (`Ctrl+B`) or toggle task checklist (`Ctrl+T`).],
+      [#keys("Ctrl+G", "Ctrl+V")], [Edit prompt in external editor (`Ctrl+G`) or paste clipboard image (`Ctrl+V`).],
+      [#keys("Ctrl+C", "Ctrl+D")], [Interrupt/clear prompt (`Ctrl+C`) or exit session (`Ctrl+D` ×2).]
     )
   ]
 
@@ -84,26 +96,27 @@
       columns: (1.05fr, 2.35fr),
       inset: (x: 2.0pt, y: 0.85pt),
       header-stroke: 0.7pt,
-      headers: ("Permission Level", "Behavior & Approval Gates"),
-      [`Allow`], [Auto-approves tool execution without confirmation prompts.],
-      [`Ask`], [Prompts user for interactive review on state-modifying bash commands and tools.],
-      [`Deny`], [Hard-blocks tool calls immediately and prevents agent execution.],
-      [`--dangerously-skip`], [Bypasses all interactive approval gates for headless automation.]
+      headers: ("Permission Mode", "Behavior & Approval Gates"),
+      [`default`], [Prompts for approval on file edits, `Bash`, and network/MCP calls.],
+      [`acceptEdits`], [Auto-approves file edits & basic fs ops; still prompts on general `Bash`.],
+      [`auto`], [AI classifier auto-approves safe actions and pauses on risky operations.],
+      [`plan`], [Read-only exploration & planning until execution plan is approved.],
+      [`dontAsk`], [Auto-denies any tool requiring confirmation (locked-down CI scripts).],
+      [`bypassPermissions`], [Skips all approval prompts (`--dangerously-skip-permissions`; containers only).]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `FileRead(path)`, `FileEdit(path)`, `GlobTool`, `GrepTool`, `MCP(server)`.]
+    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read(path)`, `Edit(path)`, `Write(path)`, `WebFetch(domain)`, `mcp__<srv>__<tool>`.]
   ]
 ][
   #dense-card("Context Mentions (`@` Mentions)")[
     #ref-table(
-      columns: (1.05fr, 0.42fr, 2.45fr),
+      columns: (1.15fr, 2.75fr),
       inset: (x: 2.0pt, y: 0.95pt),
       header-stroke: 0.7pt,
-      headers: ("Mention", "Scope", "Injected Context & Modality"),
-      [`@file` / `@path`], tag-all, [Attaches targeted source file content or folder directory trees.],
-      [`@git` / `@diff`], tag-ide, [Injects uncommitted working changes, git diffs, or commit history.],
-      [`@terminal`], tag-ide, [Pulls active terminal buffer logs or command execution history.],
-      [`@problems`], tag-ide, [Feeds compiler diagnostics, lint errors, and language server alerts.],
-      [`@mcp`], tag-ide, [References tools, resources, and prompt schemas from connected MCP servers.]
+      headers: ("Mention", "Injected Context & Modality"),
+      [`@file` / `@path`], [Attaches targeted file contents or folder tree via `Tab` autocomplete.],
+      [`@server:uri`], [Fetches and attaches MCP server resource (e.g. `@github:issue://123`).],
+      [`@<agent-name>`], [Routes or delegates prompt context to a custom subagent.],
+      [`@<session-name>`], [References or messages another active parallel Claude Code session.]
     )
   ]
 
@@ -117,13 +130,14 @@
       headers: ("Customization", "Workspace Path (High Pri)", "Global Path (Fallback)"),
       [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `rules/`],
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
+      [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
       [*Custom Prompts*], [`.claude/commands/`], [`~/.claude/commands/`],
       [*Hooks*], [`.claude/settings.json` (`hooks`)], [`~/.claude/settings.json` (`hooks`)],
-      [*MCP Config*], [`.claude/mcp.json`, `settings.json`], [`~/.claude/mcp.json`],
+      [*MCP Config*], [`.mcp.json`, `.claude/mcp.json`], [`~/.claude.json`, `~/.claude/mcp.json`],
       [*Plugins*], [`.claude/plugins/<name>/`], [`~/.claude/plugins/`],
-      [*JSON Configs*], [`.claude/settings.local.json`], [`~/.claude/settings.json`]
+      [*JSON & Keys*], [`.claude/settings.local.json`], [`~/.claude/settings.json`, `keybindings.json`]
     )
-    #note(top-spacing: 0.3pt, size: 4.5pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
+    #note(top-spacing: 0.3pt, size: 4.5pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Managed Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
   ]
 
   #v(1.8pt)
@@ -171,18 +185,21 @@ Follow style guide...")
   #v(1.8pt)
 
   #dense-card("Hooks")[
-    #text(4.6pt)[Deterministic lifecycle event triggers to intercept tool executions, validate safety, or run linters.]
+    #text(4.6pt)[Deterministic lifecycle triggers (`command`, `http`, `prompt`, `agent`) via JSON stdin/stdout & exit codes.]
     #v(0.3pt)
     #ref-table(
-      columns: (0.85fr, 0.95fr, 1.7fr),
+      columns: (0.95fr, 0.85fr, 1.7fr),
       inset: (x: 2.0pt, y: 0.85pt),
       header-stroke: 0.7pt,
       headers: ("Event", "Matcher Target", "Purpose & Control Contract"),
-      [`PreToolUse`], [Tool regex (`*`, `Bash`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, validator script exit codes).],
-      [`PostToolUse`], [Tool regex (`*`, `Bash`)], [Post-tool execution cleanup, lint auto-fixes, and test validation diagnostics.],
-      [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or context prompts before model turn.],
-      [`PostInvocation`], [N/A (flat array)], [Inspect model outputs, audit token consumption, and response telemetry.],
-      [`Stop`], [N/A (flat array)], [Block agent exit if background processes or unverified tests remain.]
+      [`SessionStart`], [Session lifecycle], [Run on session start/resume; `stdout` injects dynamic context.],
+      [`UserPromptSubmit`], [Per-turn], [Validate prompt or inject context via `stdout` before model runs.],
+      [`PreToolUse`], [Tool regex (`Bash`, `Edit`)], [Gate tool calls; exit `2` or JSON (`deny`/`ask`) blocks execution.],
+      [`PermissionRequest`], [Tool regex], [Auto-approve/deny dialogs via JSON `behavior` or `updatedPermissions`.],
+      [`PostToolUse`], [Tool regex (`Edit|Write`)], [Post-tool auto-formatters, linters, or feedback text to Claude.],
+      [`PreCompact`], [Context limit], [Archive transcripts or run hooks before history compaction.],
+      [`Stop` / `SubagentStop`], [Loop / subagent], [Audit completion or block exit if checks/tasks remain unfinished.],
+      [`WorktreeCreate`], [Git worktree], [Initialize isolated worktree environment on `claude --worktree`.]
     )
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`).]
   ]
@@ -206,8 +223,9 @@ Follow style guide...")
     header-stroke: 0.7pt,
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
-    [*Project Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned project patterns, codebase indexing, and architectural context.],
-    [*User Memory*], [`~/.claude/memory/`], [Global user preferences, workflow habits, and stylistic constraints across all local repositories.],
+    [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned patterns & `MEMORY.md` written automatically by Claude.],
+    [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across invocations of specialized custom subagents.],
+    [*User Memory*], [`~/.claude/memory/`], [Global user preferences, workflow habits, and stylistic constraints across repositories.],
     [*Compacted History*], [`/compact` command], [Summarizes conversational transcript into dense context when context window fills up.],
     [*Session Transcripts*], [`~/.claude/history/`], [Full chronological JSONL record of conversation steps, tool calls, model outputs, and cost metrics.],
     [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific tool permissions, model overrides, and local paths.]

@@ -5,7 +5,7 @@
 
 #show: ref-doc.with(
   title: "Google Antigravity Reference Card",
-  subtitle: "Google Antigravity 2.0 • August 2026",
+  subtitle: "Google Antigravity 2.0 • December 2026",
   font-size: 6.2pt,
   margin: (x: 0.38cm, top: 0.26cm, bottom: 0.95cm),
   leading: 0.32em,
@@ -17,11 +17,16 @@
     #ref-table(
       columns: (1.22fr, 0.32fr, 3.26fr),
       headers: ("Command", "Scope", "Official Description & Workflow"),
-      [`/goal`], tag-all, [Runs the agent until the specified goal is fully achieved.],
-      [`/schedule`], tag-all, [Sets up a recurring instruction or a one-time timer.],
+      [`/goal`], tag-all, [Runs the agent autonomously until the specified goal is fully achieved.],
+      [`/plan`], tag-all, [Explores codebase and drafts a reviewable implementation plan before editing.],
+      [`/compact`], tag-all, [Summarizes conversation history into a checkpoint to free context space.],
+      [`/schedule`], tag-all, [Sets up a recurring cron instruction or a one-time timer.],
+      [`/browser`], tag-all, [Delegates web browsing, UI interaction, and visual checks to browser subagent.],
       [`/grill-me`], tag-all, [Aligns on a plan through an interactive interview to resolve design decisions.],
+      [`/teamwork`], tag-all, [Coordinates a team of autonomous agents on large multi-part projects.],
       [`/learn`], tag-all, [Analyzes user corrections or workflows and persists them as reusable skills.],
-      [`/owl`], tag-all, [Deep reasoning, strategic planning, multiple perspectives & verification.],
+      [`/boost`], tag-all, [Multi-agent deep reasoning, strategic planning, and rigorous verification.],
+      [`/plugin`], tag-all, [Installs, enables, disables, or creates namespaced plugin bundles.],
       [`/add-dir`], tag-cli, [Adds an external directory path to the active workspace context.],
       [`/agents`], tag-cli, [Opens the Agent Manager to monitor or switch background subagents.],
       [`/artifact`], tag-cli, [Opens the interactive Artifact Review panel.],
@@ -34,14 +39,18 @@
       [`/diff`], tag-cli, [Opens interactive diff viewer to inspect turns, file changes, and commits.],
       [`/exit`, `/quit`], tag-cli, [Terminates the active CLI session.],
       [`/fast`], tag-cli, [Executes tasks directly (bypasses planning); ideal for simple, quick requests.],
+      [`/feedback`], tag-cli, [Submits product feedback or bug diagnostics from the CLI session.],
       [`/fork`, `/branch`], tag-cli, [Clones current conversation thread into a new parallel session.],
       [`/help`], tag-cli, [Opens the help panel showing commands and shortcuts in the CLI.],
       [`/hooks`], tag-cli, [Inspects and browses active lifecycle script hooks in the session.],
       [`/keybindings`], tag-cli, [Opens interactive keyboard shortcut editor.],
+      [`/logout`], tag-cli, [Signs out of the active Antigravity account and clears session auth.],
       [`/mcp`], tag-cli, [Opens the Model Context Protocol (MCP) server manager.],
       [`/model`], tag-cli, [Selects active reasoning model backend (persists across sessions).],
+      [`/open`], tag-cli, [Opens target file, artifact, or workspace path in your editor.],
       [`/permissions`], tag-cli, [Manages fine-grained read/write authorization rules for tools and paths.],
       [`/planning`], tag-cli, [Enables multi-turn plan generation mode for complex tasks.],
+      [`/rename`, `/title`], tag-cli, [Assigns a custom title to the active conversation thread.],
       [`/resume`, `/switch`], tag-cli, [Opens conversation picker overlay to select and load previous threads.],
       [`/rewind`, `/undo`], tag-cli, [Rolls back conversation history to a previous message.],
       [`/skills`], tag-cli, [Lists all available project-scoped and global agent skills.],
@@ -58,11 +67,12 @@
       columns: (1.05fr, 2.1fr),
       headers: ("Flag / Key", "Operation & Modality"),
       [`agy`], [Launch interactive Antigravity CLI session in current directory.],
-      [`agy -p "prompt"`], [Execute single headless command with agent tools and exit.],
+      [`agy -p "prompt"`], [Execute single headless print command and exit (pair with `--add-dir`).],
       [`agy -c / --continue`], [Resume target conversation from local workspace cache.],
       [`agy --agent <name>`], [Run specific customized agent or subagent workflow.],
-      [`agy --model <name>`], [Specify active LLM backend for session (e.g. Gemini Flash).],
+      [`agy --model <name>`], [Specify active Gemini model backend (e.g. Gemini Flash, Gemini Pro).],
       [`agy --sandbox`], [Enforce isolated OS-level kernel sandbox mode for execution.],
+      [`agy --dangerously-skip-permissions`], [Bypass interactive approval prompts for automated/trusted environments.],
       [`!cmd`], [Prefix with `!` to run standard shell commands directly in prompt.],
       [`@path`], [Type `@` to trigger file path autocomplete suggestions.],
       [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Accept suggestion or cycle focus.],
@@ -148,15 +158,16 @@
     #ref-table(
       columns: (0.9fr, 1.35fr, 1.35fr),
       headers: ("Customization", "Workspace Path (High Pri)", "Global Path (Fallback)"),
-      [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`], [`~/.gemini/config/rules/`],
+      [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md`], [`~/.gemini/config/rules/`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
       [*Custom Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
+      [*Sidecars*], [`.agents/sidecars/<id>/sidecar.json`], [`~/.gemini/config/sidecars/`],
       [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
       [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
       [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
       [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
     )
-    #note(top-spacing: 0.4pt, size: 5.4pt)[*Precedence*: Workspace CWD-to-root $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
+    #note(top-spacing: 0.4pt, size: 5.4pt)[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
   ]
 
   #v(1.0pt)
@@ -207,7 +218,7 @@ Follow style guide...")
     #codeblock("---
 name: code-auditor
 description: Specialized static analysis & security auditor
-tools: [run_command, view_file, grep_search]
+tools: [run_command, read_file, grep_search]
 model: flash
 ---
 You are an expert security review subagent. Focus on finding vulnerabilities...")
@@ -222,11 +233,12 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     #ref-table(
       columns: (0.85fr, 0.95fr, 1.7fr),
       headers: ("Event", "Matcher Target", "Purpose & Control Contract"),
+      [`SessionStart`], [N/A (flat array)], [Inject startup context or welcome instructions once on new session (`injectSteps`).],
       [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
-      [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool execution cleanup, lint checks, and auto-formatting diagnostics.],
-      [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or steps before model call (`injectSteps`).],
+      [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool cleanup, lint diagnostics, or redact via `overwriteResult`.],
+      [`PreInvocation`], [N/A (flat array)], [Inject steps (`injectSteps`) or block turn (`terminationBehavior: "terminate"`).],
       [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
-      [`Stop`], [N/A (flat array)], [Block agent termination if background tasks or tests are pending (`continue`).]
+      [`Stop`], [N/A (flat array)], [Block termination if tasks/tests remain (`decision: "continue"`).]
     )
     #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`).]
   ]

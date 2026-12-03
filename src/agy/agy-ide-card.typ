@@ -20,12 +20,14 @@
     #ref-table(
       columns: (1.25fr, 3.25fr),
       headers: ("Command", "Workflow & Description"),
-      [`/goal`], [Run autonomously until target objective is fully achieved; stays active across iterations.],
-      [`/schedule`], [Schedule a recurring cron job or a one-shot timer for reminders and background polling.],
-      [`/grill-me`], [Initiate an interactive interview to resolve ambiguity, flesh out requirements, and align plan.],
-      [`/learn`], [Analyze user corrections, workflows, and solutions, persisting them as reusable skills.],
-      [`/owl`], [Invoke deep strategic reasoning, multi-perspective architectural review, and strict verification.],
-      [`/<skill-name>`], [Directly invoke and execute a specialized project or global agent skill.]
+      [`/goal`], [Run autonomously until target objective is fully achieved across iterations.],
+      [`/plan`], [Explore codebase and draft a reviewable implementation plan before edits.],
+      [`/compact`], [Summarize conversation history to free context window space.],
+      [`/schedule`], [Schedule a recurring cron job or a one-shot timer for background tasks.],
+      [`/grill-me`], [Run an interactive interview to resolve ambiguity and align on a plan.],
+      [`/learn`], [Persist user corrections, workflows, and fixes as reusable skills.],
+      [`/boost`], [Invoke deep reasoning, strategic planning, and rigorous verification.],
+      [`/<skill-name>`], [Directly invoke a specialized project, global, or plugin agent skill.]
     )
   ]
 
@@ -125,11 +127,12 @@ description: Systematic PR diff analysis and lint inspection workflow
     #ref-table(
       columns: (0.95fr, 0.95fr, 1.80fr),
       headers: ("Event", "Matcher Target", "Purpose & Control Contract"),
-      [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate tool calls (`allow`, `deny`, `ask`, `overwrite`).],
-      [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-execution cleanup, linting, and diagnostics.],
-      [`PreInvocation`], [Flat array], [Inject instructions before model call (`injectSteps`).],
+      [`SessionStart`], [Flat array], [Inject startup context once on new session (`injectSteps`).],
+      [`PreToolUse`], [Tool regex (`*`, `run_.*`)], [Gate tool calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
+      [`PostToolUse`], [Tool regex (`*`, `run_.*`)], [Post-tool cleanup, linting, or redact via `overwriteResult`.],
+      [`PreInvocation`], [Flat array], [Inject steps (`injectSteps`) or block turn (`terminate`).],
       [`PostInvocation`], [Flat array], [Inspect model outputs; control loop (`force_continue`).],
-      [`Stop`], [Flat array], [Block termination if background tasks are running.]
+      [`Stop`], [Flat array], [Block termination if background tasks remain (`continue`).]
     )
   ]
 ]
