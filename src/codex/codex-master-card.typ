@@ -21,27 +21,27 @@
       inset: (x: 1.9pt, y: 0.72pt),
       header-stroke: 0.7pt,
       headers: ("Command", "Aliases", "Official Description & Workflow"),
-      [`/init`], [---], [Analyzes repository and generates starter `AGENTS.md` context file.],
+      [`/init`], [---], [Scaffolds starter `AGENTS.md` repository instructions in current directory.],
       [`/help`], [`?`], [Opens interactive help panel showing commands, shortcuts, and active modes.],
       [`/clear`], [`/new`], [Clears conversation history and resets active context memory.],
-      [`/compact`], [---], [Summarizes conversation history to preserve key context and reduce token usage.],
-      [`/plan`], [---], [Enables planning mode to formulate, refine, and review design before execution.],
-      [`/review`], [---], [Initiates automated code review on unstaged/staged git diffs or PRs.],
-      [`/model`], [---], [Switches active model (`o3`, `o3-mini`, `o1`, `gpt-4.5`, `gpt-4o`) and effort.],
-      [`/mode`], [---], [Adjusts execution autonomy (`suggest`, `auto-edit`, `full-auto`).],
-      [`/permissions`], [`/approvals`], [Manages fine-grained tool approval policies (`always`, `on-request`, `never`).],
-      [`/mcp`], [---], [Lists, registers, authenticates, and manages connected MCP server tools.],
-      [`/diff`], [---], [Opens interactive diff viewer to inspect agent edits and file modifications.],
-      [`/context`], [---], [Visualizes context window usage, loaded memory items, and token breakdown.],
-      [`/cost`], [`/usage`], [Displays session token consumption metrics and estimated API cost breakdown.],
-      [`/doctor`], [---], [Runs environment, Python, Node, and network diagnostics for troubleshooting.],
-      [`/feedback`], [---], [Submits bug reports with session diagnostic context directly to OpenAI.],
+      [`/compact`], [---], [Summarizes visible conversation history to free context window tokens.],
+      [`/plan`], [---], [Toggles multi-step planning mode to map changes before executing edits.],
+      [`/review`], [---], [Evaluates recent workspace changes, diffs, or PRs for bugs and issues.],
+      [`/model`], [---], [Switches coding model (GPT-5.x / GPT-6 series) and reasoning effort.],
+      [`/permissions`], [`/approvals`], [Views or adjusts approval policy (`on-request`, `never`) and sandbox mode.],
+      [`/skills`], [---], [Browses, manages, and toggles installed modular Agent Skills (`SKILL.md`).],
+      [`/agent`], [`/agents`], [Opens agent manager to switch active threads or coordinate subagents.],
+      [`/mcp`], [---], [Lists or authenticates MCP servers (`/mcp verbose`, `/mcp login <name>`).],
+      [`/diff`], [---], [Displays current Git diffs (including untracked files) in the workspace.],
+      [`/context`], [---], [Visualizes context window usage, loaded rules/skills, and token breakdown.],
+      [`/cost`], [`/usage`], [Displays session token consumption metrics and API usage breakdown.],
       [`/resume`], [---], [Lists and resumes previous conversation sessions by ID or timestamp.],
-      [`/fork`], [`/branch`], [Branches current conversation thread into a new parallel session.],
-      [`/rewind`], [`/undo`], [Rolls back conversation history and file changes to a previous message.],
+      [`/fork`], [---], [Copies current session into a new local chat branch or Git worktree.],
+      [`/rewind`], [`/undo`], [Rolls back conversation history and file changes to an earlier point.],
       [`/tasks`], [---], [Displays active background processes, subagents, and command logs.],
-      [`/status`], [---], [Displays current CLI environment status, active model, and loaded rules.],
-      [`/login`], [---], [Authenticates CLI with OpenAI API key or platform account credentials.],
+      [`/status`], [---], [Displays active session configuration, model parameters, and sandbox state.],
+      [`/feedback`], [---], [Submits bug reports with session diagnostic context directly to OpenAI.],
+      [`/login`], [---], [Authenticates CLI with ChatGPT account or OpenAI API credentials.],
       [`/logout`], [---], [Signs out of current active account and clears cached auth credentials.],
       [`/exit`], [`/quit`], [Exits and terminates the active interactive Codex CLI session.]
     )
@@ -56,50 +56,51 @@
       header-stroke: 0.7pt,
       headers: ("Flag / Key", "Operation & Modality"),
       [`codex`], [Launch interactive TUI session in current working directory.],
-      [`codex exec "prompt"`], [Execute single headless command with tools and exit (`codex -p`).],
-      [`codex -c / --continue`], [Resume most recent conversation session from workspace cache.],
-      [`codex --model <id>`], [Force specific model backend for invocation (e.g. `o3-mini`).],
-      [`codex -c key=val`], [Override TOML configuration settings dynamically (`--config`).],
-      [`codex -a <mode>`], [Set approval policy (`always`, `on-request`, `never`).],
-      [`codex --sandbox <mode>`], [Set sandbox isolation level (`container`, `isolated`, `none`).],
-      [`codex --oss`], [Route requests to local model providers (Ollama, LM Studio, vLLM).],
-      [`codex --full-auto` / `--yolo`], [Bypass interactive confirmations and sandbox constraints.],
+      [`codex exec "prompt"`], [Execute single non-interactive headless command with tools and exit.],
+      [`codex resume`], [Resume most recent or selected session from local workspace history.],
+      [`codex --model <id>`], [Force specific OpenAI model backend for this run (e.g. GPT-5.x / GPT-6).],
+      [`codex -c key=val`], [Override any `config.toml` option dynamically for a single invocation.],
+      [`codex -a <policy>`], [Set `--ask-for-approval` policy (`on-request`, `never`).],
+      [`codex -s <mode>`], [Set `--sandbox` boundary (`read-only`, `workspace-write`, `danger-full-access`).],
+      [`codex --add-dir <p>`], [Grant write access to additional directories beyond workspace root.],
+      [`codex --oss`], [Route requests to local open-weight providers (Ollama, LM Studio, vLLM).],
+      [`codex --yolo`], [Alias for `--dangerously-bypass-approvals-and-sandbox` (containers only).],
+      [`$<skill-name>`], [Explicitly invoke a modular Agent Skill on demand (e.g. `$skill-creator`).],
       [`!cmd`], [Prefix with `!` to run standard shell commands directly in prompt.],
-      [`@path`], [Type `@` to trigger file and directory path autocomplete suggestions.],
-      [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Complete paths/commands or cycle focus.],
+      [`@path`], [Type `@` to attach workspace files, symbols, or integrated tools.],
+      [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Complete paths/commands or cycle UI focus.],
       [#keys("Shift+Enter", "Ctrl+J")], [Insert multiline newline in prompt without submitting.],
-      [#kbd("Ctrl+C")], [Interrupt active model streaming response or running tool process.],
-      [#kbd("Ctrl+D")], [Exit interactive session from empty prompt box.]
+      [#keys("Ctrl+C", "Ctrl+D")], [Interrupt active turn (`Ctrl+C`) or exit empty prompt (`Ctrl+D`).]
     )
   ]
 
   #v(1.8pt)
 
-  #dense-card("Approvals & Sandboxing Engine")[
+  #dense-card("Sandbox & Approval Engine")[
     #ref-table(
-      columns: (1.05fr, 2.35fr),
+      columns: (1.10fr, 2.30fr),
       inset: (x: 2.0pt, y: 0.85pt),
       header-stroke: 0.7pt,
-      headers: ("Approval Mode", "Behavior & Approval Gates"),
-      [`always`], [Requires explicit user confirmation for every file write, bash command, and tool call.],
-      [`on-request`], [Prompts for user review on state-modifying bash commands, file edits, and tools.],
-      [`never` / `full-auto`], [Executes terminal commands and tool calls automatically without confirmation.],
-      [`isolated-sandbox`], [Enforces restricted OS kernel container sandbox (Landlock/seccomp, sandbox-exec).]
+      headers: ("Policy / Sandbox", "Enforcement Boundary & Approval Gate"),
+      [`read-only` (`-s`)], [Inspect files only; blocks all workspace file writes and network access.],
+      [`workspace-write` (`-s`)], [Default: allows writes only inside workspace & `/tmp`; network blocked.],
+      [`danger-full-access`], [Disables OS sandbox; commands run with full host user permissions.],
+      [`on-request` (`-a`)], [Pauses to ask approval for escalated or sensitive command actions.],
+      [`never` (`-a`)], [Suppresses interactive prompts; commands stay bounded by active sandbox.]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Sandboxes*: Landlock/seccomp (Linux), sandbox-exec (macOS), AppContainer (Win).]
+    #note(top-spacing: 0.2pt, size: 4.4pt)[*Bypass*: `--yolo` (`--dangerously-bypass-approvals-and-sandbox`; containers only) • *OS Sandboxes*: Landlock/seccomp, sandbox-exec, AppContainer.]
   ]
 ][
-  #dense-card("Context Mentions (`@` Mentions)")[
+  #dense-card("Composer Triggers (`@`, `$`, `!`)")[
     #ref-table(
-      columns: (1.05fr, 0.42fr, 2.45fr),
+      columns: (1.15fr, 2.75fr),
       inset: (x: 2.0pt, y: 0.95pt),
       header-stroke: 0.7pt,
-      headers: ("Mention", "Scope", "Injected Context & Modality"),
-      [`@file` / `@path`], tag-all, [Attaches targeted source file content or folder directory trees.],
-      [`@git` / `@diff`], tag-ide, [Injects uncommitted working changes, git diffs, or commit history.],
-      [`@terminal`], tag-ide, [Pulls active terminal buffer logs or command execution history.],
-      [`@problems`], tag-ide, [Feeds compiler diagnostics, lint errors, and language server alerts.],
-      [`@mcp`], tag-ide, [References tools, resources, and prompt schemas from connected MCP servers.]
+      headers: ("Trigger", "Injected Context or Execution Modality"),
+      [`@file` / `@path`], [Attaches targeted workspace files, folders, or code symbols to prompt.],
+      [`$<skill-name>`], [Loads and invokes an Agent Skill (`SKILL.md`) on demand with full instructions.],
+      [`!cmd`], [Executes a direct shell command from the interactive composer.],
+      [`/<command>`], [Opens filtered built-in slash command menu (session, model, review, MCP).]
     )
   ]
 
@@ -110,21 +111,21 @@
       columns: (0.9fr, 1.35fr, 1.35fr),
       inset: (x: 2.0pt, y: 0.9pt),
       header-stroke: 0.7pt,
-      headers: ("Customization", "Workspace Path (High Pri)", "Global Path (Fallback)"),
-      [*Rules*], [`AGENTS.md`, `.codex/rules/*.md`], [`~/.codex/AGENTS.md`, `rules/`],
-      [*Skills*], [`.codex/skills/<name>/SKILL.md`], [`~/.codex/skills/`],
-      [*Config*], [`.codex/config.toml`], [`~/.codex/config.toml`],
-      [*MCP Config*], [`[mcp_servers.<name>]` in config], [`~/.codex/config.toml`],
-      [*Plugins*], [`.codex/plugins/<name>/`], [`~/.codex/plugins/`],
-      [*JSON Configs*], [`.codex/settings.json`], [`~/.codex/settings.json`]
+      headers: ("Customization", "Workspace Path (High Pri)", "Global / System Path"),
+      [*Instructions*], [`AGENTS.md`, `AGENTS.override.md`], [`~/.codex/AGENTS.md`],
+      [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.agents/skills/`, `~/.codex/skills/`],
+      [*Config*], [`.codex/config.toml` (trusted)], [`~/.codex/config.toml`],
+      [*Hooks*], [`.codex/hooks.json`, `[hooks]`], [`~/.codex/hooks.json`, `/etc/codex/`],
+      [*MCP Config*], [`[mcp_servers.<name>]` in TOML], [`~/.codex/config.toml`],
+      [*Plugins*], [`.codex/plugins/<name>/`], [`~/.codex/plugins/`]
     )
-    #note(top-spacing: 0.3pt, size: 4.5pt)[*Precedence*: CLI Flags $succ$ Workspace (`.codex/config.toml`) $succ$ Global (`~/.codex/config.toml`) $succ$ Defaults. (`AGENTS.md` walks up CWD-to-root).]
+    #note(top-spacing: 0.3pt, size: 4.5pt)[*Precedence*: CLI `-c` Flags $succ$ Trusted `.codex/config.toml` $succ$ `~/.codex/config.toml` $succ$ System/MDM (`requirements.toml`). `AGENTS.md` walks root-to-CWD.]
   ]
 
   #v(1.8pt)
 
-  #dense-card("Rules (`AGENTS.md`)")[
-    #text(4.6pt)[Persistent architecture context, style conventions, and build instructions loaded automatically on startup.]
+  #dense-card("Instructions (`AGENTS.md`)")[
+    #text(4.6pt)[Persistent repo instructions & code review guardrails loaded automatically from Git root down to CWD.]
     #v(0.3pt)
     #codeblock("# Build & Test Commands
 - pytest tests/: Run unit and integration tests
@@ -132,13 +133,13 @@
 # Code Style & Guidelines
 - Follow PEP 8 standards and enforce explicit type annotations.
 - Never hardcode API keys or secret credentials in source files.")
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Subdirectory $succ$ Workspace (`AGENTS.md`, `.codex/rules/`) $succ$ Global `~/.codex/` • Deduplicated.]
+    #note(top-spacing: 0.2pt, size: 4.4pt)[*Hierarchy*: CWD `AGENTS.override.md` $succ$ `AGENTS.md` (root-to-CWD) $succ$ `~/.codex/AGENTS.md` • Guides intent (not a hard sandbox).]
   ]
 
   #v(1.8pt)
 
-  #dense-card("Skills")[
-    #text(4.6pt)[On-demand specialized procedural workflows; auto-discovered or triggered via `/<skill-name>`.]
+  #dense-card("Skills (`$skill` & `SKILL.md`)")[
+    #text(4.6pt)[Modular workflows using progressive disclosure: metadata loads first; full body loads when matched or `$skill` is invoked.]
     #v(0.3pt)
     #grid(
       columns: (1.22fr, 0.88fr),
@@ -160,52 +161,54 @@ description: Write docs
 Follow style guide...")
       ]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Workspace (`.codex/skills/`) $succ$ Global (`~/.codex/skills/`) $succ$ Built-in Defaults.]
+    #note(top-spacing: 0.2pt, size: 4.4pt)[*Scopes*: Repo (`.agents/skills/`) $succ$ User (`~/.agents/skills/`, `~/.codex/skills/`) $succ$ System (`/etc/codex/skills/`) $succ$ Plugins.]
   ]
 
   #v(1.8pt)
 
-  #dense-card("Hooks")[
-    #text(4.6pt)[Deterministic lifecycle event triggers to intercept tool executions, validate safety, or run linters.]
+  #dense-card("Hooks (`hooks.json` / `[hooks]`)")[
+    #text(4.6pt)[Event-driven shell/MCP handlers; custom hooks require hash-verified trust before execution.]
     #v(0.3pt)
     #ref-table(
-      columns: (0.85fr, 0.95fr, 1.7fr),
+      columns: (0.95fr, 0.85fr, 1.7fr),
       inset: (x: 2.0pt, y: 0.85pt),
       header-stroke: 0.7pt,
-      headers: ("Event", "Matcher Target", "Purpose & Control Contract"),
-      [`PreToolUse`], [Tool regex (`*`, `Bash`)], [Gate/audit tool calls (`allow`, `deny`, `ask`, validator script exit codes).],
-      [`PostToolUse`], [Tool regex (`*`, `Bash`)], [Post-tool execution cleanup, lint auto-fixes, and test validation diagnostics.],
-      [`PreInvocation`], [N/A (flat array)], [Inject transient instructions or context prompts before model turn.],
-      [`PostInvocation`], [N/A (flat array)], [Inspect model outputs, audit token consumption, and response telemetry.],
-      [`Stop`], [N/A (flat array)], [Block agent exit if background processes or unverified tests remain.]
+      headers: ("Event", "Stage", "Purpose & Control Contract"),
+      [`SessionStart` / `End`], [Session lifecycle], [Initialize session context, env checks, or teardown cleanup.],
+      [`UserPromptSubmit`], [Per-turn], [Inspect, log, or augment user prompt before model evaluation.],
+      [`PreModelRequest`], [Model request], [Intercept or audit outgoing model requests before inference.],
+      [`PreToolUse`], [Tool call], [Gate or block risky shell/file tool calls via policy engine.],
+      [`PermissionRequest`], [Approval gate], [Evaluate or automate permission prompts programmatically.],
+      [`PostToolUse`], [Tool call], [Post-execution auto-formatting, lint checks, or telemetry.],
+      [`Stop`], [Turn end], [Run verification checks or gate loop exit until tasks finish.]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Workspace (`.codex/hooks.json`) $succ$ Global (`~/.codex/hooks.json`).]
+    #note(top-spacing: 0.2pt, size: 4.4pt)[*Storage*: `.codex/hooks.json`, `~/.codex/hooks.json`, `/etc/codex/hooks.json`, or `[hooks]` in `config.toml` (managed via `requirements.toml`).]
   ]
 
   #v(1.8pt)
 
   #dense-card("MCP (Model Context Protocol)")[
-    #text(4.6pt)[Connects external tool servers, enterprise APIs, and live resources via JSON-RPC.]
+    #text(4.6pt)[Connects stdio or HTTP MCP servers (`[mcp_servers.<name>]` in `config.toml`) for external tools & docs.]
     #v(0.3pt)
-    #codeblock("[mcp_servers.sqlite]\ncommand = \"uvx\"\nargs = [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]")
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Workspace (`.codex/config.toml`) $succ$ Global (`~/.codex/config.toml`).]
+    #codeblock("[mcp_servers.openaiDeveloperDocs]\nurl = \"https://developers.openai.com/mcp\"\n\n[mcp_servers.sqlite]\ncommand = \"uvx\"\nargs = [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]")
+    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Trusted `.codex/config.toml` $succ$ `~/.codex/config.toml` • Manage via `/mcp` & `/mcp login <name>`.]
   ]
 ]
 
 #v(2.2pt)
 
-#dense-card("Memory & Workspace Architecture", inset: 2.8pt)[
+#dense-card("Configuration & Workspace Architecture", inset: 2.8pt)[
   #ref-table(
-    columns: (0.9fr, 1.5fr, 2.2fr),
+    columns: (0.95fr, 1.5fr, 2.15fr),
     inset: (x: 2.5pt, y: 1.05pt),
     header-stroke: 0.7pt,
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
-    [*`AGENTS.md`*], [`<project-root>/AGENTS.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
-    [*Project Memory*], [`~/.codex/projects/<id>/memory/`], [Persistent cross-session learned project patterns, codebase indexing, and architectural context.],
-    [*User Config*], [`~/.codex/config.toml`], [Global user preferences, API keys, default models, and MCP tool servers.],
-    [*Compacted History*], [`/compact` command], [Summarizes conversational transcript into dense context when context window fills up.],
-    [*Session Transcripts*], [`~/.codex/sessions/`], [Full chronological JSONL record of conversation steps, tool calls, model outputs, and cost metrics.],
-    [*Local Config*], [`.codex/config.local.toml`], [Uncommitted machine-specific tool permissions, model overrides, and local paths.]
+    [*`AGENTS.md`*], [`<repo>/AGENTS.md`, `AGENTS.override.md`], [Persistent project instructions & code review rules aggregated from Git root to CWD.],
+    [*User Config*], [`~/.codex/config.toml`], [Global defaults: model, reasoning effort, sandbox/approval policy, profiles, and MCP servers.],
+    [*Project Config*], [`.codex/config.toml`], [Repo-scoped overrides loaded automatically only when the workspace is marked trusted.],
+    [*Hooks & Policy*], [`.codex/hooks.json`, `requirements.toml`], [Hash-verified lifecycle hooks and enterprise/MDM-enforced security requirements.],
+    [*Session History*], [`~/.codex/sessions/`], [Persistent session logs supporting `/resume`, `/fork`, and `/compact` history summarization.],
+    [*Agent Skills*], [`.agents/skills/`, `~/.agents/skills/`], [Progressive-disclosure `SKILL.md` workflows triggered automatically or via `$<skill-name>`.]
   )
-  #note(top-spacing: 0.3pt, size: 4.6pt, fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.codex/` • Project Config: `<project>/.codex/` • Sessions: `~/.codex/sessions/`]
+  #note(top-spacing: 0.3pt, size: 4.6pt, fill: luma(80))[*Storage Paths*: Global Config: `~/.codex/` (`$CODEX_HOME`) • Repo Skills: `.agents/skills/` • Sessions: `~/.codex/sessions/`]
 ]
