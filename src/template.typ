@@ -235,7 +235,7 @@
     footer-descent: footer-descent,
     footer: align(center)[
       #text(footer-size, fill: luma(65))[
-        #copyright • Licensed under the #link(license-url)[#license] • #link(project-url)[#project-url]
+        #link(license-url)[#license] • #link(project-url)[#project-url]
       ]
     ],
   )
