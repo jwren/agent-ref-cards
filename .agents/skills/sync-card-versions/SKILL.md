@@ -69,7 +69,7 @@ Set `subtitle: "vYYYY.MM.DD",` on every targeted `src/*/*-card.typ` file (all ca
 > - `jj tag set` creates an *unsigned* lightweight Git tag.
 > - In a colocated `jj` + Git repository, always create a **signed annotated Git tag** with `git tag -s`. Jujutsu automatically imports the tag (visible in `jj tag list`) while preserving the cryptographic signature.
 
-1. **Commit the version bump** using `/jwren-git-msg` formatting (`jj commit` automatically applies your configured SSH/GPG commit signature):
+1. **Commit the version bump** with a concise, imperative commit message (`jj commit` automatically applies your configured SSH/GPG commit signature):
    ```bash
    jj commit -m "cards: Bump reference card subtitles to vYYYY.MM.DD
 
