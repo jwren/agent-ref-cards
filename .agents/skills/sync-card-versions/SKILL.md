@@ -1,7 +1,7 @@
 ---
 name: sync-card-versions
 description: >-
-  Set and synchronize the calendar-versioned date tag (vYYYY.MM.DD) as the sole subtitle value across all Typst reference cards (src/*/*-card.typ), verify 1-page handout constraints, and rebuild output PDFs in pdfs/. Use whenever bumping card version dates after content updates, synchronizing versions across all cards, or preparing a fresh PDF release build.
+  Set and synchronize the calendar-versioned date tag (vYYYY.MM.DD) as the sole subtitle value across all Typst reference cards (src/*/*-card.typ), verify 1-page handout constraints, rebuild output PDFs in pdfs/, and mark finalized releases with a signed Git tag. Use whenever bumping card version dates after content updates, synchronizing versions across all cards, or preparing a fresh PDF release build.
 ---
 
 <!--
@@ -11,7 +11,7 @@ SPDX-License-Identifier: MIT
 
 # Sync Reference Card Versions (`vYYYY.MM.DD`)
 
-This skill standardizes the `subtitle:` field of every Typst reference card under [`src/*/*-card.typ`](../../../src/) to contain **only** the calendar-versioned date tag (`vYYYY.MM.DD`), verifies 1-page handout integrity, and rebuilds all output PDFs in `pdfs/`.
+This skill standardizes the `subtitle:` field of every Typst reference card under [`src/*/*-card.typ`](../../../src/) to contain **only** the calendar-versioned date tag (`vYYYY.MM.DD`), verifies 1-page handout integrity, rebuilds all output PDFs in `pdfs/`, and marks finalized release commits with a signed Git tag.
 
 ---
 
@@ -60,4 +60,33 @@ Set `subtitle: "vYYYY.MM.DD",` on every targeted `src/*/*-card.typ` file (all ca
 4. *(Recommended after major edits)* Run the font floor (`>= 6.0 pt`) and printer margin (`>= 18.0 pt`) audit:
    ```bash
    python3 .agents/skills/usability-of-cards/scripts/audit_card_fonts.py pdfs/agy-ide-card.pdf --floor 6.0 --min-margin 18.0
+   ```
+
+### Step 4: Commit & Create a Signed Version Tag (`vYYYY.MM.DD`) *(when finalizing a release bump)*
+
+> **Jujutsu (`jj`) Note — Always Use a Signed Git Tag (`git tag -s`), NOT `jj bookmark` or `jj tag set`:**
+> - `jj bookmark` maps to a mutable Git **branch** (`refs/heads/<name>`), not a release tag.
+> - `jj tag set` creates an *unsigned* lightweight Git tag.
+> - In a colocated `jj` + Git repository, always create a **signed annotated Git tag** with `git tag -s`. Jujutsu automatically imports the tag (visible in `jj tag list`) while preserving the cryptographic signature.
+
+1. **Commit the version bump** using `/jwren-git-msg` formatting (`jj commit` automatically applies your configured SSH/GPG commit signature):
+   ```bash
+   jj commit -m "cards: Bump reference card subtitles to vYYYY.MM.DD
+
+   Synchronize the calendar-versioned date tag across all reference cards
+   and embedded PDF document metadata.
+
+   Tested: Rebuilt all PDFs in pdfs/ and verified 1-page handout compliance."
+   jj bookmark set main -r @-
+   ```
+   *(Plain Git equivalent: `git commit -S -m "..."`.)*
+2. **Create a signed annotated Git tag** pointing at the synced `main` commit:
+   ```bash
+   git tag -s vYYYY.MM.DD -m "Release vYYYY.MM.DD" main
+   ```
+   *(If a tag for today's date already exists, confirm with the user before replacing it with `git tag -s -f`.)*
+3. **Verify the tag signature and Jujutsu import**:
+   ```bash
+   git tag -v vYYYY.MM.DD
+   jj tag list
    ```
