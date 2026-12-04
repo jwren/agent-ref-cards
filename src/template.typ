@@ -8,6 +8,7 @@
 #let default-copyright = "Copyright (c) 2026 Jaime Wren"
 #let default-license = "MIT License"
 #let default-license-url = "https://opensource.org/license/mit"
+#let default-project-url = "https://github.com/jwren/agent-ref-cards"
 #let default-brand-color = black
 #let default-header-fill = luma(240)
 #let default-border-color = luma(165)
@@ -200,6 +201,7 @@
   copyright: default-copyright,
   license: default-license,
   license-url: default-license-url,
+  project-url: default-project-url,
   paper: "us-letter",
   margin: (x: 0.60cm, top: 0.60cm, bottom: 1.05cm),
   footer-descent: 0.14cm,
@@ -233,7 +235,7 @@
     footer-descent: footer-descent,
     footer: align(center)[
       #text(footer-size, fill: luma(65))[
-        #copyright • Licensed under the #link(license-url)[#license]
+        #copyright • Licensed under the #link(license-url)[#license] • #link(project-url)[#project-url]
       ]
     ],
   )
