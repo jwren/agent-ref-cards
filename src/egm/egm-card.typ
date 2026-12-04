@@ -5,7 +5,7 @@
 
 #show: ref-doc.with(
   title: "Elephant-Goldfish Model (EGM) Reference Card",
-  subtitle: "v2026.12.03",
+  subtitle: "v2026.12.04",
   font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
   font-size: 7.4pt,
   raw-size: 6.6pt,
