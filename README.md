@@ -3,9 +3,36 @@ Copyright (c) 2026 Jaime Wren
 SPDX-License-Identifier: MIT
 -->
 
-# agent-ref-cards Blueprint
+# Dev Tooling Ref Sheets
 
-**Download the latest print-ready PDF reference cards from [GitHub Releases](https://github.com/jwren/agent-ref-cards/releases) — print one out and keep it on your desk to level up your agent harness.**
+Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — print one out and keep it on your desk to level up your agent harness.
+
+**[Download Latest PDFs (GitHub Releases)](https://github.com/jwren/agent-ref-cards/releases/latest)** &middot; **[All Releases](https://github.com/jwren/agent-ref-cards/releases)** &middot; **[MIT License](./LICENSE)**
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf">
+        <img src="assets/previews/agy-ide-card.png" alt="Antigravity IDE Reference Card" width="380" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf"><strong>Antigravity</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/agy/agy-ide-card.typ">Source</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/claude-code-card.pdf">
+        <img src="assets/previews/claude-code-card.png" alt="Claude Code Reference Card" width="380" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/claude-code-card.pdf"><strong>Claude Code</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/claude/claude-code-card.typ">Source</a></sub>
+    </td>
+  </tr>
+</table>
+
+---
 
 ## System Overview
 Modern, automated Markdown-to-PDF and Typst typesetting pipeline for AI Agent Reference Cards.
@@ -61,8 +88,9 @@ pandoc --version
 
 ```text
 .
-├── assets/         # Project assets (fonts, icons, etc.)
-│   └── fonts/      # Bundled font families (Roboto, Roboto Mono, Inter, Open Sans)
+├── assets/         # Project assets (fonts, previews, etc.)
+│   ├── fonts/      # Bundled font families (Roboto, Roboto Mono, Inter, Open Sans)
+│   └── previews/   # 100 PPI Typst-rendered PNG thumbnails for README.md
 ├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
 │   ├── template.typ        # Reusable typography and layout template component library
 │   ├── agy/                # Google Antigravity card sources
@@ -112,6 +140,7 @@ make codex               # Compile both Codex cards (quick & master)
 make egm                 # Compile Elephant-Goldfish Model 1-page handout card
 make jj                  # Compile Jujutsu (jj) 1-page handout card
 make verify              # Verify 1-page constraints on all handout cards
+make previews            # Regenerate 100 PPI README preview PNGs in assets/previews/
 make clean               # Clean output PDFs
 ```
 

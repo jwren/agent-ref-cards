@@ -1,4 +1,6 @@
 FONTS_DIR := assets/fonts
+PREVIEWS_DIR := assets/previews
+PREVIEW_PPI := 100
 SRC_DIR := src
 OUT_DIR := pdfs
 TYPST := typst
@@ -19,7 +21,7 @@ PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf \
         $(OUT_DIR)/egm-card.pdf \
         $(OUT_DIR)/jj-card.pdf
 
-.PHONY: all clean verify agy agy-quick agy-ide agy-master \
+.PHONY: all clean verify previews agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
         egm egm-quick \
@@ -137,6 +139,12 @@ verify: all
 	done
 	@echo "All reference cards passed 1-page verification."
 
+previews:
+	@mkdir -p $(PREVIEWS_DIR)
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi $(PREVIEW_PPI) $(AGY_SRC) $(PREVIEWS_DIR)/agy-ide-card.png
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi $(PREVIEW_PPI) $(CLAUDE_SRC) $(PREVIEWS_DIR)/claude-code-card.png
+	@echo "✓ Updated README previews in $(PREVIEWS_DIR)/"
+
 clean:
 	rm -f $(OUT_DIR)/*.pdf $(OUT_DIR)/*.png
 	@echo "Cleaned $(OUT_DIR)/"
@@ -145,6 +153,7 @@ help:
 	@echo "Available targets:"
 	@echo "  make all                 - Compile all reference cards to pdfs/"
 	@echo "  make verify              - Verify 1-page constraints on all handout cards"
+	@echo "  make previews            - Regenerate 100 PPI README preview PNGs in assets/previews/"
 	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
 	@echo "  make agy-quick           - Compile Antigravity IDE 1-page handout card"
 	@echo "  make agy-ide             - Compile Antigravity IDE 1-page handout card"
