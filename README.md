@@ -5,14 +5,16 @@ SPDX-License-Identifier: MIT
 
 # agent-ref-cards Blueprint
 
+**Download the latest print-ready PDF reference cards from [GitHub Releases](https://github.com/jwren/agent-ref-cards/releases) — print one out and keep it on your desk to level up your agent harness.**
+
 ## System Overview
 Modern, automated Markdown-to-PDF and Typst typesetting pipeline for AI Agent Reference Cards.
 
-This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools (Google Antigravity 2.0, Anthropic Claude Code, OpenAI Codex).
+This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools (Google Antigravity, Anthropic Claude Code, OpenAI Codex).
 
 ## Subdirectories & System Boundaries
 - [`src`](./src/README.md): Central source tree containing card source documents and the shared layout template library (`template.typ`).
-  - [`src/agy`](./src/agy/README.md): Google Antigravity 2.0 reference card definitions (IDE handout and master catalog).
+  - [`src/agy`](./src/agy/README.md): Google Antigravity reference card definitions (IDE handout and master catalog).
   - [`src/claude`](./src/claude/README.md): Anthropic Claude Code reference card definitions (handout and master catalog).
   - [`src/codex`](./src/codex/README.md): OpenAI Codex CLI reference card definitions (handout and master catalog).
   - [`src/egm`](./src/egm/README.md): Elephant-Goldfish Model (EGM) reference card definitions (handout).
