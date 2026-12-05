@@ -23,13 +23,19 @@
       zebra: true,
       headers: ("Command", "Workflow & Action"),
       [`/init`], [Scaffold starter `AGENTS.md` instructions in current repo.],
-      [`/compact`], [Summarize conversation history to free context window tokens.],
-      [`/plan`], [Toggle planning mode to design changes before editing code.],
+      [`/new` / `/clear`], [Start a fresh session or clear viewport and reset context.],
+      [`/plan`], [Toggle planning mode to design steps before editing code.],
+      [`/goal`], [Set, pause, resume, or clear an autonomous goal loop.],
       [`/review`], [Audit recent workspace changes, diffs, or PRs for issues.],
-      [`/model`], [Switch coding model (GPT-5.x / GPT-6) and reasoning effort.],
-      [`/permissions`], [View or update approval policy (`on-request`, `never`) & sandbox.],
+      [`/compact`], [Summarize conversation history to free context tokens.],
+      [`/model`], [Switch model (GPT-6 Sol / Astra / Luna) and reasoning effort.],
+      [`/permissions`], [Adjust approval policy (`on-request`, `never`) and sandbox.],
+      [`/agents`], [Switch threads or manage custom subagents (`/subagents`).],
       [`/skills`], [Browse and toggle modular Agent Skills (`SKILL.md`).],
-      [`$<skill-name>`], [Explicitly invoke a repo or user Agent Skill on demand.]
+      [`/hooks` / `/plugins`], [Inspect lifecycle hooks or browse and manage plugins.],
+      [`/diff` / `/fork`], [Inspect Git diffs or branch session into a new thread.],
+      [`/ps` / `/btw`], [View active bg processes (`/stop`) or ask a side question.],
+      [`/status` / `/usage`], [Show session config, context limits, and token usage.]
     )
   ]
 
@@ -40,17 +46,17 @@
       columns: (1.35fr, 2.65fr),
       zebra: true,
       headers: ("Shortcut", "Action & Terminal View"),
-      [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Complete paths/commands or cycle focus.],
+      [#keys("Tab", "Shift+Tab")], [*Complete / Mode*: Autocomplete (or queue turn); cycle modes.],
       [#keys("Shift+Enter", "Ctrl+J")], [*Newline*: Insert multiline line break without submitting.],
-      [#kbd("Ctrl+C")], [*Interrupt*: Stop streaming response or abort active tool.],
+      [#keys("Esc", "Esc Esc")], [*Stop / Fork*: Stop active turn (`Esc`); edit & fork (`Esc Esc`).],
+      [#kbd("Ctrl+C")], [*Interrupt / Close*: Stop turn or close active session.],
       [#kbd("Ctrl+D")], [*Exit Session*: Terminate interactive session from empty prompt.],
-      [#kbd("!cmd")], [*Shell Command*: Prefix with `!` to run bash directly.],
-      [#kbd("@path")], [*Context Mention*: Attach files, folders, or code symbols.],
-      [#kbd("$skill")], [*Skill Trigger*: Invoke an Agent Skill (`SKILL.md`) on demand.],
-      [#kbd("Esc")], [*Dismiss / Cancel*: Cancel current input or dismiss overlays.],
-      [#keys("↑", "↓")], [*History Navigation*: Scroll through previous prompt entries.],
-      [#kbd("Ctrl+L")], [*Clear Terminal*: Redraw screen and clear terminal viewport.],
-      [#kbd("Ctrl+R")], [*Reverse Search*: Search interactively through prompt history.]
+      [#kbd("Ctrl+G")], [*External Editor*: Draft long prompt in `$VISUAL` / `$EDITOR`.],
+      [#kbd("Ctrl+O")], [*Copy Output*: Copy latest completed response (same as `/copy`).],
+      [#kbd("Ctrl+L")], [*Clear View*: Redraw viewport while keeping session context.],
+      [#kbd("Ctrl+R")], [*Reverse Search*: Search interactively through prompt history.],
+      [#keys("↑", "↓")], [*History*: Scroll through previous prompt entries.],
+      [#kbd("!cmd")], [*Shell Command*: Prefix with `!` to run shell directly.]
     )
   ]
 
@@ -67,21 +73,21 @@
       [`on-request` (`-a`)], [Prompt for approval before escalated or sensitive actions.],
       [`never` (`-a`)], [Suppress prompts while staying inside active OS sandbox.]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Bypass*: `--yolo` (containers only) • *Sandboxes*: Landlock/seccomp, sandbox-exec, AppContainer.]
+    #note(top-spacing: 1.8pt, size: 6.4pt)[*Presets*: `--approve-for-me` (auto-review) • `--yolo` (containers only) • Legacy `untrusted` & `--full-auto` retired • *OS*: Landlock/seccomp, sandbox-exec, AppContainer.]
   ]
 ][
-  #card("CLI Flags & Composer Triggers")[
+  #card("CLI Subcommands, Flags & Triggers")[
     #ref-table(
-      columns: (1.24fr, 2.76fr),
+      columns: (1.28fr, 2.72fr),
       zebra: true,
       headers: ("Flag / Trigger", "Execution Modality or Injected Context"),
-      [`codex exec "..."`], [Execute single headless task non-interactively and exit.],
-      [`codex -c key=val`], [Override any `config.toml` setting for this invocation.],
-      [`codex --add-dir`], [Grant write access to extra directories outside workspace.],
+      [`codex exec "..."`], [Run headless task non-interactively (`--json` stream).],
+      [`codex review`], [Run non-interactive code review on local diff or PR.],
+      [`codex resume` / `fork`], [Resume or fork saved session (`--last` for most recent).],
+      [`codex -c k=v` / `-p`], [Override `config.toml` or load `<name>.config.toml` profile.],
+      [`--add-dir` / `--worktree`], [Grant extra write dirs or run in isolated Git worktree.],
       [`codex --oss`], [Route to local providers (Ollama, LM Studio, vLLM).],
-      [`@file` / `@path`], [Attach workspace files, folders, or code symbols to prompt.],
-      [`$<skill-name>`], [Load and execute a modular Agent Skill (`SKILL.md`).],
-      [`/diff` / `/fork`], [Inspect Git diffs or branch session into a new worktree.]
+      [`@path` / `$skill`], [Attach workspace files/symbols or invoke `SKILL.md` on demand.]
     )
   ]
 
@@ -89,17 +95,19 @@
 
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
-      columns: (0.88fr, 1.50fr, 1.42fr),
+      columns: (0.86fr, 1.52fr, 1.42fr),
       zebra: true,
       headers: ("Type", "Workspace Path (High Pri)", "Global / System Path"),
       [*Instructions*], [`AGENTS.md`, `AGENTS.override.md`], [`~/.codex/AGENTS.md`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.agents/skills/`, `~/.codex/skills/`],
-      [*Config*], [`.codex/config.toml` (trusted)], [`~/.codex/config.toml`],
+      [*Subagents*], [`.codex/agents/*.toml`], [`~/.codex/agents/*.toml`],
+      [*Exec Rules*], [`.codex/rules/*.rules` (Starlark)], [`~/.codex/rules/*.rules`],
+      [*Config*], [`.codex/config.toml` (trusted)], [`~/.codex/config.toml`, `/etc/codex/`],
       [*Hooks*], [`.codex/hooks.json`, `[hooks]`], [`~/.codex/hooks.json`, `/etc/codex/`],
-      [*MCP*], [`[mcp_servers.<name>]` in TOML], [`~/.codex/config.toml`],
-      [*Plugins*], [`.codex/plugins/<name>/`], [`~/.codex/plugins/`]
+      [*MCP*], [`[mcp_servers.<name>]` in TOML], [`~/.codex/config.toml` (`codex mcp`)],
+      [*Plugins*], [`plugin.json` (`.codex-plugin/`)], [`~/.codex/plugins/`, `~/.agents/plugins/`]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: CLI `-c` $succ$ Trusted `.codex/config.toml` $succ$ `~/.codex/config.toml`.]
+    #note(top-spacing: 1.8pt, size: 6.4pt)[*Ceiling*: `requirements.toml` (MDM/admin) $succ$ *Defaults*: CLI `-c` $succ$ Project $succ$ Profile $succ$ User $succ$ System.]
   ]
 
   #v(4.0pt)
@@ -130,16 +138,16 @@ description: Systematic PR diff analysis and lint inspection workflow
 
   #card([Hooks (`hooks.json` / `[hooks]`)])[
     #ref-table(
-      columns: (1.12fr, 0.78fr, 1.90fr),
+      columns: (1.14fr, 0.76fr, 1.90fr),
       zebra: true,
       headers: ("Event", "Stage", "Purpose & Control Contract"),
-      [`SessionStart`], [Session], [Initialize context, env checks, or startup scripts.],
+      [`SessionStart` / `End`], [Session], [Initialize context, env checks, or teardown cleanup.],
       [`UserPromptSubmit`], [Per-turn], [Inspect, log, or augment prompt before model runs.],
       [`PreToolUse`], [Tool call], [Gate or block risky shell/file tool calls via policy.],
-      [`PermissionRequest`], [Approval], [Evaluate or automate permission prompts.],
-      [`PostToolUse` / `Stop`], [Post / End], [Run formatters, lint checks, or exit verification.]
+      [`PermissionRequest`], [Approval], [Evaluate or automate escalated permission prompts.],
+      [`PostToolUse` / `Stop`], [Post / End], [Run formatters, lint checks, or turn-exit verification.]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Trust*: Custom hooks require hash-verified trust • Enterprise hooks via `requirements.toml`.]
+    #note(top-spacing: 1.8pt, size: 6.4pt)[*Trust*: Local hooks require `trusted_hash` verification • *Enterprise*: `requirements.toml`.]
   ]
 ]
 
@@ -152,11 +160,11 @@ description: Systematic PR diff analysis and lint inspection workflow
     zebra: true,
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`AGENTS.md`*], [`<repo>/AGENTS.md`, `AGENTS.override.md`], [Project guide & review rules aggregated from Git root down to CWD on launch.],
-    [*User Config*], [`~/.codex/config.toml`], [Global defaults: model, effort, sandbox/approval policy, profiles, and MCP servers.],
-    [*Project Config*], [`.codex/config.toml`], [Repo overrides loaded automatically only when the project is marked trusted.],
-    [*Hooks & Policy*], [`.codex/hooks.json`, `requirements.toml`], [Hash-verified lifecycle hooks and enterprise/MDM-enforced security requirements.],
-    [*Session History*], [`~/.codex/sessions/`], [Persistent session logs backing `/resume`, `/fork`, and `/compact` summarization.],
-    [*Agent Skills*], [`.agents/skills/`, `~/.agents/skills/`], [Progressive-disclosure `SKILL.md` workflows matched automatically or via `$<skill-name>`.]
+    [*Config & Profiles*], [`~/.codex/config.toml`, `<name>.config.toml`], [Global defaults, standalone `--profile` files, and trusted `.codex/config.toml` overrides.],
+    [*Hooks & Policy*], [`.codex/hooks.json`, `requirements.toml`], [Hash-verified lifecycle hooks and non-overridable MDM/admin `requirements.toml` ceilings.],
+    [*Rules & Subagents*], [`.codex/rules/*.rules`, `.codex/agents/*.toml`], [Starlark `prefix_rule` command policies (`forbidden` $succ$ `prompt` $succ$ `allow`) and custom subagents.],
+    [*Session History*], [`~/.codex/sessions/`], [Persistent session logs backing `/resume`, `/fork`, `/recap`, and `/compact`.],
+    [*Skills & Plugins*], [`.agents/skills/`, `~/.codex/plugins/`], [Progressive-disclosure `SKILL.md` workflows (`$skill`) and portable `plugin.json` bundles.]
   )
-  #note(top-spacing: 1.6pt, size: 6.4pt, fill: luma(60))[*Storage Paths*: Global `~/.codex/` (`$CODEX_HOME`) • Repo Skills `.agents/skills/` • Sessions `~/.codex/sessions/`]
+  #note(top-spacing: 1.6pt, size: 6.4pt, fill: luma(60))[*Storage Paths*: Global `~/.codex/` (`$CODEX_HOME`) • Repo Skills `.agents/skills/` • System `/etc/codex/` • Sessions `~/.codex/sessions/`]
 ]
