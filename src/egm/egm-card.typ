@@ -49,7 +49,7 @@
 
   #v(6.0pt)
 
-  #card("Evaluation Standards (`document_standards/`)")[
+  #card([Evaluation Standards (`document_standards/`)])[
     #ref-table(
       columns: (1.55fr, 2.95fr),
       zebra: true,
@@ -62,7 +62,7 @@
     )
   ]
 ][
-  #card("Goldfish Reviewer Personas (`agents/*.md`)")[
+  #card([Goldfish Reviewer Personas (`agents/*.md`)])[
     #ref-table(
       columns: (1.58fr, 2.42fr),
       zebra: true,

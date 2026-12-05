@@ -72,7 +72,7 @@
     #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read`, `Edit`, `Write`, `mcp__*`.]
   ]
 ][
-  #card("Context Mentions (`@`) & CLI Flags")[
+  #card([Context Mentions (`@`) & CLI Flags])[
     #ref-table(
       columns: (1.22fr, 2.78fr),
       zebra: true,
@@ -106,7 +106,7 @@
 
   #v(4.0pt)
 
-  #card("Rules (`CLAUDE.md` & `rules/`)")[
+  #card([Rules (`CLAUDE.md` & `rules/`)])[
     #text(6.8pt)[Project context (`CLAUDE.md`) and path-gated rules (`paths:` in `.claude/rules/*.md`):]
     #v(1.4pt)
     #codeblock("# Build & Test Commands

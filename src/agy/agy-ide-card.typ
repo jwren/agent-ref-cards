@@ -71,7 +71,7 @@
     #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *External & Network*: Prompts review.]
   ]
 ][
-  #card("Context Mentions (`@` Mentions)")[
+  #card([Context Mentions (`@` Mentions)])[
     #ref-table(
       columns: (1.15fr, 2.85fr),
       zebra: true,

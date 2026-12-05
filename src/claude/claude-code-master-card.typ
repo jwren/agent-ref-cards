@@ -107,7 +107,7 @@
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read(path)`, `Edit(path)`, `Write(path)`, `WebFetch(domain)`, `mcp__<srv>__<tool>`.]
   ]
 ][
-  #dense-card("Context Mentions (`@` Mentions)")[
+  #dense-card([Context Mentions (`@` Mentions)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
       inset: (x: 2.0pt, y: 0.95pt),
@@ -142,7 +142,7 @@
 
   #v(1.8pt)
 
-  #dense-card("Rules (`CLAUDE.md`)")[
+  #dense-card([Rules (`CLAUDE.md`)])[
     #text(4.6pt)[Persistent architecture context, style conventions, and build instructions loaded automatically on startup.]
     #v(0.3pt)
     #codeblock("# Build & Test Commands

@@ -91,7 +91,7 @@
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Bypass*: `--yolo` (`--dangerously-bypass-approvals-and-sandbox`; containers only) • *OS Sandboxes*: Landlock/seccomp, sandbox-exec, AppContainer.]
   ]
 ][
-  #dense-card("Composer Triggers (`@`, `$`, `!`)")[
+  #dense-card([Composer Triggers (`@`, `$`, `!`)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
       inset: (x: 2.0pt, y: 0.95pt),
@@ -124,7 +124,7 @@
 
   #v(1.8pt)
 
-  #dense-card("Instructions (`AGENTS.md`)")[
+  #dense-card([Instructions (`AGENTS.md`)])[
     #text(4.6pt)[Persistent repo instructions & code review guardrails loaded automatically from Git root down to CWD.]
     #v(0.3pt)
     #codeblock("# Build & Test Commands
@@ -138,7 +138,7 @@
 
   #v(1.8pt)
 
-  #dense-card("Skills (`$skill` & `SKILL.md`)")[
+  #dense-card([Skills (`$skill` & `SKILL.md`)])[
     #text(4.6pt)[Modular workflows using progressive disclosure: metadata loads first; full body loads when matched or `$skill` is invoked.]
     #v(0.3pt)
     #grid(
@@ -166,7 +166,7 @@ Follow style guide...")
 
   #v(1.8pt)
 
-  #dense-card("Hooks (`hooks.json` / `[hooks]`)")[
+  #dense-card([Hooks (`hooks.json` / `[hooks]`)])[
     #text(4.6pt)[Event-driven shell/MCP handlers; custom hooks require hash-verified trust before execution.]
     #v(0.3pt)
     #ref-table(

@@ -104,7 +104,7 @@
 
   #v(4.0pt)
 
-  #card("Instructions (`AGENTS.md`)")[
+  #card([Instructions (`AGENTS.md`)])[
     #text(6.8pt)[Repo instructions & review guardrails loaded Git root to CWD (`AGENTS.override.md` overrides):]
     #v(1.4pt)
     #codeblock("# Build & Test Commands
@@ -116,7 +116,7 @@
 
   #v(4.0pt)
 
-  #card("Skills (`$skill` & `SKILL.md`)")[
+  #card([Skills (`$skill` & `SKILL.md`)])[
     #text(6.8pt)[Progressive-disclosure workflows in `.agents/skills/<name>/SKILL.md` (trigger via `$name`):]
     #v(1.4pt)
     #codeblock("---
@@ -128,7 +128,7 @@ description: Systematic PR diff analysis and lint inspection workflow
 
   #v(4.0pt)
 
-  #card("Hooks (`hooks.json` / `[hooks]`)")[
+  #card([Hooks (`hooks.json` / `[hooks]`)])[
     #ref-table(
       columns: (1.12fr, 0.78fr, 1.90fr),
       zebra: true,

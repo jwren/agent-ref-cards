@@ -94,7 +94,7 @@
       badge-error, [Terminal Failure: Unrecoverable exception, tool crash, or loop limit reached.],
       badge-killed, [Terminated: Aborted early by user interaction (#kbd("K")) or parent signal.]
     )
-    #subhead("Agents Panel Keybindings (`/agents`)")
+    #subhead([Agents Panel Keybindings (`/agents`)])
     #ref-table(
       columns: (0.9fr, 2.4fr),
       headers: ("Keybinding", "Action in Subagents Panel"),
@@ -138,7 +138,7 @@
     #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Scopes*: Workspace root, Non-workspace files (`ask`), Network (`allow`/`deny`).]
   ]
 ][
-  #card("Context Mentions (`@` Mentions)")[
+  #card([Context Mentions (`@` Mentions)])[
     #ref-table(
       columns: (1.05fr, 0.42fr, 2.45fr),
       headers: ("Mention", "Scope", "Injected Context & Modality"),

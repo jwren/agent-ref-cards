@@ -81,7 +81,10 @@
 // Subsection header within a card
 #let subhead(title, size: 7.2pt, brand-color: default-brand-color, top-spacing: 0.6pt, bottom-spacing: 0.6pt) = {
   v(top-spacing)
-  text(size, weight: "bold", fill: brand-color)[#title]
+  {
+    show raw: set text(size: size * 0.92)
+    text(size, weight: "bold", fill: brand-color)[#title]
+  }
   v(bottom-spacing)
 }
 
@@ -128,7 +131,10 @@
     radius: 2pt,
     width: 100%,
     if resolved-title != none {
-      text(resolved-title-size, weight: "bold", fill: brand-color)[#resolved-title] + v(resolved-title-spacing) + body
+      {
+        show raw: set text(size: resolved-title-size * 0.92)
+        text(resolved-title-size, weight: "bold", fill: brand-color)[#resolved-title]
+      } + v(resolved-title-spacing) + body
     } else {
       body
     }
