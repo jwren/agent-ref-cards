@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 
 Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — print one out and keep it on your desk to level up your agent harness.
 
-**[Download Latest PDFs (GitHub Releases)](https://github.com/jwren/agent-ref-cards/releases/latest)** &middot; **[All Releases](https://github.com/jwren/agent-ref-cards/releases)** &middot; **[MIT License](./LICENSE)**
+**[Download Latest PDFs (GitHub Releases)](https://github.com/jwren/agent-ref-cards/releases/latest)** &middot; **[All Releases](https://github.com/jwren/agent-ref-cards/releases)** &middot; **[FAQ](#faq)** &middot; **[MIT License](./LICENSE)**
 
 <table>
   <tr>
@@ -31,6 +31,22 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
     </td>
   </tr>
 </table>
+
+---
+
+## Table of Contents
+
+- [System Overview](#system-overview)
+- [Subdirectories & System Boundaries](#subdirectories--system-boundaries)
+- [Global Invariants](#global-invariants)
+- [Global Side Effects](#global-side-effects)
+- [System Verification](#system-verification)
+- [Prerequisites](#prerequisites)
+- [Directory Structure](#directory-structure)
+- [Usage](#usage)
+- [Useful Typst Commands](#useful-typst-commands)
+- [FAQ](#faq)
+- [License](#license)
 
 ---
 
@@ -226,6 +242,22 @@ done
   ```bash
   typst compile --root . --font-path assets/fonts --format svg src/agy/agy-ide-card.typ pdfs/agy-ide-card-{p}.svg
   ```
+
+---
+
+## FAQ
+
+### Why create these?
+TODO(jwren) answer here
+
+### Do you intend to maintain into the future?
+TODO(jwren) answer here
+
+### Where do I download the PDFs, and why aren't they committed to Git?
+Download pre-built PDFs from [GitHub Releases](https://github.com/jwren/agent-ref-cards/releases/latest). Compiled PDFs are excluded via `.gitignore` to keep Git history lightweight and diffable; run `make all` to compile all cards locally in seconds with Typst.
+
+### What is the difference between a 1-page handout (`*-card.typ`) and a master sheet (`*-master-card.typ`)?
+Handouts (`*-card.typ`) are curated, print-safe 1-page desk sheets (`>= 6.0pt` font floor, `>= 0.25 in` printer margins). Master sheets (`*-master-card.typ`) are unconstrained living catalogs where all commands and flags are captured first before curating high-frequency items onto the 1-pagers; only selected 1-page handouts are published to GitHub Releases.
 
 ---
 
