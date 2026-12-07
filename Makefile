@@ -4,6 +4,8 @@ PREVIEW_PPI := 100
 SRC_DIR := src
 OUT_DIR := pdfs
 TYPST := typst
+PYTHON ?= $(shell command -v python3.14 || command -v python3)
+AUDIT_SCRIPT := .agents/skills/usability-of-cards/scripts/audit_card_fonts.py
 
 AGY_SRC := $(SRC_DIR)/agy/agy-ide-card.typ
 AGY_MASTER_SRC := $(SRC_DIR)/agy/agy-master-card.typ
@@ -21,7 +23,7 @@ PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf \
         $(OUT_DIR)/egm-card.pdf \
         $(OUT_DIR)/jj-card.pdf
 
-.PHONY: all clean verify previews agy agy-quick agy-ide agy-master \
+.PHONY: all clean verify audit previews agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
         egm egm-quick \
@@ -120,8 +122,10 @@ watch-egm:
 watch-jj:
 	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(JJ_SRC) $(OUT_DIR)/jj-card.pdf
 
-# Verification targets (validates 1-page constraints on handout cards)
+# Verification targets (validates 1-page, >=6.0pt font floor, and >=18pt 4-edge printer margins)
 ONE_PAGE_CARDS := $(AGY_SRC) $(CLAUDE_SRC) $(CODEX_SRC) $(EGM_SRC) $(JJ_SRC)
+ONE_PAGE_PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/claude-code-card.pdf \
+                 $(OUT_DIR)/codex-card.pdf $(OUT_DIR)/egm-card.pdf $(OUT_DIR)/jj-card.pdf
 
 verify: all
 	@echo "Verifying 1-page constraints on handout cards..."
@@ -137,7 +141,12 @@ verify: all
 			exit 1; \
 		fi \
 	done
-	@echo "All reference cards passed 1-page verification."
+	@echo "Auditing font legibility floor (>= 6.0pt) and 4-edge printer margins (>= 18.0pt)..."
+	@$(PYTHON) $(AUDIT_SCRIPT) -q $(ONE_PAGE_PDFS)
+	@echo "All reference cards passed 1-page, typography, and printer-margin verification."
+
+audit: all
+	@$(PYTHON) $(AUDIT_SCRIPT) $(ONE_PAGE_PDFS)
 
 previews:
 	@mkdir -p $(PREVIEWS_DIR)
@@ -152,7 +161,8 @@ clean:
 help:
 	@echo "Available targets:"
 	@echo "  make all                 - Compile all reference cards to pdfs/"
-	@echo "  make verify              - Verify 1-page constraints on all handout cards"
+	@echo "  make verify              - Verify 1-page, >=6.0pt font floor, and 4-edge printer margins"
+	@echo "  make audit               - Run verbose font & 4-edge margin audit across all 1-pagers"
 	@echo "  make previews            - Regenerate 100 PPI README preview PNGs in assets/previews/"
 	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
 	@echo "  make agy-quick           - Compile Antigravity IDE 1-page handout card"

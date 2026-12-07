@@ -15,15 +15,23 @@
 #let default-card-inset = (x: 3.4pt, top: 2.8pt, bottom: 2.8pt)
 #let default-table-inset = (x: 2.8pt, top: 2.6pt, bottom: 2.2pt)
 
-// Keyboard shortcut pill
-#let kbd(k, size: auto) = box(
-  fill: luma(246),
-  stroke: 0.45pt + luma(130),
-  inset: (x: 1.8pt, y: 0.8pt),
-  radius: 1.5pt,
-  baseline: 0%,
-  text(size: if size == auto { 0.90em } else { size }, weight: "bold", fill: black, k)
-)
+// Minimum font floor state (enforces 6.0pt legibility floor on handout cards; 0pt on dense master catalogs)
+#let min-font-floor = state("ref-doc-min-font-floor", 6.0pt)
+
+// Keyboard shortcut pill (clamped to min-font-floor so relative em sizing never drops below 6.0pt on handouts)
+#let kbd(k, size: auto) = context {
+  let floor = min-font-floor.get()
+  let resolved = if size == auto { text.size * 0.90 } else { size.to-absolute() }
+  let eff = calc.max(resolved, floor)
+  box(
+    fill: luma(246),
+    stroke: 0.45pt + luma(130),
+    inset: (x: 1.8pt, y: 0.8pt),
+    radius: 1.5pt,
+    baseline: 0%,
+    text(size: eff, weight: "bold", fill: black, k)
+  )
+}
 
 // Convenient multi-key / platform shortcut pair: #keys("⌘+P", "Ctrl+P") or #keys("Tab", "Shift+Tab")
 #let keys(..items, sep: " / ") = {
@@ -40,28 +48,38 @@
 #let kbd-pair(mac, win, sep: " / ") = keys(mac, win, sep: sep)
 
 // Scope tags
-#let tag(label, fill: luma(235), stroke: luma(180), text-fill: luma(20), size: auto, weight: "bold") = box(
-  fill: fill,
-  stroke: 0.3pt + stroke,
-  inset: (x: 2pt, y: 0.7pt),
-  radius: 1.5pt,
-  baseline: 0%,
-  text(size: if size == auto { 6.0pt } else { size }, weight: weight, fill: text-fill, label)
-)
+#let tag(label, fill: luma(235), stroke: luma(180), text-fill: luma(20), size: auto, weight: "bold") = context {
+  let floor = min-font-floor.get()
+  let resolved = if size == auto { 6.0pt } else { size.to-absolute() }
+  let eff = calc.max(resolved, floor)
+  box(
+    fill: fill,
+    stroke: 0.3pt + stroke,
+    inset: (x: 2pt, y: 0.7pt),
+    radius: 1.5pt,
+    baseline: 0%,
+    text(size: eff, weight: weight, fill: text-fill, label)
+  )
+}
 
 #let tag-cli = tag("cli")
 #let tag-ide = tag("ide")
 #let tag-all = tag("all", fill: luma(242), stroke: luma(190), text-fill: luma(60), weight: "regular")
 
 // Status badges
-#let badge(label, fill: luma(235), stroke: luma(120), text-fill: luma(10), size: auto) = box(
-  fill: fill,
-  stroke: 0.4pt + stroke,
-  inset: (x: 2pt, y: 0.7pt),
-  radius: 1.5pt,
-  baseline: 0%,
-  text(size: if size == auto { 6.0pt } else { size }, weight: "bold", fill: text-fill, label)
-)
+#let badge(label, fill: luma(235), stroke: luma(120), text-fill: luma(10), size: auto) = context {
+  let floor = min-font-floor.get()
+  let resolved = if size == auto { 6.0pt } else { size.to-absolute() }
+  let eff = calc.max(resolved, floor)
+  box(
+    fill: fill,
+    stroke: 0.4pt + stroke,
+    inset: (x: 2pt, y: 0.7pt),
+    radius: 1.5pt,
+    baseline: 0%,
+    text(size: eff, weight: "bold", fill: text-fill, label)
+  )
+}
 
 #let badge-running = badge("running", fill: luma(235), stroke: luma(120), text-fill: luma(10))
 #let badge-done = badge("done", fill: luma(244), stroke: luma(170), text-fill: luma(40))
@@ -69,29 +87,38 @@
 #let badge-killed = badge("killed", fill: luma(238), stroke: luma(160), text-fill: luma(50))
 
 // Monospace Code Snippet Box
-#let codeblock(c, size: auto, font: ("Roboto Mono", "Menlo", "Courier")) = box(
-  fill: luma(247),
-  stroke: 0.3pt + luma(190),
-  inset: (x: 2.5pt, y: 1.4pt),
-  radius: 1.5pt,
-  width: 100%,
-  text(size: if size == auto { 6.2pt } else { size }, font: font, c)
-)
+#let codeblock(c, size: auto, font: ("Roboto Mono", "Menlo", "Courier")) = context {
+  let floor = min-font-floor.get()
+  let resolved = if size == auto { 6.2pt } else { size.to-absolute() }
+  let eff = calc.max(resolved, floor)
+  box(
+    fill: luma(247),
+    stroke: 0.3pt + luma(190),
+    inset: (x: 2.5pt, y: 1.4pt),
+    radius: 1.5pt,
+    width: 100%,
+    text(size: eff, font: font, c)
+  )
+}
 
 // Subsection header within a card
-#let subhead(title, size: 7.2pt, brand-color: default-brand-color, top-spacing: 0.6pt, bottom-spacing: 0.6pt) = {
+#let subhead(title, size: 7.2pt, brand-color: default-brand-color, top-spacing: 0.6pt, bottom-spacing: 0.6pt) = context {
+  let floor = min-font-floor.get()
+  let eff = calc.max(size.to-absolute(), floor)
   v(top-spacing)
   {
-    show raw: set text(size: size * 0.92)
-    text(size, weight: "bold", fill: brand-color)[#title]
+    show raw: set text(size: calc.max(eff * 0.92, floor))
+    text(eff, weight: "bold", fill: brand-color)[#title]
   }
   v(bottom-spacing)
 }
 
-// Subtle note / annotation text (enforces 6.0pt minimum floor)
-#let note(content, size: 6.8pt, fill: black, top-spacing: 1.6pt) = {
+// Subtle note / annotation text (enforces min-font-floor on handout cards)
+#let note(content, size: 6.8pt, fill: black, top-spacing: 1.6pt) = context {
+  let floor = min-font-floor.get()
+  let eff = calc.max(size.to-absolute(), floor)
   v(top-spacing)
-  text(size, fill: fill)[#content]
+  text(eff, fill: fill)[#content]
 }
 
 // Section card component — accepts both positional #card("Title")[Body] and named #card(title: "Title")[Body]
@@ -131,9 +158,11 @@
     radius: 2pt,
     width: 100%,
     if resolved-title != none {
-      {
-        show raw: set text(size: resolved-title-size * 0.92)
-        text(resolved-title-size, weight: "bold", fill: brand-color)[#resolved-title]
+      context {
+        let floor = min-font-floor.get()
+        let eff-title = calc.max(resolved-title-size.to-absolute(), floor)
+        show raw: set text(size: calc.max(eff-title * 0.92, floor))
+        text(eff-title, weight: "bold", fill: brand-color)[#resolved-title]
       } + v(resolved-title-spacing) + body
     } else {
       body
@@ -215,6 +244,7 @@
   font-family: ("Roboto", "Helvetica Neue", "Arial"),
   title-font: ("Google Sans", "Plus Jakarta Sans", "Roboto", "Helvetica Neue", "Arial"),
   font-size: 7.4pt,
+  min-font-size: auto,
   raw-font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"),
   raw-size: 6.6pt,
   title-size: 13.0pt,
@@ -226,6 +256,18 @@
   brand-color: default-brand-color,
   body
 ) = {
+  let resolved-floor = if min-font-size == auto {
+    if font-size >= 6.0pt { 6.0pt } else { 0pt }
+  } else if min-font-size == none {
+    0pt
+  } else {
+    min-font-size
+  }
+  let eff-raw-size = calc.max(raw-size, resolved-floor)
+  let eff-footer-size = calc.max(footer-size, resolved-floor)
+  let eff-subtitle-size = calc.max(subtitle-size, resolved-floor)
+
+  min-font-floor.update(resolved-floor)
   set document(
     title: title,
     author: author,
@@ -240,19 +282,19 @@
     margin: margin,
     footer-descent: footer-descent,
     footer: align(center)[
-      #text(footer-size, fill: luma(65))[
+      #text(eff-footer-size, fill: luma(65))[
         #link(license-url)[#license] • #link(project-url)[#project-url]
       ]
     ],
   )
   set text(font: font-family, size: font-size)
   set par(justify: false, leading: leading, spacing: spacing)
-  show raw: set text(font: raw-font, size: raw-size)
+  show raw: set text(font: raw-font, size: eff-raw-size)
 
   align(center)[
     #text(title-size, weight: "bold", font: title-font, fill: brand-color)[#title] \
     #v(title-spacing)
-    #text(subtitle-size, fill: luma(65))[#subtitle]
+    #text(eff-subtitle-size, fill: luma(65))[#subtitle]
   ]
   v(header-spacing)
   body
