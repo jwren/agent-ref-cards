@@ -248,16 +248,15 @@ done
 ## FAQ
 
 ### Why create these?
-TODO(jwren) answer here
+I’ve had the privilege of speaking at various developer conferences about IDEs and productivity, particularly in the Dart and Flutter ecosystems. At the end of every talk, I give developers the homework of taking home the [JetBrains](https://resources.jetbrains.com/storage/products/intellij-idea/docs/IntelliJIDEA_ReferenceCard.pdf) or [VS Code](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf) keybinding sheets to tape them to their desks to become a better users of their tools.
 
-### Do you intend to maintain into the future?
-TODO(jwren) answer here
+In 2026, while prepping for a talk on Agent Harnesses, I couldn't find equivalent reference PDFs for slash commands, rules, Skills, and MCPs that I was happy with—- so I built them.
 
 ### Where do I download the PDFs, and why aren't they committed to Git?
 Download pre-built PDFs from [GitHub Releases](https://github.com/jwren/agent-ref-cards/releases/latest). Compiled PDFs are excluded via `.gitignore` to keep Git history lightweight and diffable; run `make all` to compile all cards locally in seconds with Typst.
 
 ### What is the difference between a 1-page handout (`*-card.typ`) and a master sheet (`*-master-card.typ`)?
-Handouts (`*-card.typ`) are curated, print-safe 1-page desk sheets (`>= 6.0pt` font floor, `>= 0.25 in` printer margins). Master sheets (`*-master-card.typ`) are unconstrained living catalogs where all commands and flags are captured first before curating high-frequency items onto the 1-pagers; only selected 1-page handouts are published to GitHub Releases.
+Handouts (`*-card.typ`) are human and agent curated, print-safe 1-page desk sheets (`>= 6.0pt` font floor, `>= 0.25 in` printer margins). Master sheets (`*-master-card.typ`) are unconstrained living catalogs where all commands (human and agent) and flags are captured first before curating high-frequency items onto the 1-pagers.
 
 ---
 
