@@ -35,13 +35,13 @@
       [`/egm-review`], [*Adversarial Review*: Execute 5-stage zero-context audit (Zoom Out $arrow.r$ Comprehension $arrow.r$ Design $arrow.r$ Intermediate $arrow.r$ Readiness).],
       [`/egm-review-loop`], [*Review Driver*: Orchestrate repeated review cycles between Goldfish auditors and Elephant resolver until clean.],
       [`/egm-resolve`], [*Elephant Resolution*: Classify findings (`CONTEST` vs `PROPOSE FIX`), apply textual repairs, and write report.],
-      [`/egm-bootstrap`], [*Codebase Docs*: Bottom-up discovery generating Peanut component contracts and Hay blueprints.],
+      [`/egm-bootstrap`], [*Codebase Docs*: Bottom-up discovery (`egm-bootstrap-orchestrator`) generating Peanuts & Hay.],
       [`/egm-drift-report`], [*Drift Detection*: Compare design specs and README contracts against codebase implementation to flag divergence.]
     )
   ]
 
 
-  #card([Evaluation Standards (`document_standards/`)])[
+  #card([Evaluation Standards (`resources/document_standards/`)])[
     #ref-table(
       columns: (1.55fr, 2.95fr),
       headers: ("Standard File", "Evaluation Criteria & Quality Gate"),
@@ -55,16 +55,17 @@
 ][
   #card([Goldfish Reviewer Personas (`agents/*.md`)])[
     #ref-table(
-      columns: (1.58fr, 2.42fr),
+      columns: (1.66fr, 2.34fr),
       headers: ("Persona Agent", "Audit Mandate & Focus Vector"),
-      [`zoom_out`], [*Skeptical Architect*: Challenge feature necessity; cut scope and enforce reuse.],
-      [`comprehension`], [*Naive Reader*: Zero assumed knowledge; flag undefined acronyms and clarity gaps.],
-      [`design_critic`], [*Hostile Critic*: Probe failure modes, scale ceilings, security, and cost spikes.],
-      [`implementation_readiness`], [*Pragmatic Tech Lead*: Flag vague steps, incomplete schemas, and deferred decisions.],
-      [`codebase_details`], [*Code Auditor*: Verify doc claims against actual symbols, types, and utilities.],
-      [`structural`], [*Document Architect*: Audit symmetry, heading hierarchy, and template compliance.],
-      [`style`], [*Copy Editor*: Enforce plain English, brevity, active voice; strip buzzwords.],
-      [`synthesizer`], [*Swarm Aggregator*: Deduplicate findings, resolve conflicts, and compile report.]
+      [`egm-zoom-out`], [*Skeptical Architect*: Challenge feature necessity; cut scope and enforce reuse.],
+      [`egm-comprehension`], [*Naive Reader*: Zero assumed knowledge; flag undefined acronyms and clarity gaps.],
+      [`egm-design`], [*Hostile Critic*: Probe failure modes, scale ceilings, security, and cost spikes.],
+      [`egm-implementation-readiness`], [*Pragmatic Tech Lead*: Flag vague steps, incomplete schemas, and deferred decisions.],
+      [`egm-codebase-details`], [*Code Auditor*: Verify doc claims against actual symbols, types, and utilities.],
+      [`egm-inventive-catalyst`], [*TRIZ Catalyst*: Apply TRIZ principles to eliminate system contradictions.],
+      [`egm-structural`], [*Document Architect*: Audit symmetry, heading hierarchy, and template compliance.],
+      [`egm-style`], [*Copy Editor*: Enforce plain English, brevity, active voice; strip buzzwords.],
+      [`egm-synthesizer`], [*Swarm Aggregator*: Deduplicate findings, resolve conflicts, and compile report.]
     )
   ]
 

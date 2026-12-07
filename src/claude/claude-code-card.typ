@@ -63,7 +63,7 @@
       [`@file` / `@path`], [Attach file contents or directory tree (`Tab` autocomplete).],
       [`@server:uri`], [Attach MCP resource (e.g. `@github:issue://123`).],
       [`@<agent-name>`], [Route or delegate prompt to a custom subagent.],
-      [`@<session>`], [Reference or message another active parallel session.],
+      [`claude -c` / `--resume`], [Continue most recent session or pick a prior session.],
       [`claude -p "..."`], [Run headless print command with tools and exit (`--print`).],
       [`claude -w <name>`], [Launch isolated Git worktree (`.claude/worktrees/<name>`).],
       [`claude --effort`], [Set reasoning effort (`low`, `medium`, `high`, `max`).]
@@ -79,8 +79,8 @@
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
       [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
       [*Hooks*], [`.claude/settings.json` (`hooks`)], [`~/.claude/settings.json` (`hooks`)],
-      [*MCP*], [`.mcp.json`, `.claude/mcp.json`], [`~/.claude.json`, `~/.claude/mcp.json`],
-      [*Settings*], [`.claude/settings.local.json`], [`~/.claude/settings.json`, `keybindings.json`]
+      [*MCP*], [`.mcp.json` (project root)], [`~/.claude.json` (user & local)],
+      [*Settings*], [`.claude/settings[.local].json`], [`~/.claude/settings.json`, `keybindings.json`]
     )
     #note[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project $succ$ Global.]
   ]
@@ -131,11 +131,11 @@ description: Systematic PR diff analysis and lint inspection workflow
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo rules loaded on launch.],
     [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Cross-session learned patterns and `MEMORY.md` saved automatically by Claude.],
-    [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across invocations of custom subagents.],
-    [*User Memory*], [`~/.claude/memory/`], [Global user preferences, workflow habits, and constraints across repositories.],
+    [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across subagent runs (also `~/.claude/agent-memory/`).],
+    [*User / Local Rules*], [`~/.claude/CLAUDE.md`, `CLAUDE.local.md`], [Global cross-repo instructions and gitignored personal project overrides.],
     [*Compacted History*], [`/compact` command], [Summarizes conversation transcript into dense context to free tokens.],
-    [*Session Transcripts*], [`~/.claude/history/`], [Chronological JSONL record of turns, tool calls, model outputs, and costs.],
+    [*Session Transcripts*], [`~/.claude/projects/<id>/*.jsonl`], [Chronological JSONL record of turns, tool calls, and `~/.claude/history.jsonl`.],
     [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific permissions, model overrides, and local paths.]
   )
-  #note(fill: luma(60))[*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • History `~/.claude/history/`]
+  #note(fill: luma(60))[*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • Transcripts `~/.claude/projects/`]
 ]

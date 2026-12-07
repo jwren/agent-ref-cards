@@ -74,13 +74,13 @@
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.88fr, 1.52fr, 1.40fr),
-      headers: ("Type", "Workspace Path (High Pri)", "Global Path (Fallback)"),
+      headers: ("Type", "Workspace / Plugin Path", "Global Path (Fallback)"),
       [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md`], [`~/.gemini/config/rules/`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
       [*Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
-      [*Sidecars*], [`.agents/sidecars/<id>/sidecar.json`], [`~/.gemini/config/sidecars/`],
+      [*Sidecars*], [`plugins/<name>/sidecars/<id>/`], [`~/.gemini/config/sidecars/`],
       [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
-      [*MCP*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
+      [*MCP*], [`plugins/<name>/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
       [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`]
     )
     #note[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Global `~/.gemini/config/` $succ$ Built-in.]
@@ -134,5 +134,5 @@ description: Systematic PR diff analysis and lint inspection workflow
     [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Chronological JSONL record (`transcript.jsonl`) of turns, tool calls, and logs.],
     [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Disposable scripts, dry-run data, and scratchpads created during tasks.]
   )
-  #note(fill: luma(60))[*`<appData>` Base Paths*: IDE `~/.gemini/antigravity-ide/` • Antigravity 2.0 `~/.gemini/antigravity/`]
+  #note(fill: luma(60))[*`<appData>` Base Paths*: CLI `~/.gemini/antigravity-cli/` • IDE `~/.gemini/antigravity-ide/` • App 2.0 `~/.gemini/antigravity/`]
 ]

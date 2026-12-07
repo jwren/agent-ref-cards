@@ -145,13 +145,13 @@
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.9fr, 1.35fr, 1.35fr),
-      headers: ("Customization", "Workspace Path (High Pri)", "Global Path (Fallback)"),
+      headers: ("Customization", "Workspace / Plugin Path", "Global Path (Fallback)"),
       [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md`], [`~/.gemini/config/rules/`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
       [*Custom Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
-      [*Sidecars*], [`.agents/sidecars/<id>/sidecar.json`], [`~/.gemini/config/sidecars/`],
+      [*Sidecars*], [`plugins/<name>/sidecars/<id>/`], [`~/.gemini/config/sidecars/`],
       [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
-      [*MCP Config*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
+      [*MCP Config*], [`plugins/<name>/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
       [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
       [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
     )
@@ -232,7 +232,7 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     #text(5.5pt)[Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
     #v(0.4pt)
     #codeblock("{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]\n    }\n  }\n}")
-    #note[*Precedence*: Workspace (`.agents/mcp_config.json`) $succ$ Global (`~/.gemini/config/mcp_config.json`).]
+    #note[*Locations*: Global (`~/.gemini/config/mcp_config.json`) & Plugin (`plugins/<name>/mcp_config.json`) • Stdio & Streamable HTTP.]
   ]
 ]
 

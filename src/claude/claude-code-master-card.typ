@@ -97,7 +97,7 @@
       [`@file` / `@path`], [Attaches targeted file contents or folder tree via `Tab` autocomplete.],
       [`@server:uri`], [Fetches and attaches MCP server resource (e.g. `@github:issue://123`).],
       [`@<agent-name>`], [Routes or delegates prompt context to a custom subagent.],
-      [`@<session-name>`], [References or messages another active parallel Claude Code session.]
+      [`@path/to/import`], [Imports external instruction or reference files inside `CLAUDE.md`.]
     )
   ]
 
@@ -111,9 +111,9 @@
       [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
       [*Custom Prompts*], [`.claude/commands/`], [`~/.claude/commands/`],
       [*Hooks*], [`.claude/settings.json` (`hooks`)], [`~/.claude/settings.json` (`hooks`)],
-      [*MCP Config*], [`.mcp.json`, `.claude/mcp.json`], [`~/.claude.json`, `~/.claude/mcp.json`],
+      [*MCP Config*], [`.mcp.json` (project root)], [`~/.claude.json` (user & local)],
       [*Plugins*], [`.claude/plugins/<name>/`], [`~/.claude/plugins/`],
-      [*JSON & Keys*], [`.claude/settings.local.json`], [`~/.claude/settings.json`, `keybindings.json`]
+      [*JSON & Keys*], [`.claude/settings[.local].json`], [`~/.claude/settings.json`, `keybindings.json`]
     )
     #note[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Managed Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
   ]
@@ -182,7 +182,7 @@ Follow style guide...")
     #text(4.6pt)[Connects external tool servers, enterprise APIs, and live resources via JSON-RPC.]
     #v(0.3pt)
     #codeblock("{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"]\n    }\n  }\n}")
-    #note[*Precedence*: Project (`.claude/mcp.json`) $succ$ User (`~/.claude/mcp.json`).]
+    #note[*Precedence*: Local (`~/.claude.json` per-project) $succ$ Project (`.mcp.json`) $succ$ User (`~/.claude.json`).]
   ]
 ]
 
@@ -193,11 +193,11 @@ Follow style guide...")
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
     [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned patterns & `MEMORY.md` written automatically by Claude.],
-    [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across invocations of specialized custom subagents.],
-    [*User Memory*], [`~/.claude/memory/`], [Global user preferences, workflow habits, and stylistic constraints across repositories.],
+    [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across subagent runs (or `~/.claude/agent-memory/`).],
+    [*User / Local Rules*], [`~/.claude/CLAUDE.md`, `CLAUDE.local.md`], [Global cross-project instructions and gitignored personal project overrides.],
     [*Compacted History*], [`/compact` command], [Summarizes conversational transcript into dense context when context window fills up.],
-    [*Session Transcripts*], [`~/.claude/history/`], [Full chronological JSONL record of conversation steps, tool calls, model outputs, and cost metrics.],
+    [*Session Transcripts*], [`~/.claude/projects/<id>/*.jsonl`], [Full chronological JSONL record of turns, tool calls, and `~/.claude/history.jsonl` index.],
     [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific tool permissions, model overrides, and local paths.]
   )
-  #note(fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.claude/` • Project Config: `<project>/.claude/` • History: `~/.claude/history/`]
+  #note(fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.claude/` • Project Config: `<project>/.claude/` • Transcripts: `~/.claude/projects/`]
 ]

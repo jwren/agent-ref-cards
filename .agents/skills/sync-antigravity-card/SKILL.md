@@ -1,7 +1,7 @@
 ---
 name: sync-antigravity-card
 description: >-
-  Audit, update, and synchronize the Google Antigravity IDE 2.0 reference card (src/agy/agy-ide-card.typ) against the latest official Google Antigravity documentation, CLI reference, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
+  Audit, update, and synchronize the Google Antigravity reference cards (src/agy/agy-ide-card.typ and src/agy/agy-master-card.typ) against the latest official Google Antigravity documentation, built-in antigravity-guide and agy-customizations skills, CLI reference, hooks, and IDE architecture. Use whenever verifying command descriptions, discovering newly released flags/hooks/settings, removing deprecated commands, or maintaining 1-page Typst typesetting compliance.
 ---
 
 <!--
@@ -9,66 +9,85 @@ Copyright (c) 2026 Jaime Wren
 SPDX-License-Identifier: MIT
 -->
 
-# Sync Google Antigravity Reference Card
+# Sync Google Antigravity Reference Cards
 
-This skill guides agents in auditing, validating, and updating the single-page printable reference card for **Google Antigravity 2.0** located at [`src/agy/agy-ide-card.typ`](src/agy/agy-ide-card.typ).
+This skill guides agents in auditing, validating, and updating the **Google Antigravity** reference cards:
+
+* **1-Page Handout (`handout-doc`)**: [`src/agy/agy-ide-card.typ`](../../../src/agy/agy-ide-card.typ) — curated IDE quick reference (strict 1-page, $\ge 6.0\text{ pt}$ floor, $\ge 18.0\text{ pt}$ 4-edge margins).
+* **Master Catalog (`master-doc`)**: [`src/agy/agy-master-card.typ`](../../../src/agy/agy-master-card.typ) — comprehensive living catalog spanning Antigravity IDE, App 2.0, and `agy` CLI.
 
 ---
 
-## 1. Authoritative Documentation Sources & URLs
+## 1. Authoritative Documentation Sources
 
-When performing a synchronization audit, check the following official URLs and local references:
+Cross-check both built-in skills and official live Markdown doc mirrors:
 
-* **CLI Reference & Slash Commands**:
-  `https://antigravity.google/docs/cli/reference`
-* **IDE Settings, Sandboxing & Permissions**:
-  `https://antigravity.google/docs/ide/settings/`
-* **Customization Hierarchy, Hooks & Precedence**:
-  `https://antigravity.google/docs/customizations/`
-* **Built-in System Guides**:
-  * `agy-customizations`
-  * `antigravity-guide`
+* **Built-in Local Skills** *(read first)*:
+  * `antigravity-guide` (`SKILL.md` + `references/{ide,app,cli}.md`)
+  * `agy-customizations` (`SKILL.md` + `docs/{rules,skills,hooks,plugins,mcp_servers,json_configs}.md`)
+* **Official Live Docs Index & `.md` Mirrors**:
+  * Sitemap: `https://antigravity.google/llms.txt`
+  * Changelog: `https://antigravity.google/docs/changelog.md`
+  * CLI Reference: `https://antigravity.google/docs/cli/reference.md`
+  * Hooks / Permissions / Sandbox / Sidecars:
+    `https://antigravity.google/docs/hooks.md`,
+    `https://antigravity.google/docs/permissions.md`,
+    `https://antigravity.google/docs/sandbox.md`,
+    `https://antigravity.google/docs/sidecars.md`
+* **Local CLI Verification** *(if installed)*:
+  `agy --help`
 
 ---
 
 ## 2. Audit & Verification Workflow
 
-Follow this step-by-step checklist to ensure accuracy and visual integrity:
-
 ### Step 1: Research Current Release Specifications
-1. Use `read_url_content` or `search_web` to inspect the latest updates from the documentation URLs above.
-2. Cross-reference against built-in skills to detect:
-   * **Slash Commands & Scopes**:
-     - **All Surfaces (`all`)**: Collaborative chat & agent workflow slash commands (`/goal`, `/schedule`, `/grill-me`, `/learn`, `/owl`).
-     - **CLI TUI Specific (`cli`)**: Terminal interactive commands (`/add-dir`, `/agents`, `/artifact`, `/btw`, `/clear`, `/config`, `/context`, `/copy`, `/credits`, `/diff`, `/exit`, `/fast`, `/feedback`, `/fork`, `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model`, `/open`, `/permissions`, `/planning`, `/rename`, `/resume`, `/rewind`, `/skills`, `/statusline`, `/tasks`, `/title`, `/usage`, `/voice`).
-   * **CLI Flags & Interaction Modalities**: (e.g. `agy`, `agy -p`, `agy -c`, `agy --agent`, `agy --model`, `agy --sandbox`, `!cmd`, `@path`, `Tab`, `⌘+→`, `⌘+I`, `⌘+L`, `Esc`).
-   * **Customization Discovery Paths**: Verify workspace (`.agents/`) vs. global (`~/.gemini/config/`) paths for Rules, Skills, Hooks, MCP Config, Plugins, and JSON declarations.
-   * **Lifecycle Event Hooks (`hooks.json`)**: `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` matcher regex and action contracts (`allow`, `deny`, `ask`, `force_ask`, `overwrite`, `injectSteps`, `force_continue`, `continue`).
-   * **IDE Settings & Security Policies**: Scope architecture (Global vs Project), permissions engine (`Deny` $\succ$ `Ask` $\succ$ `Allow`), execution policies (`Request Review`, `Always Proceed`, `Strict Mode`), and terminal sandbox engines (`sandbox-exec`, `nsjail`, `AppContainer`).
-   * **Context Mentions (`@` Mentions)**: `@file`, `@path`, `@conversation`, `@rules`, `@git`, `@diff`, `@terminal`, `@problems`, `@mcp` (note: skills are activated via `/` or auto-discovered, not `@`).
-   * **Workflow Artifacts**: `implementation_plan.md`, `walkthrough.md`, `metadata.json` (Knowledge Items), `transcript.jsonl`, `scratch/`.
+Cross-reference `antigravity-guide`, `agy-customizations`, and `changelog.md` to verify:
+
+* **Slash Commands & Scopes**:
+  * **All Surfaces (`all`)**: `/goal`, `/plan`, `/compact`, `/schedule`, `/browser`, `/grill-me`, `/teamwork`, `/learn`, `/boost`, `/plugin` (confirm retired commands like `/owl` are absent).
+  * **CLI TUI Specific (`cli`)**: `/add-dir`, `/agents`, `/artifact`, `/btw`, `/clear` (`/new`), `/config` (`/settings`), `/context`, `/copy`, `/credits` (`/usage`, `/quota`), `/diff`, `/exit` (`/quit`), `/fast`, `/feedback`, `/fork` (`/branch`), `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model`, `/open`, `/permissions`, `/planning`, `/rename` (`/title`), `/resume` (`/switch`), `/rewind` (`/undo`), `/skills`, `/statusline`, `/tasks`, `/voice` (`/record`).
+* **CLI Flags & IDE Shortcuts**: `agy`, `agy -p`, `agy -c`/`--continue`, `agy --agent`, `agy --model`, `agy --sandbox`, `--dangerously-skip-permissions`, `!cmd`, `@path`, `Tab`/`Shift+Tab`, `⌘+→`, `⌘+I`, `⌘+L`, `⌘+Shift+L`, `⌘+Shift+P`, `Esc`.
+* **Customization Discovery Paths & Precedence**:
+  * Rules: `.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md` (CWD to repo root) vs `~/.gemini/config/rules/`.
+  * Skills: `.agents/skills/<name>/SKILL.md` vs `~/.gemini/config/skills/`.
+  * Custom Agents: `.agents/agents/<name>/agent.md` vs `~/.gemini/config/agents/`.
+  * Sidecars: `plugins/<name>/sidecars/<id>/` vs `~/.gemini/config/sidecars/`.
+  * Hooks: `.agents/hooks.json` vs `~/.gemini/config/hooks.json` (and `<plugin_dir>/hooks.json`).
+  * MCP: `plugins/<name>/mcp_config.json` vs `~/.gemini/config/mcp_config.json` (Stdio & Streamable HTTP).
+  * Plugins & JSON Configs: `.agents/plugins/<name>/`, `.agents/{skills,plugins}.json` vs `~/.gemini/config/`.
+* **Lifecycle Hooks (`hooks.json`)**: `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` — camelCase JSON stdin/stdout contracts (`allow`, `deny`, `ask`, `force_ask`, `overwrite`, `overwriteResult`, `injectSteps`, `terminate`, `force_continue`, `continue`).
+* **Security & Execution Modes**: `always-proceed`, `request-review`, `strict`, `proceed-in-sandbox`; `Deny` $\succ$ `Ask` $\succ$ `Allow`; OS sandboxes (`sandbox-exec`, `nsjail`, AppContainer).
+* **Context Mentions (`@`)**: `@file`/`@path`, `@conversation`, `@rules`, `@rules:<name>`, `@git`/`@diff`, `@terminal`, `@problems`, `@mcp`.
+* **Workflow Artifacts & `<appData>` Roots**: `implementation_plan.md`, `walkthrough.md`, `*.webp`, `knowledge/metadata.json`, `.system_generated/logs/transcript.jsonl`, `scratch/`; base roots `~/.gemini/antigravity-cli/`, `~/.gemini/antigravity-ide/`, `~/.gemini/antigravity/`.
 
 ### Step 2: Content Synchronization Rules
-* **Verbatim Precision**: Command descriptions and action contracts must match official docs verbatim.
-* **Scope Tagging**: Maintain clear scope indicators (`all`, `cli`, `ide`) for slash commands and mentions. Clarify that commands like `/help` and `/btw` are CLI-scoped (`cli`) while agent workflows like `/goal`, `/schedule`, `/grill-me`, `/learn`, `/owl` are universal (`all`).
-* **Deprecation & Additions**: Remove any removed or deprecated flags/commands; add newly introduced features in alphabetical or logical order.
-* **No Unnecessary Numbering**: Keep section titles clean and concise without numeric prefixes (e.g., `Slash Commands`, `Hooks`).
+* **Master-First Cataloging**: Add newly released commands, flags, or settings to `agy-master-card.typ` first, then curate high-frequency updates into `agy-ide-card.typ`.
+* **Scope Clarity**: Maintain clear `all` / `cli` / `ide` scope tags on `agy-master-card.typ`.
+* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) via [`sync-card-versions`](../sync-card-versions/SKILL.md).
+* **Template Presets**: Keep `handout-doc` on `agy-ide-card.typ` and `master-doc` on `agy-master-card.typ` (clean section titles, no numeric prefixes).
 
-### Step 3: Typography & Layout Constraints
-* **Single-Page Constraint**: The reference card **must fit on exactly 1 page** (US Letter).
-* **Print Styling**: Use monochrome/grayscale luma tones (`luma(235..248)`) for badges/keycaps and high-contrast text for B&W printing.
-* **Grid Balance**: Maintain equal vertical balance between left and right columns with full-width sections spanning the bottom.
+### Step 3: Typography & Print Compliance
+Follow [`usability-of-cards`](../usability-of-cards/SKILL.md):
+* `agy-ide-card.typ` must render on **exactly 1 US Letter page**, with **zero glyphs below `6.0pt`** and **all 4 margins $\ge 18.0\text{ pt}$**.
+* Condense prose telegraphically rather than shrinking fonts below `6.0pt`.
 
 ---
 
-## 3. Compilation & Validation Commands
+## 3. Build & Verification Commands
 
-Always compile and verify single-page layout after any modification using the local Google font assets:
+Run from the repository root via [`Makefile`](../../../Makefile):
 
 ```bash
-# 1. Compile PDF with local font assets and project root
-typst compile --root . --font-path assets/fonts src/agy/agy-ide-card.typ pdfs/agy-ide-card.pdf
+# 1. Compile both Antigravity cards (IDE 1-page handout & master catalog)
+make agy
 
-# 2. Verify exact 1-page rendering (ensure only page 1 is produced)
-typst compile --root . --font-path assets/fonts --format png --ppi 150 src/agy/agy-ide-card.typ pdfs/page-check-{p}.png && ls -lh pdfs/page-check* && rm -f pdfs/page-check*
+# 2. Verify 1-page count, >= 6.0pt font floor, and >= 18.0pt 4-edge margins
+make verify
+
+# 3. Inspect verbose per-card font hierarchy & margin breakdown
+make audit
+
+# 4. Refresh README preview PNG if agy-ide-card.typ changed
+make previews
 ```
