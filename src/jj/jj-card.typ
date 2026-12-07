@@ -5,7 +5,6 @@
 
 #show: ref-doc.with(
   title: "Jujutsu (jj) Reference Card",
-  subtitle: "v2026.12.04",
   font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
   font-size: 6.7pt,
   raw-size: 6.1pt,

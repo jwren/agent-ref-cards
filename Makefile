@@ -16,6 +16,8 @@ CODEX_MASTER_SRC := $(SRC_DIR)/codex/codex-master-card.typ
 EGM_SRC := $(SRC_DIR)/egm/egm-card.typ
 JJ_SRC := $(SRC_DIR)/jj/jj-card.typ
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
+VERSION_FILE := VERSION
+COMMON_DEPS := $(TEMPLATE_SRC) $(VERSION_FILE)
 
 PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf \
         $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/claude-code-master-card.pdf \
@@ -35,42 +37,42 @@ PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf \
 
 all: $(PDFS)
 
-$(OUT_DIR)/agy-ide-card.pdf: $(AGY_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/agy-ide-card.pdf: $(AGY_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-$(OUT_DIR)/agy-master-card.pdf: $(AGY_MASTER_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/agy-master-card.pdf: $(AGY_MASTER_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-$(OUT_DIR)/claude-code-card.pdf: $(CLAUDE_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/claude-code-card.pdf: $(CLAUDE_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-$(OUT_DIR)/claude-code-master-card.pdf: $(CLAUDE_MASTER_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/claude-code-master-card.pdf: $(CLAUDE_MASTER_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-$(OUT_DIR)/codex-card.pdf: $(CODEX_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/codex-card.pdf: $(CODEX_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-$(OUT_DIR)/codex-master-card.pdf: $(CODEX_MASTER_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/codex-master-card.pdf: $(CODEX_MASTER_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-$(OUT_DIR)/egm-card.pdf: $(EGM_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/egm-card.pdf: $(EGM_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"
 
-$(OUT_DIR)/jj-card.pdf: $(JJ_SRC) $(TEMPLATE_SRC)
+$(OUT_DIR)/jj-card.pdf: $(JJ_SRC) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
 	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
 	@echo "✓ Compiled: $@"

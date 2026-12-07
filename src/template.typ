@@ -4,6 +4,7 @@
 // template.typ — Reusable layout and styling template for Reference Cards / Quick References
 // Complies with Typst best practices: clean separation of layout/styling from content.
 
+#let default-version = read("/VERSION").trim()
 #let default-author = "Jaime Wren"
 #let default-copyright = "Copyright (c) 2026 Jaime Wren"
 #let default-license = "MIT License"
@@ -231,7 +232,7 @@
 // Document Template Wrapper
 #let ref-doc(
   title: "AI Agent Reference Card",
-  subtitle: "",
+  subtitle: default-version,
   author: default-author,
   copyright: default-copyright,
   license: default-license,

@@ -5,7 +5,6 @@
 
 #show: ref-doc.with(
   title: "Antigravity IDE Reference Card",
-  subtitle: "v2026.12.04",
   font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
   font-size: 7.0pt,
   raw-size: 6.4pt,

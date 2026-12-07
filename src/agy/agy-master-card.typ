@@ -5,7 +5,6 @@
 
 #show: ref-doc.with(
   title: "Google Antigravity Reference Card",
-  subtitle: "v2026.12.04",
   font-size: 6.2pt,
   margin: (x: 0.38cm, top: 0.26cm, bottom: 0.95cm),
   leading: 0.32em,
