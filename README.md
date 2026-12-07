@@ -11,55 +11,23 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
 
 <table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" width="50%">
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf">
-        <img src="assets/previews/agy-ide-card.png" alt="Antigravity IDE Reference Card" width="260" />
+        <img src="assets/previews/agy-ide-card.png" alt="Antigravity IDE Reference Card" width="380" />
       </a>
       <br />
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf"><strong>Antigravity</strong></a>
       <br />
       <sub>1-page handout &middot; <a href="src/agy/agy-ide-card.typ">Source</a></sub>
     </td>
-    <td align="center" width="33%">
+    <td align="center" width="50%">
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/claude-code-card.pdf">
-        <img src="assets/previews/claude-code-card.png" alt="Claude Code Reference Card" width="260" />
+        <img src="assets/previews/claude-code-card.png" alt="Claude Code Reference Card" width="380" />
       </a>
       <br />
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/claude-code-card.pdf"><strong>Claude Code</strong></a>
       <br />
       <sub>1-page handout &middot; <a href="src/claude/claude-code-card.typ">Source</a></sub>
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/codex-card.pdf">
-        <img src="assets/previews/codex-card.png" alt="OpenAI Codex Reference Card" width="260" />
-      </a>
-      <br />
-      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/codex-card.pdf"><strong>OpenAI Codex</strong></a>
-      <br />
-      <sub>1-page handout &middot; <a href="src/codex/codex-card.typ">Source</a></sub>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/jj-card.pdf">
-        <img src="assets/previews/jj-card.png" alt="Jujutsu (jj) Reference Card" width="260" />
-      </a>
-      <br />
-      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/jj-card.pdf"><strong>Jujutsu (<code>jj</code>)</strong></a>
-      <br />
-      <sub>1-page handout &middot; <a href="src/jj/jj-card.typ">Source</a></sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/egm-card.pdf">
-        <img src="assets/previews/egm-card.png" alt="Elephant-Goldfish Model (EGM) Reference Card" width="260" />
-      </a>
-      <br />
-      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/egm-card.pdf"><strong>Elephant-Goldfish Model (EGM)</strong></a>
-      <br />
-      <sub>1-page handout &middot; <a href="src/egm/egm-card.typ">Source</a></sub>
     </td>
   </tr>
 </table>
