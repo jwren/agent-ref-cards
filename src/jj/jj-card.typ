@@ -10,13 +10,14 @@
   leading: 0.33em,
   spacing: 0.25em,
   card-gap: 5.2pt,
+  note-size: 6.2pt,
+  note-spacing: 2.0pt,
 )
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Architectural Mental Model (The Paradigm Shifts)")[
     #ref-table(
       columns: (1.18fr, 3.32fr),
-      zebra: true,
       headers: ("Concept / Model", "Paradigm Shift & Core Mental Model"),
       [*`[@]` Working Copy*], [*Auto-Committed*: Working edits record instantly in `@`. Staging (`git add`) and stash (`git stash`) are obsolete.],
       [*Change vs Commit ID*], [*Decoupled IDs*: Stable Change ID (`kkmpptxz`) survives rebases/amends; Commit hash updates on every mutation.],
@@ -29,7 +30,6 @@
   #card("Daily Driver Command Reference")[
     #ref-table(
       columns: (1.45fr, 3.05fr),
-      zebra: true,
       headers: ("Command / Action", "Workflow Phase & Execution Contract"),
       [`jj status` (`st`)], [*Inspect Status*: View working edits, `@` Change ID, parent, and conflicts.],
       [`jj log`], [*Commit Graph*: Topological graph of Change IDs, hashes, bookmarks, and messages.],
@@ -53,7 +53,6 @@
   #card("Revset Functions & Built-in Selectors")[
     #ref-table(
       columns: (1.35fr, 1.05fr, 2.10fr),
-      zebra: true,
       headers: ("Revset Function", "Git Equivalent", "Target Revision Set & Filtering"),
       [`trunk()`], [`origin/main`], [*Integration Head*: Default branch head on `upstream`/`origin`.],
       [`root()` / `all()`], [*(Genesis)* / `--all`], [*Bounds*: Virtual root commit or all visible commits.],
@@ -69,13 +68,12 @@
       [`description(p)` / `files(p)`], [`--grep` / `-- <p>`], [*Content Filter*: Match text, `diff_lines()`, or file paths.],
       [`present(x)` / `latest(x, n)`], [*(Safe ref)* / `-n`], [*Utilities*: Return `none()` if missing; newest `n` commits.]
     )
-    #note(top-spacing: 2.0pt, size: 6.2pt)[*Idioms*: `trunk()..@` (branch) • `reachable(@, mutable())` (stack) • `mutable() & ~empty()`]
+    #note[*Idioms*: `trunk()..@` (branch) • `reachable(@, mutable())` (stack) • `mutable() & ~empty()`]
   ]
 ][
   #card("Revset Symbols & Operators")[
     #ref-table(
       columns: (1.22fr, 1.08fr, 2.20fr),
-      zebra: true,
       headers: ("Symbol / Op", "Git / Set Equiv.", "Resolution, DAG Traversal & Semantics"),
       [`@` / `<ws>@`], [`HEAD` / worktree], [*Working Copy*: Active commit (`@`) or workspace `<ws>@`.],
       [`<change>` / `<id>`], [`<sha>` prefix], [*Identifier*: Stable Change ID prefix or hash; `/n` offset.],
@@ -89,14 +87,13 @@
       [`x ~ y` / `~x`], [`x ^y` / `--not x`], [*Diff / Negate*: `x` excluding `y`, or all except `x`.],
       [`kind:pattern`], [`--grep` / glob], [*Pattern Prefix*: `glob:` (default), `exact:`, `substring:`, `regex:` (`-i`).]
     )
-    #note(top-spacing: 2.0pt, size: 6.2pt)[*Precedence (High $arrow.r$ Low)*: `f(x)` $arrow.r$ `x-`/`x+` $arrow.r$ `kind:p` $arrow.r$ `::`/`..` $arrow.r$ `~x` $arrow.r$ `&`/`~` $arrow.r$ `|`]
+    #note[*Precedence (High $arrow.r$ Low)*: `f(x)` $arrow.r$ `x-`/`x+` $arrow.r$ `kind:p` $arrow.r$ `::`/`..` $arrow.r$ `~x` $arrow.r$ `&`/`~` $arrow.r$ `|`]
   ]
 
 
   #card("Git-to-JJ Direct Translation Matrix")[
     #ref-table(
       columns: (1.28fr, 1.38fr, 1.84fr),
-      zebra: true,
       headers: ("Git Operation", "Jujutsu Equivalent", "Key Behavioral Difference"),
       [`git status`], [`jj st` / `jj status`], [Shows active `@` commit metadata automatically.],
       [`git add <file>`], [*(None needed)*], [Working directory edits are auto-recorded.],
@@ -115,7 +112,6 @@
   #card("Bookmarks & Remote Synchronization (Git Colocation)")[
     #ref-table(
       columns: (1.72fr, 2.78fr),
-      zebra: true,
       headers: ("Command", "Remote & Bookmark Semantics"),
       [`jj git init`], [*Colocate Repo*: Init `jj` in Git dir (colocated by default; `--no-colocate`).],
       [`jj bookmark set <name>`], [*Create / Move* (`b s`): Create or move bookmark to `@` (`b a` advances closest).],
@@ -129,13 +125,12 @@
   #card("Safe Recovery & Conflict Handling")[
     #ref-table(
       columns: (1.48fr, 3.02fr),
-      zebra: true,
       headers: ("Command", "Recovery & Conflict Resolution"),
       [`jj undo` / `jj redo`], [*Undo / Redo*: Step backward or forward across repo operations.],
       [`jj op log` / `jj evolog`], [*Audit Logs*: View repo operation timeline (`op`) or change evolution (`evolog`).],
       [`jj op restore` / `revert`], [*Restore / Revert Op*: Rewind repo to an op snapshot or revert one op.],
       [`jj resolve` / `converge`], [*Resolve / Converge*: Run 3-way merge tool or converge divergent changes.]
     )
-    #note(top-spacing: 2.0pt, size: 6.4pt)[*Core Principle*: *Changes are first-class • Operations are reversible • Branches are bookmarks.*]
+    #note(size: 6.4pt)[*Core Principle*: *Changes are first-class • Operations are reversible • Branches are bookmarks.*]
   ]
 ]

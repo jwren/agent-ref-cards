@@ -20,6 +20,11 @@
 #let min-font-floor = state("ref-doc-min-font-floor", 6.0pt)
 // Inter-card vertical gap state (applied as weak above/below spacing on #card blocks)
 #let card-gap-state = state("ref-doc-card-gap", 6.0pt)
+// Table & note defaults driven by handout-doc / master-doc presets
+#let table-zebra-state = state("ref-doc-table-zebra", false)
+#let table-inset-state = state("ref-doc-table-inset", default-table-inset)
+#let note-size-state = state("ref-doc-note-size", 6.4pt)
+#let note-spacing-state = state("ref-doc-note-spacing", 1.8pt)
 
 // Keyboard shortcut pill (clamped to min-font-floor so relative em sizing never drops below 6.0pt on handouts)
 #let kbd(k, size: auto) = context {
@@ -116,11 +121,13 @@
   v(bottom-spacing)
 }
 
-// Subtle note / annotation text (enforces min-font-floor on handout cards)
-#let note(content, size: 6.8pt, fill: black, top-spacing: 1.6pt) = context {
+// Subtle note / annotation text (inherits note-size / note-spacing from preset; enforces min-font-floor)
+#let note(content, size: auto, fill: black, top-spacing: auto) = context {
   let floor = min-font-floor.get()
-  let eff = calc.max(size.to-absolute(), floor)
-  v(top-spacing)
+  let resolved-size = if size == auto { note-size-state.get() } else { size.to-absolute() }
+  let resolved-spacing = if top-spacing == auto { note-spacing-state.get() } else { top-spacing }
+  let eff = calc.max(resolved-size, floor)
+  v(resolved-spacing)
   text(eff, fill: fill)[#content]
 }
 
@@ -184,25 +191,27 @@
 // Compact/Dense card for master catalog cards
 #let dense-card(..args) = card(dense: true, ..args)
 
-// Reusable Reference Table with smart header auto-bolding & optional zebra stripes
+// Reusable Reference Table with smart header auto-bolding & preset-driven inset/zebra defaults
 #let ref-table(
   columns: (),
   headers: (),
-  inset: default-table-inset,
+  inset: auto,
   align: top,
   brand-color: default-brand-color,
   border-color: default-border-color,
   header-fill: default-header-fill,
   header-stroke: 0.7pt,
-  zebra: false,
+  zebra: auto,
   zebra-fill: luma(249),
   condensed: false,
   ..cells
-) = {
+) = context {
+  let resolved-inset = if inset == auto { table-inset-state.get() } else { inset }
+  let resolved-zebra = if zebra == auto { table-zebra-state.get() } else { zebra }
   let formatted-headers = headers.map(h => if type(h) == str { [*#h*] } else { h })
   let cell-fill = (x, y) => if y == 0 {
     header-fill
-  } else if zebra and calc.even(y) {
+  } else if resolved-zebra and calc.even(y) {
     zebra-fill
   } else {
     none
@@ -210,7 +219,7 @@
 
   let tbl = table(
     columns: columns,
-    inset: inset,
+    inset: resolved-inset,
     align: align,
     stroke: (x, y) => if y == 0 { (bottom: header-stroke + brand-color) } else { (bottom: 0.2pt + border-color) },
     fill: cell-fill,
@@ -265,6 +274,10 @@
   leading: 0.35em,
   spacing: 0.28em,
   card-gap: 6.0pt,
+  table-zebra: false,
+  table-inset: default-table-inset,
+  note-size: 6.4pt,
+  note-spacing: 1.8pt,
   brand-color: default-brand-color,
   body
 ) = {
@@ -281,6 +294,10 @@
 
   min-font-floor.update(resolved-floor)
   card-gap-state.update(card-gap)
+  table-zebra-state.update(table-zebra)
+  table-inset-state.update(table-inset)
+  note-size-state.update(note-size)
+  note-spacing-state.update(note-spacing)
   set document(
     title: title,
     author: author,
@@ -314,7 +331,7 @@
 }
 
 // Preset: 1-Page Printable Desk Handout Card
-// Bakes in Inter typography, printer-safe 0.65cm margins, and a hard 6.0pt legibility floor.
+// Bakes in Inter typography, printer-safe 0.65cm margins, zebra tables, and a hard 6.0pt legibility floor.
 #let handout-doc(
   font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
   font-size: 7.0pt,
@@ -325,6 +342,10 @@
   leading: 0.35em,
   spacing: 0.28em,
   card-gap: 6.0pt,
+  table-zebra: true,
+  table-inset: default-table-inset,
+  note-size: 6.4pt,
+  note-spacing: 1.8pt,
   min-font-size: 6.0pt,
   ..args,
 ) = ref-doc(
@@ -337,6 +358,10 @@
   leading: leading,
   spacing: spacing,
   card-gap: card-gap,
+  table-zebra: table-zebra,
+  table-inset: table-inset,
+  note-size: note-size,
+  note-spacing: note-spacing,
   min-font-size: min-font-size,
   ..args,
 )
@@ -353,6 +378,10 @@
   leading: 0.28em,
   spacing: 0.28em,
   card-gap: 3.25pt,
+  table-zebra: false,
+  table-inset: (x: 2.0pt, y: 0.75pt),
+  note-size: 4.4pt,
+  note-spacing: 0.25pt,
   min-font-size: none,
   ..args,
 ) = ref-doc(
@@ -365,6 +394,10 @@
   leading: leading,
   spacing: spacing,
   card-gap: card-gap,
+  table-zebra: table-zebra,
+  table-inset: table-inset,
+  note-size: note-size,
+  note-spacing: note-spacing,
   min-font-size: min-font-size,
   ..args,
 )

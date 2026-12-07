@@ -9,7 +9,6 @@
   #card("Slash Commands")[
     #ref-table(
       columns: (1.18fr, 3.32fr),
-      zebra: true,
       headers: ("Command", "Workflow & Action"),
       [`/init`], [Scaffold starter `AGENTS.md` instructions in current repo.],
       [`/new` / `/clear`], [Start a fresh session or clear viewport and reset context.],
@@ -32,7 +31,6 @@
   #card("Keybindings")[
     #ref-table(
       columns: (1.35fr, 2.65fr),
-      zebra: true,
       headers: ("Shortcut", "Action & Terminal View"),
       [#keys("Tab", "Shift+Tab")], [*Complete / Mode*: Autocomplete (or queue turn); cycle modes.],
       [#keys("Shift+Enter", "Ctrl+J")], [*Newline*: Insert multiline line break without submitting.],
@@ -52,7 +50,6 @@
   #card("Sandbox & Approval Policies")[
     #ref-table(
       columns: (1.30fr, 2.70fr),
-      zebra: true,
       headers: ("Policy / Sandbox", "Enforcement Boundary & Approval Gate"),
       [`read-only` (`-s`)], [Inspect files only; block workspace writes and network.],
       [`workspace-write`], [Default `-s`: allow writes inside workspace & `/tmp`; no net.],
@@ -60,13 +57,12 @@
       [`on-request` (`-a`)], [Prompt for approval before escalated or sensitive actions.],
       [`never` (`-a`)], [Suppress prompts while staying inside active OS sandbox.]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Presets*: `--approve-for-me` (auto-review) • `--yolo` (containers only) • Legacy `untrusted` & `--full-auto` retired • *OS*: Landlock/seccomp, sandbox-exec, AppContainer.]
+    #note[*Presets*: `--approve-for-me` (auto-review) • `--yolo` (containers only) • Legacy `untrusted` & `--full-auto` retired • *OS*: Landlock/seccomp, sandbox-exec, AppContainer.]
   ]
 ][
   #card("CLI Subcommands, Flags & Triggers")[
     #ref-table(
       columns: (1.28fr, 2.72fr),
-      zebra: true,
       headers: ("Flag / Trigger", "Execution Modality or Injected Context"),
       [`codex exec "..."`], [Run headless task non-interactively (`--json` stream).],
       [`codex review`], [Run non-interactive code review on local diff or PR.],
@@ -82,7 +78,6 @@
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.86fr, 1.52fr, 1.42fr),
-      zebra: true,
       headers: ("Type", "Workspace Path (High Pri)", "Global / System Path"),
       [*Instructions*], [`AGENTS.md`, `AGENTS.override.md`], [`~/.codex/AGENTS.md`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.agents/skills/`, `~/.codex/skills/`],
@@ -93,7 +88,7 @@
       [*MCP*], [`[mcp_servers.<name>]` in TOML], [`~/.codex/config.toml` (`codex mcp`)],
       [*Plugins*], [`plugin.json` (`.codex-plugin/`)], [`~/.codex/plugins/`, `~/.agents/plugins/`]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Ceiling*: `requirements.toml` (MDM/admin) $succ$ *Defaults*: CLI `-c` $succ$ Project $succ$ Profile $succ$ User $succ$ System.]
+    #note[*Ceiling*: `requirements.toml` (MDM/admin) $succ$ *Defaults*: CLI `-c` $succ$ Project $succ$ Profile $succ$ User $succ$ System.]
   ]
 
 
@@ -122,7 +117,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   #card([Hooks (`hooks.json` / `[hooks]`)])[
     #ref-table(
       columns: (1.14fr, 0.76fr, 1.90fr),
-      zebra: true,
       headers: ("Event", "Stage", "Purpose & Control Contract"),
       [`SessionStart` / `End`], [Session], [Initialize context, env checks, or teardown cleanup.],
       [`UserPromptSubmit`], [Per-turn], [Inspect, log, or augment prompt before model runs.],
@@ -130,7 +124,7 @@ description: Systematic PR diff analysis and lint inspection workflow
       [`PermissionRequest`], [Approval], [Evaluate or automate escalated permission prompts.],
       [`PostToolUse` / `Stop`], [Post / End], [Run formatters, lint checks, or turn-exit verification.]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Trust*: Local hooks require `trusted_hash` verification • *Enterprise*: `requirements.toml`.]
+    #note[*Trust*: Local hooks require `trusted_hash` verification • *Enterprise*: `requirements.toml`.]
   ]
 ]
 
@@ -139,7 +133,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   #ref-table(
     columns: (0.95fr, 1.62fr, 2.28fr),
     inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
-    zebra: true,
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`AGENTS.md`*], [`<repo>/AGENTS.md`, `AGENTS.override.md`], [Project guide & review rules aggregated from Git root down to CWD on launch.],
     [*Config & Profiles*], [`~/.codex/config.toml`, `<name>.config.toml`], [Global defaults, standalone `--profile` files, and trusted `.codex/config.toml` overrides.],
@@ -148,5 +141,5 @@ description: Systematic PR diff analysis and lint inspection workflow
     [*Session History*], [`~/.codex/sessions/`], [Persistent session logs backing `/resume`, `/fork`, `/recap`, and `/compact`.],
     [*Skills & Plugins*], [`.agents/skills/`, `~/.codex/plugins/`], [Progressive-disclosure `SKILL.md` workflows (`$skill`) and portable `plugin.json` bundles.]
   )
-  #note(top-spacing: 1.6pt, size: 6.4pt, fill: luma(60))[*Storage Paths*: Global `~/.codex/` (`$CODEX_HOME`) • Repo Skills `.agents/skills/` • System `/etc/codex/` • Sessions `~/.codex/sessions/`]
+  #note(fill: luma(60))[*Storage Paths*: Global `~/.codex/` (`$CODEX_HOME`) • Repo Skills `.agents/skills/` • System `/etc/codex/` • Sessions `~/.codex/sessions/`]
 ]

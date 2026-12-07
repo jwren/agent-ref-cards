@@ -9,8 +9,6 @@
   #dense-card("Slash Commands")[
     #ref-table(
       columns: (0.98fr, 0.68fr, 2.74fr),
-      inset: (x: 1.9pt, y: 0.68pt),
-      header-stroke: 0.7pt,
       headers: ("Command", "Aliases", "Official Description & Workflow"),
       [`/init`], [---], [Scaffolds starter `AGENTS.md` repository instructions in current directory.],
       [`/new`], [---], [Starts a fresh chat session during an active conversation.],
@@ -56,8 +54,6 @@
   #dense-card("CLI Subcommands, Flags & Keybindings")[
     #ref-table(
       columns: (1.18fr, 1.97fr),
-      inset: (x: 2.0pt, y: 0.72pt),
-      header-stroke: 0.7pt,
       headers: ("Command / Flag / Key", "Operation & Modality"),
       [`codex`], [Launch interactive TUI session in current working directory.],
       [`codex exec "prompt"`], [Run non-interactive headless task (`codex e`; `--json` JSONL stream).],
@@ -90,8 +86,6 @@
   #dense-card("Sandbox, Approval & ExecPolicy Engine")[
     #ref-table(
       columns: (1.10fr, 2.30fr),
-      inset: (x: 2.0pt, y: 0.72pt),
-      header-stroke: 0.7pt,
       headers: ("Policy / Sandbox", "Enforcement Boundary & Approval Gate"),
       [`read-only` (`-s`)], [Inspect files only; blocks all workspace file writes and network access.],
       [`workspace-write` (`-s`)], [Default: allows writes only inside workspace & `/tmp`; network blocked.],
@@ -100,14 +94,12 @@
       [`never` (`-a`)], [Suppresses interactive prompts; commands stay bounded by active sandbox.],
       [`.rules` (`prefix_rule`)], [Starlark argv-prefix command policy: `forbidden` $succ$ `prompt` $succ$ `allow`.]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Deprecated*: `--full-auto` & `approval_policy = "untrusted"` retired • *Bypass*: `--yolo` (containers only) • *OS*: Landlock/seccomp, sandbox-exec, AppContainer.]
+    #note[*Deprecated*: `--full-auto` & `approval_policy = "untrusted"` retired • *Bypass*: `--yolo` (containers only) • *OS*: Landlock/seccomp, sandbox-exec, AppContainer.]
   ]
 ][
   #dense-card([Composer Triggers (`@`, `$`, `!`, `/`)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
-      inset: (x: 2.0pt, y: 0.78pt),
-      header-stroke: 0.7pt,
       headers: ("Trigger", "Injected Context or Execution Modality"),
       [`@file` / `@path`], [Attaches targeted workspace files, folders, or code symbols to prompt.],
       [`$<skill-name>`], [Loads and invokes an Agent Skill (`SKILL.md`) on demand with full instructions.],
@@ -120,8 +112,6 @@
   #dense-card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.85fr, 1.38fr, 1.37fr),
-      inset: (x: 2.0pt, y: 0.74pt),
-      header-stroke: 0.7pt,
       headers: ("Customization", "Workspace Path (High Pri)", "Global / System Path"),
       [*Instructions*], [`AGENTS.md`, `AGENTS.override.md`], [`~/.codex/AGENTS.md`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.agents/skills/`, `~/.codex/skills/`],
@@ -133,7 +123,7 @@
       [*MCP Config*], [`[mcp_servers.<name>]` in TOML], [`~/.codex/config.toml` (`codex mcp`)],
       [*Plugins*], [`plugin.json` (`.codex-plugin/` legacy)], [`~/.codex/plugins/`, `~/.agents/plugins/`]
     )
-    #note(top-spacing: 0.3pt, size: 4.45pt)[*Hard Ceiling*: Enterprise/MDM `requirements.toml` (non-overridable) • *Config Defaults*: CLI `-c` $succ$ Trusted `.codex/config.toml` $succ$ Profile $succ$ User `~/.codex/config.toml` $succ$ `/etc/codex/config.toml` $succ$ Built-ins.]
+    #note[*Hard Ceiling*: Enterprise/MDM `requirements.toml` (non-overridable) • *Config Defaults*: CLI `-c` $succ$ Trusted `.codex/config.toml` $succ$ Profile $succ$ User `~/.codex/config.toml` $succ$ `/etc/codex/config.toml` $succ$ Built-ins.]
   ]
 
 
@@ -158,7 +148,7 @@ sandbox = \"read-only\"
 instructions = \"Audit PR code.\"")
       ]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*AGENTS Hierarchy*: CWD `AGENTS.override.md` $succ$ `AGENTS.md` (root-to-CWD) $succ$ `~/.codex/AGENTS.md` • Customize fallback names via `project_doc_fallback_filenames`.]
+    #note[*AGENTS Hierarchy*: CWD `AGENTS.override.md` $succ$ `AGENTS.md` (root-to-CWD) $succ$ `~/.codex/AGENTS.md` • Customize fallback names via `project_doc_fallback_filenames`.]
   ]
 
 
@@ -184,7 +174,7 @@ description: Write docs
 Follow style guide...")
       ]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Scopes*: Repo (`.agents/skills/`) $succ$ User (`~/.agents/skills/`, `~/.codex/skills/`) $succ$ System (`/etc/codex/skills/`) $succ$ Plugins • Toggle via `[[skills.config]]`.]
+    #note[*Scopes*: Repo (`.agents/skills/`) $succ$ User (`~/.agents/skills/`, `~/.codex/skills/`) $succ$ System (`/etc/codex/skills/`) $succ$ Plugins • Toggle via `[[skills.config]]`.]
   ]
 
 
@@ -193,8 +183,6 @@ Follow style guide...")
     #v(0.3pt)
     #ref-table(
       columns: (1.02fr, 0.78fr, 1.70fr),
-      inset: (x: 2.0pt, y: 0.72pt),
-      header-stroke: 0.7pt,
       headers: ("Event", "Stage", "Purpose & Control Contract"),
       [`SessionStart` / `End`], [Session], [Initialize session context, env checks, or teardown cleanup.],
       [`UserPromptSubmit`], [Per-turn], [Inspect, log, or augment user prompt before model evaluation.],
@@ -206,7 +194,7 @@ Follow style guide...")
       [`Pre` / `PostCompact`], [Context], [Hook before/after context compaction to preserve critical state.],
       [`Stop` / `Interrupt`], [Turn end], [Run quality gates before exit or handle user interruption cleanup.]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Storage*: `.codex/hooks.json`, `~/.codex/hooks.json`, `/etc/codex/hooks.json`, or `[hooks]` in `config.toml` • Admin ceilings via `/etc/codex/requirements.toml`.]
+    #note[*Storage*: `.codex/hooks.json`, `~/.codex/hooks.json`, `/etc/codex/hooks.json`, or `[hooks]` in `config.toml` • Admin ceilings via `/etc/codex/requirements.toml`.]
   ]
 
 
@@ -231,7 +219,7 @@ prefix_rule(
 )")
       ]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*MCP*: Manage via `codex mcp add` & `/mcp login <name>` • *Rules*: Strictest wins (`forbidden` $succ$ `prompt` $succ$ `allow`); verify via `codex execpolicy check`.]
+    #note[*MCP*: Manage via `codex mcp add` & `/mcp login <name>` • *Rules*: Strictest wins (`forbidden` $succ$ `prompt` $succ$ `allow`); verify via `codex execpolicy check`.]
   ]
 ]
 
@@ -239,8 +227,6 @@ prefix_rule(
 #dense-card("Configuration & Workspace Architecture", inset: 2.6pt)[
   #ref-table(
     columns: (0.95fr, 1.52fr, 2.13fr),
-    inset: (x: 2.5pt, y: 0.85pt),
-    header-stroke: 0.7pt,
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`AGENTS.md`*], [`<repo>/AGENTS.md`, `AGENTS.override.md`], [Persistent project instructions & code review rules aggregated from Git root to CWD.],
     [*Config & Profiles*], [`~/.codex/config.toml`, `<name>.config.toml`], [User defaults, standalone `--profile` configs, and trusted project `.codex/config.toml` overrides.],
@@ -250,5 +236,5 @@ prefix_rule(
     [*Session History*], [`~/.codex/sessions/`], [Persistent session logs supporting `/resume`, `/fork`, `/recap`, and `/compact` summarization.],
     [*Agent Skills*], [`.agents/skills/`, `~/.agents/skills/`], [Progressive-disclosure `SKILL.md` workflows triggered automatically or via `$<skill-name>`.]
   )
-  #note(top-spacing: 0.3pt, size: 4.5pt, fill: luma(80))[*Storage Paths*: Global Config: `~/.codex/` (`$CODEX_HOME`) • Repo Skills: `.agents/skills/` • Local Marketplaces: `~/.agents/plugins/marketplace.json` • System: `/etc/codex/`]
+  #note(fill: luma(80))[*Storage Paths*: Global Config: `~/.codex/` (`$CODEX_HOME`) • Repo Skills: `.agents/skills/` • Local Marketplaces: `~/.agents/plugins/marketplace.json` • System: `/etc/codex/`]
 ]

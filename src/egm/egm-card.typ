@@ -16,7 +16,6 @@
   #card("EGM Philosophy & Architectural Metaphors")[
     #ref-table(
       columns: (1.12fr, 3.38fr),
-      zebra: true,
       headers: ("Entity / Role", "Context Boundary, Lifecycle & Responsibility"),
       [*🐘 The Elephant*], [*Deep Context & Memory*: Maintains system history, user journeys, and component boundaries; ideates, drafts specs, negotiates fixes, and resolves findings in primary session.],
       [*🐠 The Goldfish*], [*Stateless Zero-Context Auditor*: Subagents spawned in fresh isolated sessions with zero chat history; immune to developer bias and stress-test specs against code and standards.],
@@ -30,7 +29,6 @@
   #card("EGM Skills & Workflow Lifecycle (Slash Commands)")[
     #ref-table(
       columns: (1.35fr, 3.15fr),
-      zebra: true,
       headers: ("Skill / Command", "Workflow Phase & Execution Contract"),
       [`/egm-brainstorm`], [*Ideation*: Drill into concepts via open questions; run 6-lens Goldfish swarm into `concepts_brief.md`.],
       [`/egm-draft`], [*Spec Construction*: Transform concept brief into structured design spec (`docs/designs/`) with consensus gates.],
@@ -46,7 +44,6 @@
   #card([Evaluation Standards (`document_standards/`)])[
     #ref-table(
       columns: (1.55fr, 2.95fr),
-      zebra: true,
       headers: ("Standard File", "Evaluation Criteria & Quality Gate"),
       [`feature-spec`], [Evaluate problem framing, goals, non-goals, architecture, API contracts, security, and observability.],
       [`implementation-readiness`], [Validate task lists, file targets, unambiguous edits, and exact test commands with zero deferred choices.],
@@ -59,7 +56,6 @@
   #card([Goldfish Reviewer Personas (`agents/*.md`)])[
     #ref-table(
       columns: (1.58fr, 2.42fr),
-      zebra: true,
       headers: ("Persona Agent", "Audit Mandate & Focus Vector"),
       [`zoom_out`], [*Skeptical Architect*: Challenge feature necessity; cut scope and enforce reuse.],
       [`comprehension`], [*Naive Reader*: Zero assumed knowledge; flag undefined acronyms and clarity gaps.],
@@ -76,7 +72,6 @@
   #card("Core Operational Invariants (The Golden Rules)")[
     #ref-table(
       columns: (1.28fr, 2.72fr),
-      zebra: true,
       headers: ("Invariant", "Mandatory Enforcement Policy"),
       [*Artifact-First Delivery*], [Write proposals, drafts, and review reports directly to `.md` files, never dump into chat.],
       [*Anti-Glazing Directive*], [Zero sycophancy; ban flattery adjectives (*brilliant*, *great*, *smart*) and lead with risks.],
@@ -91,7 +86,6 @@
   #card("Workflow Deliverables & Artifact Contracts")[
     #ref-table(
       columns: (1.58fr, 2.42fr),
-      zebra: true,
       headers: ("Artifact Document", "Purpose, Storage Location & Lifecycle Contract"),
       [`concepts_brief.md`], [Upstream ideation brief with working hypothesis and 6-lens Goldfish stress-test findings.],
       [`docs/designs/*.md`], [Living technical spec capturing problem, invariants, architecture, and task plan.],

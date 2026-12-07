@@ -9,7 +9,6 @@
   #card("Slash Commands")[
     #ref-table(
       columns: (1.15fr, 3.35fr),
-      zebra: true,
       headers: ("Command", "Workflow & Action"),
       [`/goal`], [Run autonomously until target objective is fully achieved.],
       [`/plan`], [Explore codebase and draft reviewable plan before edits.],
@@ -26,7 +25,6 @@
   #card("Keybindings")[
     #ref-table(
       columns: (1.35fr, 2.65fr),
-      zebra: true,
       headers: ("Shortcut", "Action & Workspace View"),
       [#keys("⌘+Shift+P", "Ctrl+Shift+P")], [*Command Palette*: Search IDE actions and settings.],
       [#keys("⌘+P", "Ctrl+P")], [*Quick Open*: Jump immediately to files by name.],
@@ -48,20 +46,18 @@
   #card("Security Policies & Execution Modes")[
     #ref-table(
       columns: (1.22fr, 2.78fr),
-      zebra: true,
       headers: ("Execution Policy", "Behavior & Approval Gates"),
       [`always-proceed`], [Execute tools and commands without confirmation prompts.],
       [`request-review`], [Prompt before running state-modifying tools or scripts.],
       [`strict`], [Require confirmation for every file read/write and tool.],
       [`proceed-in-sandbox`], [Auto-run commands inside restricted OS kernel sandbox.]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *External & Network*: Prompts review.]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *External & Network*: Prompts review.]
   ]
 ][
   #card([Context Mentions (`@` Mentions)])[
     #ref-table(
       columns: (1.15fr, 2.85fr),
-      zebra: true,
       headers: ("Mention", "Injected Context & Modality"),
       [`@file` / `@path`], [Attach targeted source files or folder directory trees.],
       [`@conversation`], [Reference transcripts from prior sessions by ID/name.],
@@ -78,7 +74,6 @@
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.88fr, 1.52fr, 1.40fr),
-      zebra: true,
       headers: ("Type", "Workspace Path (High Pri)", "Global Path (Fallback)"),
       [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md`], [`~/.gemini/config/rules/`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
@@ -88,7 +83,7 @@
       [*MCP*], [`.agents/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
       [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Global `~/.gemini/config/` $succ$ Built-in.]
+    #note[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Global `~/.gemini/config/` $succ$ Built-in.]
   ]
 
 
@@ -115,7 +110,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   #card("Hooks")[
     #ref-table(
       columns: (1.02fr, 0.90fr, 1.88fr),
-      zebra: true,
       headers: ("Event", "Matcher", "Purpose & Control Contract"),
       [`SessionStart`], [Flat array], [Inject startup context on new session (`injectSteps`).],
       [`PreToolUse`], [`*`, `run_.*`], [Gate calls (`allow`, `deny`, `ask`, `force_ask`, `overwrite`).],
@@ -132,7 +126,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   #ref-table(
     columns: (0.95fr, 1.65fr, 2.25fr),
     inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
-    zebra: true,
     headers: ("Artifact Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component edits, and verification steps approved before edits.],
     [*Walkthrough*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing changes, diffs, and test results.],
@@ -141,5 +134,5 @@ description: Systematic PR diff analysis and lint inspection workflow
     [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Chronological JSONL record (`transcript.jsonl`) of turns, tool calls, and logs.],
     [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Disposable scripts, dry-run data, and scratchpads created during tasks.]
   )
-  #note(top-spacing: 1.6pt, size: 6.4pt, fill: luma(60))[*`<appData>` Base Paths*: IDE `~/.gemini/antigravity-ide/` • Antigravity 2.0 `~/.gemini/antigravity/`]
+  #note(fill: luma(60))[*`<appData>` Base Paths*: IDE `~/.gemini/antigravity-ide/` • Antigravity 2.0 `~/.gemini/antigravity/`]
 ]

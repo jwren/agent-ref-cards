@@ -9,7 +9,6 @@
   #card("Slash Commands")[
     #ref-table(
       columns: (1.15fr, 3.35fr),
-      zebra: true,
       headers: ("Command", "Workflow & Action"),
       [`/init`], [Analyze repo and generate starter `CLAUDE.md` guide.],
       [`/compact`], [Summarize conversation history (optional focus) to free tokens.],
@@ -26,7 +25,6 @@
   #card("Keybindings")[
     #ref-table(
       columns: (1.35fr, 2.65fr),
-      zebra: true,
       headers: ("Shortcut", "Action & Terminal View"),
       [#kbd("Tab")], [*Autocomplete*: Complete paths, slash commands, or mentions.],
       [#kbd("Shift+Tab")], [*Cycle Modes*: Toggle `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`.],
@@ -48,7 +46,6 @@
   #card("Permissions & Execution Modes")[
     #ref-table(
       columns: (1.28fr, 2.72fr),
-      zebra: true,
       headers: ("Mode / Rule", "Behavior & Approval Gates"),
       [`default` / `ask`], [Prompt before file edits, `Bash`, and network/MCP calls.],
       [`acceptEdits`], [Auto-approve file edits; still prompt on general `Bash`.],
@@ -56,13 +53,12 @@
       [`plan` / `deny`], [Read-only planning (`plan`) or hard-block matching tools (`deny`).],
       [`bypassPermissions`], [Skip all prompts (`--dangerously-skip-permissions`; containers).]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read`, `Edit`, `Write`, `mcp__*`.]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read`, `Edit`, `Write`, `mcp__*`.]
   ]
 ][
   #card([Context Mentions (`@`) & CLI Flags])[
     #ref-table(
       columns: (1.22fr, 2.78fr),
-      zebra: true,
       headers: ("Mention / Flag", "Injected Context or Launch Modality"),
       [`@file` / `@path`], [Attach file contents or directory tree (`Tab` autocomplete).],
       [`@server:uri`], [Attach MCP resource (e.g. `@github:issue://123`).],
@@ -78,7 +74,6 @@
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.85fr, 1.50fr, 1.45fr),
-      zebra: true,
       headers: ("Type", "Workspace Path (High Pri)", "Global Path (Fallback)"),
       [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `rules/`],
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
@@ -87,7 +82,7 @@
       [*MCP*], [`.mcp.json`, `.claude/mcp.json`], [`~/.claude.json`, `~/.claude/mcp.json`],
       [*Settings*], [`.claude/settings.local.json`], [`~/.claude/settings.json`, `keybindings.json`]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project $succ$ Global.]
+    #note[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project $succ$ Global.]
   ]
 
 
@@ -116,7 +111,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   #card("Lifecycle Hooks")[
     #ref-table(
       columns: (1.12fr, 0.85fr, 1.83fr),
-      zebra: true,
       headers: ("Event", "Matcher", "Purpose & Control Contract"),
       [`SessionStart`], [Session], [Inject startup context via `stdout` on new/resumed session.],
       [`UserPromptSubmit`], [Per-turn], [Validate prompt or inject context via `stdout` before turn.],
@@ -125,7 +119,7 @@ description: Systematic PR diff analysis and lint inspection workflow
       [`PostToolUse`], [`Edit|Write`], [Run auto-formatters (Prettier/Black) and lint feedback.],
       [`WorktreeCreate`], [Worktree], [Initialize isolated Git worktree environment (`claude -w`).]
     )
-    #note(top-spacing: 1.8pt, size: 6.4pt)[*Config*: `.claude/settings.json` • *Types*: `command`, `http`, `prompt`, `agent`.]
+    #note[*Config*: `.claude/settings.json` • *Types*: `command`, `http`, `prompt`, `agent`.]
   ]
 ]
 
@@ -134,7 +128,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   #ref-table(
     columns: (0.95fr, 1.55fr, 2.35fr),
     inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
-    zebra: true,
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo rules loaded on launch.],
     [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Cross-session learned patterns and `MEMORY.md` saved automatically by Claude.],
@@ -144,5 +137,5 @@ description: Systematic PR diff analysis and lint inspection workflow
     [*Session Transcripts*], [`~/.claude/history/`], [Chronological JSONL record of turns, tool calls, model outputs, and costs.],
     [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific permissions, model overrides, and local paths.]
   )
-  #note(top-spacing: 1.6pt, size: 6.4pt, fill: luma(60))[*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • History `~/.claude/history/`]
+  #note(fill: luma(60))[*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • History `~/.claude/history/`]
 ]

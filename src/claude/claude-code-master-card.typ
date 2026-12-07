@@ -9,8 +9,6 @@
   #dense-card("Slash Commands")[
     #ref-table(
       columns: (0.95fr, 0.75fr, 2.7fr),
-      inset: (x: 1.9pt, y: 0.72pt),
-      header-stroke: 0.7pt,
       headers: ("Command", "Aliases", "Official Description & Workflow"),
       [`/init`], [---], [Analyzes project and creates starter `CLAUDE.md` context file.],
       [`/help`], [`?`], [Opens interactive help panel showing commands, shortcuts, and active modes.],
@@ -52,8 +50,6 @@
   #dense-card("CLI Flags & Terminal Modalities")[
     #ref-table(
       columns: (1.1fr, 2.05fr),
-      inset: (x: 2.0pt, y: 0.95pt),
-      header-stroke: 0.7pt,
       headers: ("Flag / Key", "Operation & Modality"),
       [`claude`], [Launch interactive TUI session in current working directory.],
       [`claude -p "prompt"`], [Execute single headless command with tools and exit (`--print`).],
@@ -83,8 +79,6 @@
   #dense-card("Permissions & Security Engine")[
     #ref-table(
       columns: (1.05fr, 2.35fr),
-      inset: (x: 2.0pt, y: 0.85pt),
-      header-stroke: 0.7pt,
       headers: ("Permission Mode", "Behavior & Approval Gates"),
       [`default`], [Prompts for approval on file edits, `Bash`, and network/MCP calls.],
       [`acceptEdits`], [Auto-approves file edits & basic fs ops; still prompts on general `Bash`.],
@@ -93,14 +87,12 @@
       [`dontAsk`], [Auto-denies any tool requiring confirmation (locked-down CI scripts).],
       [`bypassPermissions`], [Skips all approval prompts (`--dangerously-skip-permissions`; containers only).]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read(path)`, `Edit(path)`, `Write(path)`, `WebFetch(domain)`, `mcp__<srv>__<tool>`.]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read(path)`, `Edit(path)`, `Write(path)`, `WebFetch(domain)`, `mcp__<srv>__<tool>`.]
   ]
 ][
   #dense-card([Context Mentions (`@` Mentions)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
-      inset: (x: 2.0pt, y: 0.95pt),
-      header-stroke: 0.7pt,
       headers: ("Mention", "Injected Context & Modality"),
       [`@file` / `@path`], [Attaches targeted file contents or folder tree via `Tab` autocomplete.],
       [`@server:uri`], [Fetches and attaches MCP server resource (e.g. `@github:issue://123`).],
@@ -113,8 +105,6 @@
   #dense-card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.9fr, 1.35fr, 1.35fr),
-      inset: (x: 2.0pt, y: 0.9pt),
-      header-stroke: 0.7pt,
       headers: ("Customization", "Workspace Path (High Pri)", "Global Path (Fallback)"),
       [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `rules/`],
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
@@ -125,7 +115,7 @@
       [*Plugins*], [`.claude/plugins/<name>/`], [`~/.claude/plugins/`],
       [*JSON & Keys*], [`.claude/settings.local.json`], [`~/.claude/settings.json`, `keybindings.json`]
     )
-    #note(top-spacing: 0.3pt, size: 4.5pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Managed Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
+    #note[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Managed Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
   ]
 
 
@@ -138,7 +128,7 @@
 # Code Style & Guidelines
 - Use TypeScript strict mode and explicit return types.
 - Never commit secrets, API keys, or raw .env files.")
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Subdir $succ$ Project Root (`CLAUDE.md`, `.claude/rules/`) $succ$ Global `~/.claude/` • Concatenated root-to-CWD.]
+    #note[*Precedence*: Subdir $succ$ Project Root (`CLAUDE.md`, `.claude/rules/`) $succ$ Global `~/.claude/` • Concatenated root-to-CWD.]
   ]
 
 
@@ -165,7 +155,7 @@ description: Write docs
 Follow style guide...")
       ]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Project (`.claude/skills/`) $succ$ Global (`~/.claude/skills/`) $succ$ Built-in Defaults.]
+    #note[*Precedence*: Project (`.claude/skills/`) $succ$ Global (`~/.claude/skills/`) $succ$ Built-in Defaults.]
   ]
 
 
@@ -174,8 +164,6 @@ Follow style guide...")
     #v(0.3pt)
     #ref-table(
       columns: (0.95fr, 0.85fr, 1.7fr),
-      inset: (x: 2.0pt, y: 0.85pt),
-      header-stroke: 0.7pt,
       headers: ("Event", "Matcher Target", "Purpose & Control Contract"),
       [`SessionStart`], [Session lifecycle], [Run on session start/resume; `stdout` injects dynamic context.],
       [`UserPromptSubmit`], [Per-turn], [Validate prompt or inject context via `stdout` before model runs.],
@@ -186,7 +174,7 @@ Follow style guide...")
       [`Stop` / `SubagentStop`], [Loop / subagent], [Audit completion or block exit if checks/tasks remain unfinished.],
       [`WorktreeCreate`], [Git worktree], [Initialize isolated worktree environment on `claude --worktree`.]
     )
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`).]
+    #note[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`).]
   ]
 
 
@@ -194,7 +182,7 @@ Follow style guide...")
     #text(4.6pt)[Connects external tool servers, enterprise APIs, and live resources via JSON-RPC.]
     #v(0.3pt)
     #codeblock("{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"]\n    }\n  }\n}")
-    #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Project (`.claude/mcp.json`) $succ$ User (`~/.claude/mcp.json`).]
+    #note[*Precedence*: Project (`.claude/mcp.json`) $succ$ User (`~/.claude/mcp.json`).]
   ]
 ]
 
@@ -202,8 +190,6 @@ Follow style guide...")
 #dense-card("Memory & Workspace Architecture", inset: 2.8pt)[
   #ref-table(
     columns: (0.9fr, 1.5fr, 2.2fr),
-    inset: (x: 2.5pt, y: 1.05pt),
-    header-stroke: 0.7pt,
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
     [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned patterns & `MEMORY.md` written automatically by Claude.],
@@ -213,5 +199,5 @@ Follow style guide...")
     [*Session Transcripts*], [`~/.claude/history/`], [Full chronological JSONL record of conversation steps, tool calls, model outputs, and cost metrics.],
     [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific tool permissions, model overrides, and local paths.]
   )
-  #note(top-spacing: 0.3pt, size: 4.6pt, fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.claude/` • Project Config: `<project>/.claude/` • History: `~/.claude/history/`]
+  #note(fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.claude/` • Project Config: `<project>/.claude/` • History: `~/.claude/history/`]
 ]

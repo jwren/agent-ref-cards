@@ -155,7 +155,7 @@
       [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
       [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
     )
-    #note(top-spacing: 0.4pt, size: 5.4pt)[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
+    #note[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
   ]
 
 
@@ -166,7 +166,7 @@
 - Always run static analysis and unit tests before completing tasks.
 - Keep functions modular and use descriptive variable names.
 - Never hardcode secrets or credentials in source files.")
-    #note(top-spacing: 0.4pt)[*Precedence*: Subdirectory $succ$ Workspace (`.agents/rules/`, `GEMINI.md`) $succ$ Global `~/.gemini/config/rules/` • Deduplicated.]
+    #note[*Precedence*: Subdirectory $succ$ Workspace (`.agents/rules/`, `GEMINI.md`) $succ$ Global `~/.gemini/config/rules/` • Deduplicated.]
   ]
 
 
@@ -193,7 +193,7 @@ description: Write docs
 Follow style guide...")
       ]
     )
-    #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/skills/`) $succ$ Declared (`skills.json`) $succ$ Global (`~/.gemini/config/skills/`) $succ$ Built-in Defaults.]
+    #note[*Precedence*: Workspace (`.agents/skills/`) $succ$ Declared (`skills.json`) $succ$ Global (`~/.gemini/config/skills/`) $succ$ Built-in Defaults.]
   ]
 
 
@@ -207,7 +207,7 @@ tools: [run_command, read_file, grep_search]
 model: flash
 ---
 You are an expert security review subagent. Focus on finding vulnerabilities...")
-    #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/agents/`) $succ$ Global (`~/.gemini/config/agents/`).]
+    #note[*Precedence*: Workspace (`.agents/agents/`) $succ$ Global (`~/.gemini/config/agents/`).]
   ]
 
 
@@ -224,7 +224,7 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
       [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
       [`Stop`], [N/A (flat array)], [Block termination if tasks/tests remain (`decision: "continue"`).]
     )
-    #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`).]
+    #note[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`).]
   ]
 
 
@@ -232,7 +232,7 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     #text(5.5pt)[Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
     #v(0.4pt)
     #codeblock("{\n  \"mcpServers\": {\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"app.db\"]\n    }\n  }\n}")
-    #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/mcp_config.json`) $succ$ Global (`~/.gemini/config/mcp_config.json`).]
+    #note[*Precedence*: Workspace (`.agents/mcp_config.json`) $succ$ Global (`~/.gemini/config/mcp_config.json`).]
   ]
 ]
 
@@ -240,7 +240,6 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
 #card("Workflow Artifacts", inset: (x: 2.8pt, top: 2.0pt, bottom: 2.0pt))[
   #ref-table(
     columns: (0.9fr, 1.5fr, 2.2fr),
-    inset: (x: 2.5pt, top: 1.4pt, bottom: 1.2pt),
     headers: ("Artifact Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component modifications, open questions, and test plans; approved before code edits.],
     [*Walkthrough & Diffs*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing changes made, test outputs, and visual diffs.],
@@ -249,5 +248,5 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Full chronological JSONL record (`transcript.jsonl`) of conversation steps, tool calls, and model outputs.],
     [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Temporary test scripts, dry-run data, and scratchpads generated during tasks.]
   )
-  #note(top-spacing: 0.4pt, size: 5.5pt, fill: luma(80))[*`<appData>` Base Paths*: CLI: `~/.gemini/antigravity-cli/` • IDE: `~/.gemini/antigravity-ide/` • App 2.0: `~/.gemini/antigravity/`]
+  #note(fill: luma(80))[*`<appData>` Base Paths*: CLI: `~/.gemini/antigravity-cli/` • IDE: `~/.gemini/antigravity-ide/` • App 2.0: `~/.gemini/antigravity/`]
 ]
