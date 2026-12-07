@@ -229,18 +229,6 @@ done
 
 ---
 
-## Ideas for future cards
-
-* Languages/ tools such as:
-  * Mathematica
-  * Go (lang)
-  * Rust
-  * Flutter
-  * React Native
-  * Flutter compared to React Native
-
----
-
 ## License
 
 This project (source templates, reference card definitions, documentation, and compiled reference cards) is licensed under the [MIT License](https://opensource.org/license/mit) — see the [LICENSE](./LICENSE) file for details. Copyright (c) 2026 Jaime Wren.
