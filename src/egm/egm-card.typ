@@ -9,6 +9,7 @@
   raw-size: 6.6pt,
   leading: 0.36em,
   spacing: 0.30em,
+  card-gap: 8.2pt,
 )
 
 #two-col(columns: (1.02fr, 0.98fr), gutter: 9.0pt)[
@@ -25,7 +26,6 @@
     )
   ]
 
-  #v(6.0pt)
 
   #card("EGM Skills & Workflow Lifecycle (Slash Commands)")[
     #ref-table(
@@ -42,7 +42,6 @@
     )
   ]
 
-  #v(6.0pt)
 
   #card([Evaluation Standards (`document_standards/`)])[
     #ref-table(
@@ -73,7 +72,6 @@
     )
   ]
 
-  #v(6.0pt)
 
   #card("Core Operational Invariants (The Golden Rules)")[
     #ref-table(
@@ -89,7 +87,6 @@
     )
   ]
 
-  #v(6.0pt)
 
   #card("Workflow Deliverables & Artifact Contracts")[
     #ref-table(

@@ -22,7 +22,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Keybindings")[
     #ref-table(
@@ -45,7 +44,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Permissions & Execution Modes")[
     #ref-table(
@@ -76,7 +74,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
@@ -93,7 +90,6 @@
     #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project $succ$ Global.]
   ]
 
-  #v(4.0pt)
 
   #card([Rules (`CLAUDE.md` & `rules/`)])[
     #text(6.8pt)[Project context (`CLAUDE.md`) and path-gated rules (`paths:` in `.claude/rules/*.md`):]
@@ -105,7 +101,6 @@
 - Enforce strict TypeScript types; never hardcode secrets.", size: 6.1pt)
   ]
 
-  #v(4.0pt)
 
   #card("Skills")[
     #text(6.8pt)[On-demand procedural workflows in `.claude/skills/<name>/SKILL.md`:]
@@ -117,7 +112,6 @@ description: Systematic PR diff analysis and lint inspection workflow
 # Instructions ...", size: 6.1pt)
   ]
 
-  #v(4.0pt)
 
   #card("Lifecycle Hooks")[
     #ref-table(
@@ -135,7 +129,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   ]
 ]
 
-#v(4.0pt)
 
 #card("Memory & Workspace Architecture", inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
   #ref-table(

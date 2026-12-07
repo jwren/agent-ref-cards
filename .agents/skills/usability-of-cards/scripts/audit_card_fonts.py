@@ -62,7 +62,7 @@ def _parse_objects(data: bytes) -> Dict[int, bytes]:
     # Expand compressed object streams (/Type /ObjStm) if present
     for body in list(objs.values()):
         if b"/Type /ObjStm" in body or b"/Type/ObjStm" in body:
-            stream = _extract_stream(body)
+            stream = _extract_stream(body, objs)
             if not stream:
                 continue
             m_first = re.search(rb"/First\s+(\d+)", body)
@@ -82,19 +82,42 @@ def _parse_objects(data: bytes) -> Dict[int, bytes]:
     return objs
 
 
-def _extract_stream(obj_body: bytes) -> Optional[bytes]:
-    m = re.search(rb"stream\r?\n(.*?)\r?\n?endstream", obj_body, re.S)
-    if not m:
+def _extract_stream(obj_body: bytes, objs: Optional[Dict[int, bytes]] = None) -> Optional[bytes]:
+    m_start = re.search(rb"stream\r?\n", obj_body)
+    if not m_start:
         return None
-    raw = m.group(1)
-    if b"/FlateDecode" in obj_body:
+    start = m_start.end()
+    header = obj_body[: m_start.start()]
+
+    # Prefer exact /Length byte slicing (spec-compliant; immune to binary bytes like 0x0D before endstream)
+    length: Optional[int] = None
+    m_len_ref = re.search(rb"/Length\s+(\d+)\s+\d+\s+R", header)
+    if m_len_ref and objs and int(m_len_ref.group(1)) in objs:
+        m_int = re.search(rb"\d+", objs[int(m_len_ref.group(1))])
+        if m_int:
+            length = int(m_int.group(0))
+    else:
+        m_len = re.search(rb"/Length\s+(\d+)", header)
+        if m_len:
+            length = int(m_len.group(1))
+
+    if length is not None and start + length <= len(obj_body):
+        raw = obj_body[start : start + length]
+    else:
+        end = obj_body.rfind(b"endstream")
+        if end == -1 or end < start:
+            return None
+        raw = obj_body[start:end]
+        if raw.endswith(b"\r\n"):
+            raw = raw[:-2]
+        elif raw.endswith(b"\n") or raw.endswith(b"\r"):
+            raw = raw[:-1]
+
+    if b"/FlateDecode" in header:
         try:
             return zlib.decompress(raw)
         except zlib.error:
-            try:
-                return zlib.decompress(raw.rstrip(b"\r\n"))
-            except zlib.error:
-                return None
+            return None
     return raw
 
 
@@ -255,7 +278,7 @@ def _load_fonts(res_body: bytes, objs: Dict[int, bytes]) -> Dict[str, FontInfo]:
         tounicode: Dict[int, str] = {}
         m_tu = re.search(rb"/ToUnicode\s+(\d+)\s+0\s+R", f_obj)
         if m_tu and int(m_tu.group(1)) in objs:
-            tu_stream = _extract_stream(objs[int(m_tu.group(1))])
+            tu_stream = _extract_stream(objs[int(m_tu.group(1))], objs)
             if tu_stream:
                 tounicode = _parse_tounicode(tu_stream)
 
@@ -466,13 +489,13 @@ def _iter_pages(objs: Dict[int, bytes]) -> List[Tuple[Tuple[float, float, float,
         m_carr = re.search(rb"/Contents\s*\[(.*?)\]", body, re.S)
         if m_carr:
             for ref in re.findall(rb"(\d+)\s+0\s+R", m_carr.group(1)):
-                s = _extract_stream(objs.get(int(ref), b""))
+                s = _extract_stream(objs.get(int(ref), b""), objs)
                 if s:
                     streams.append(s)
         else:
             m_cref = re.search(rb"/Contents\s+(\d+)\s+0\s+R", body)
             if m_cref:
-                s = _extract_stream(objs.get(int(m_cref.group(1)), b""))
+                s = _extract_stream(objs.get(int(m_cref.group(1)), b""), objs)
                 if s:
                     streams.append(s)
 

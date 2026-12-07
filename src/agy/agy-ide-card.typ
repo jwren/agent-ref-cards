@@ -22,7 +22,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Keybindings")[
     #ref-table(
@@ -45,7 +44,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Security Policies & Execution Modes")[
     #ref-table(
@@ -76,7 +74,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
@@ -94,7 +91,6 @@
     #note(top-spacing: 1.8pt, size: 6.4pt)[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Global `~/.gemini/config/` $succ$ Built-in.]
   ]
 
-  #v(4.0pt)
 
   #card("Rules")[
     #text(6.8pt)[Persistent guidelines loaded across sessions (`GEMINI.md`, `AGENTS.md`, `.agents/rules/`):]
@@ -104,7 +100,6 @@
 - Never hardcode secrets, credentials, or API keys in code files.", size: 6.1pt)
   ]
 
-  #v(4.0pt)
 
   #card("Skills")[
     #text(6.8pt)[On-demand procedural workflows in `.agents/skills/<name>/SKILL.md`:]
@@ -116,7 +111,6 @@ description: Systematic PR diff analysis and lint inspection workflow
 # Instructions ...", size: 6.1pt)
   ]
 
-  #v(4.0pt)
 
   #card("Hooks")[
     #ref-table(
@@ -133,7 +127,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   ]
 ]
 
-#v(4.0pt)
 
 #card("Workflow Artifacts & Storage Locations", inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
   #ref-table(

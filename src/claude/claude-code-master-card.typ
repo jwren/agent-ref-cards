@@ -48,7 +48,6 @@
     )
   ]
 
-  #v(1.8pt)
 
   #dense-card("CLI Flags & Terminal Modalities")[
     #ref-table(
@@ -80,7 +79,6 @@
     )
   ]
 
-  #v(1.8pt)
 
   #dense-card("Permissions & Security Engine")[
     #ref-table(
@@ -111,7 +109,6 @@
     )
   ]
 
-  #v(1.8pt)
 
   #dense-card("Customization Discovery Paths & Precedence")[
     #ref-table(
@@ -131,7 +128,6 @@
     #note(top-spacing: 0.3pt, size: 4.5pt)[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Managed Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
   ]
 
-  #v(1.8pt)
 
   #dense-card([Rules (`CLAUDE.md`)])[
     #text(4.6pt)[Persistent architecture context, style conventions, and build instructions loaded automatically on startup.]
@@ -145,7 +141,6 @@
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Subdir $succ$ Project Root (`CLAUDE.md`, `.claude/rules/`) $succ$ Global `~/.claude/` • Concatenated root-to-CWD.]
   ]
 
-  #v(1.8pt)
 
   #dense-card("Skills")[
     #text(4.6pt)[On-demand specialized procedural workflows; auto-discovered or triggered via `/<skill-name>`.]
@@ -173,7 +168,6 @@ Follow style guide...")
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Project (`.claude/skills/`) $succ$ Global (`~/.claude/skills/`) $succ$ Built-in Defaults.]
   ]
 
-  #v(1.8pt)
 
   #dense-card("Hooks")[
     #text(4.6pt)[Deterministic lifecycle triggers (`command`, `http`, `prompt`, `agent`) via JSON stdin/stdout & exit codes.]
@@ -195,7 +189,6 @@ Follow style guide...")
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`).]
   ]
 
-  #v(1.8pt)
 
   #dense-card("MCP (Model Context Protocol)")[
     #text(4.6pt)[Connects external tool servers, enterprise APIs, and live resources via JSON-RPC.]
@@ -205,7 +198,6 @@ Follow style guide...")
   ]
 ]
 
-#v(2.2pt)
 
 #dense-card("Memory & Workspace Architecture", inset: 2.8pt)[
   #ref-table(

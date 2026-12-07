@@ -52,7 +52,6 @@
     )
   ]
 
-  #v(1.8pt)
 
   #dense-card("CLI Subcommands, Flags & Keybindings")[
     #ref-table(
@@ -87,7 +86,6 @@
     )
   ]
 
-  #v(1.8pt)
 
   #dense-card("Sandbox, Approval & ExecPolicy Engine")[
     #ref-table(
@@ -118,7 +116,6 @@
     )
   ]
 
-  #v(1.8pt)
 
   #dense-card("Customization Discovery Paths & Precedence")[
     #ref-table(
@@ -139,7 +136,6 @@
     #note(top-spacing: 0.3pt, size: 4.45pt)[*Hard Ceiling*: Enterprise/MDM `requirements.toml` (non-overridable) • *Config Defaults*: CLI `-c` $succ$ Trusted `.codex/config.toml` $succ$ Profile $succ$ User `~/.codex/config.toml` $succ$ `/etc/codex/config.toml` $succ$ Built-ins.]
   ]
 
-  #v(1.8pt)
 
   #dense-card([Instructions (`AGENTS.md`) & Subagents (`.codex/agents/`)])[
     #text(4.6pt)[Persistent repo instructions aggregated from Git root to CWD; custom subagents defined as `.toml` files in `.codex/agents/`.]
@@ -165,7 +161,6 @@ instructions = \"Audit PR code.\"")
     #note(top-spacing: 0.2pt, size: 4.4pt)[*AGENTS Hierarchy*: CWD `AGENTS.override.md` $succ$ `AGENTS.md` (root-to-CWD) $succ$ `~/.codex/AGENTS.md` • Customize fallback names via `project_doc_fallback_filenames`.]
   ]
 
-  #v(1.8pt)
 
   #dense-card([Skills (`$skill` & `SKILL.md`)])[
     #text(4.6pt)[Modular workflows using progressive disclosure: metadata loads first; full body loads when matched or `$skill` is invoked.]
@@ -192,7 +187,6 @@ Follow style guide...")
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Scopes*: Repo (`.agents/skills/`) $succ$ User (`~/.agents/skills/`, `~/.codex/skills/`) $succ$ System (`/etc/codex/skills/`) $succ$ Plugins • Toggle via `[[skills.config]]`.]
   ]
 
-  #v(1.8pt)
 
   #dense-card([Hooks (`hooks.json` / `[hooks]`)])[
     #text(4.6pt)[Event-driven shell/MCP handlers; local hooks require `trusted_hash` verification in `config.toml` (hash drift skips execution).]
@@ -215,7 +209,6 @@ Follow style guide...")
     #note(top-spacing: 0.2pt, size: 4.4pt)[*Storage*: `.codex/hooks.json`, `~/.codex/hooks.json`, `/etc/codex/hooks.json`, or `[hooks]` in `config.toml` • Admin ceilings via `/etc/codex/requirements.toml`.]
   ]
 
-  #v(1.8pt)
 
   #dense-card("MCP (Model Context Protocol) & ExecPolicy Rules")[
     #text(4.6pt)[Connect stdio/HTTP MCP servers (`[mcp_servers.<name>]`) and govern external commands via Starlark `.rules`.]
@@ -242,7 +235,6 @@ prefix_rule(
   ]
 ]
 
-#v(2.0pt)
 
 #dense-card("Configuration & Workspace Architecture", inset: 2.6pt)[
   #ref-table(

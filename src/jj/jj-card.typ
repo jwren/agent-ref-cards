@@ -9,6 +9,7 @@
   raw-size: 6.1pt,
   leading: 0.33em,
   spacing: 0.25em,
+  card-gap: 5.2pt,
 )
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
@@ -24,7 +25,6 @@
     )
   ]
 
-  #v(3.5pt)
 
   #card("Daily Driver Command Reference")[
     #ref-table(
@@ -49,7 +49,6 @@
     )
   ]
 
-  #v(3.5pt)
 
   #card("Revset Functions & Built-in Selectors")[
     #ref-table(
@@ -93,7 +92,6 @@
     #note(top-spacing: 2.0pt, size: 6.2pt)[*Precedence (High $arrow.r$ Low)*: `f(x)` $arrow.r$ `x-`/`x+` $arrow.r$ `kind:p` $arrow.r$ `::`/`..` $arrow.r$ `~x` $arrow.r$ `&`/`~` $arrow.r$ `|`]
   ]
 
-  #v(3.5pt)
 
   #card("Git-to-JJ Direct Translation Matrix")[
     #ref-table(
@@ -113,7 +111,6 @@
     )
   ]
 
-  #v(3.5pt)
 
   #card("Bookmarks & Remote Synchronization (Git Colocation)")[
     #ref-table(
@@ -128,7 +125,6 @@
     )
   ]
 
-  #v(3.5pt)
 
   #card("Safe Recovery & Conflict Handling")[
     #ref-table(

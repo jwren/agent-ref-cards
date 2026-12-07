@@ -53,7 +53,6 @@
     )
   ]
 
-  #v(1.0pt)
 
   #card("CLI Flags & Interaction Modalities")[
     #ref-table(
@@ -76,7 +75,6 @@
     )
   ]
 
-  #v(1.0pt)
 
   #card("CLI Subagent Lifecycle States & Panel Navigation")[
     #ref-table(
@@ -98,7 +96,6 @@
     )
   ]
 
-  #v(1.0pt)
 
   #card("IDE Shortcuts")[
     #ref-table(
@@ -117,7 +114,6 @@
     )
   ]
 
-  #v(1.0pt)
 
   #card("Security Policies & Execution Modes")[
     #ref-table(
@@ -145,7 +141,6 @@
     )
   ]
 
-  #v(1.0pt)
 
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
@@ -163,7 +158,6 @@
     #note(top-spacing: 0.4pt, size: 5.4pt)[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
   ]
 
-  #v(1.0pt)
 
   #card("Rules")[
     #text(5.5pt)[Persistent instructions, style constraints, and behavioral policies loaded automatically across sessions.]
@@ -175,7 +169,6 @@
     #note(top-spacing: 0.4pt)[*Precedence*: Subdirectory $succ$ Workspace (`.agents/rules/`, `GEMINI.md`) $succ$ Global `~/.gemini/config/rules/` • Deduplicated.]
   ]
 
-  #v(1.0pt)
 
   #card("Skills")[
     #text(5.5pt)[On-demand specialized procedural capabilities; auto-discovered or triggered via `/<skill-name>`.]
@@ -203,7 +196,6 @@ Follow style guide...")
     #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/skills/`) $succ$ Declared (`skills.json`) $succ$ Global (`~/.gemini/config/skills/`) $succ$ Built-in Defaults.]
   ]
 
-  #v(1.0pt)
 
   #card("Custom Agents")[
     #text(5.5pt)[Specialized subagents tailored for domain workflows, distinct system prompts, and tool permissions.]
@@ -218,7 +210,6 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/agents/`) $succ$ Global (`~/.gemini/config/agents/`).]
   ]
 
-  #v(1.0pt)
 
   #card("Hooks")[
     #text(5.5pt)[Deterministic lifecycle event triggers to intercept tool executions, inject context, or enforce quality gates.]
@@ -236,7 +227,6 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
     #note(top-spacing: 0.4pt)[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`).]
   ]
 
-  #v(1.0pt)
 
   #card("MCP (Model Context Protocol)")[
     #text(5.5pt)[Connects external tool servers, live resources, and prompt schemas via JSON-RPC.]
@@ -246,7 +236,6 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
   ]
 ]
 
-#v(1.0pt)
 
 #card("Workflow Artifacts", inset: (x: 2.8pt, top: 2.0pt, bottom: 2.0pt))[
   #ref-table(

@@ -28,7 +28,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Keybindings")[
     #ref-table(
@@ -49,7 +48,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Sandbox & Approval Policies")[
     #ref-table(
@@ -80,7 +78,6 @@
     )
   ]
 
-  #v(4.0pt)
 
   #card("Customization Discovery Paths & Precedence")[
     #ref-table(
@@ -99,7 +96,6 @@
     #note(top-spacing: 1.8pt, size: 6.4pt)[*Ceiling*: `requirements.toml` (MDM/admin) $succ$ *Defaults*: CLI `-c` $succ$ Project $succ$ Profile $succ$ User $succ$ System.]
   ]
 
-  #v(4.0pt)
 
   #card([Instructions (`AGENTS.md`)])[
     #text(6.8pt)[Repo instructions & review guardrails loaded Git root to CWD (`AGENTS.override.md` overrides):]
@@ -111,7 +107,6 @@
 - Follow PEP 8 standards; enforce explicit type annotations.", size: 6.1pt)
   ]
 
-  #v(4.0pt)
 
   #card([Skills (`$skill` & `SKILL.md`)])[
     #text(6.8pt)[Progressive-disclosure workflows in `.agents/skills/<name>/SKILL.md` (trigger via `$name`):]
@@ -123,7 +118,6 @@ description: Systematic PR diff analysis and lint inspection workflow
 # Instructions ...", size: 6.1pt)
   ]
 
-  #v(4.0pt)
 
   #card([Hooks (`hooks.json` / `[hooks]`)])[
     #ref-table(
@@ -140,7 +134,6 @@ description: Systematic PR diff analysis and lint inspection workflow
   ]
 ]
 
-#v(4.0pt)
 
 #card("Configuration & Workspace Architecture", inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
   #ref-table(

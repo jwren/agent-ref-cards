@@ -18,6 +18,8 @@
 
 // Minimum font floor state (enforces 6.0pt legibility floor on handout cards; 0pt on dense master catalogs)
 #let min-font-floor = state("ref-doc-min-font-floor", 6.0pt)
+// Inter-card vertical gap state (applied as weak above/below spacing on #card blocks)
+#let card-gap-state = state("ref-doc-card-gap", 6.0pt)
 
 // Keyboard shortcut pill (clamped to min-font-floor so relative em sizing never drops below 6.0pt on handouts)
 #let kbd(k, size: auto) = context {
@@ -131,8 +133,10 @@
   border-color: default-border-color,
   inset: default-card-inset,
   dense: false,
+  above: auto,
+  below: auto,
   ..args
-) = {
+) = context {
   let pos = args.pos()
   let named = args.named()
 
@@ -153,15 +157,21 @@
   let resolved-title-size = if "title-size" in named { named.at("title-size") } else if is-dense { 6.0pt } else { title-size }
   let resolved-title-spacing = if "title-spacing" in named { named.at("title-spacing") } else if is-dense { 0.3pt } else { title-spacing }
 
+  let gap = card-gap-state.get()
+  let resolved-above = if above == auto { gap } else { above }
+  let resolved-below = if below == auto { gap } else { below }
+  let floor = min-font-floor.get()
+
   block(
+    above: resolved-above,
+    below: resolved-below,
     stroke: border-color,
     inset: resolved-inset,
     radius: 2pt,
     width: 100%,
     if resolved-title != none {
-      context {
-        let floor = min-font-floor.get()
-        let eff-title = calc.max(resolved-title-size.to-absolute(), floor)
+      let eff-title = calc.max(resolved-title-size.to-absolute(), floor)
+      {
         show raw: set text(size: calc.max(eff-title * 0.92, floor))
         text(eff-title, weight: "bold", fill: brand-color)[#resolved-title]
       } + v(resolved-title-spacing) + body
@@ -254,6 +264,7 @@
   header-spacing: 0.6pt,
   leading: 0.35em,
   spacing: 0.28em,
+  card-gap: 6.0pt,
   brand-color: default-brand-color,
   body
 ) = {
@@ -269,6 +280,7 @@
   let eff-subtitle-size = calc.max(subtitle-size, resolved-floor)
 
   min-font-floor.update(resolved-floor)
+  card-gap-state.update(card-gap)
   set document(
     title: title,
     author: author,
@@ -312,6 +324,7 @@
   margin: (x: 0.65cm, top: 0.65cm, bottom: 1.05cm),
   leading: 0.35em,
   spacing: 0.28em,
+  card-gap: 6.0pt,
   min-font-size: 6.0pt,
   ..args,
 ) = ref-doc(
@@ -323,6 +336,7 @@
   margin: margin,
   leading: leading,
   spacing: spacing,
+  card-gap: card-gap,
   min-font-size: min-font-size,
   ..args,
 )
@@ -338,6 +352,7 @@
   margin: (x: 0.42cm, top: 0.35cm, bottom: 0.95cm),
   leading: 0.28em,
   spacing: 0.28em,
+  card-gap: 3.25pt,
   min-font-size: none,
   ..args,
 ) = ref-doc(
@@ -349,6 +364,7 @@
   margin: margin,
   leading: leading,
   spacing: spacing,
+  card-gap: card-gap,
   min-font-size: min-font-size,
   ..args,
 )
