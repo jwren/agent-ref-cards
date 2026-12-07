@@ -3,17 +3,7 @@
 
 #import "../template.typ": *
 
-#show: ref-doc.with(
-  title: "Claude Code Reference Card",
-  font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
-  font-size: 7.0pt,
-  raw-size: 6.4pt,
-  title-size: 13.0pt,
-  subtitle-size: 7.2pt,
-  margin: (x: 0.65cm, top: 0.65cm, bottom: 1.05cm),
-  leading: 0.35em,
-  spacing: 0.28em,
-)
+#show: handout-doc.with(title: "Claude Code Reference Card")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Slash Commands")[

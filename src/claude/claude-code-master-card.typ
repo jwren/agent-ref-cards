@@ -3,15 +3,7 @@
 
 #import "../template.typ": *
 
-#show: ref-doc.with(
-  title: "Anthropic Claude Code Reference Card",
-  font-size: 5.15pt,
-  title-size: 9.2pt,
-  subtitle-size: 4.9pt,
-  header-spacing: 0.8pt,
-  margin: (x: 0.42cm, top: 0.35cm, bottom: 0.95cm),
-  leading: 0.28em,
-)
+#show: master-doc.with(title: "Anthropic Claude Code Reference Card")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
   #dense-card("Slash Commands")[

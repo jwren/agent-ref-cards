@@ -3,14 +3,10 @@
 
 #import "../template.typ": *
 
-#show: ref-doc.with(
+#show: handout-doc.with(
   title: "Jujutsu (jj) Reference Card",
-  font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
   font-size: 6.7pt,
   raw-size: 6.1pt,
-  title-size: 13.0pt,
-  subtitle-size: 7.2pt,
-  margin: (x: 0.65cm, top: 0.65cm, bottom: 1.05cm),
   leading: 0.33em,
   spacing: 0.25em,
 )

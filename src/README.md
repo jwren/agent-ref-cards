@@ -10,7 +10,8 @@ Root source directory containing all Typst reference card definitions and the co
 
 ## Interface
 - [`template.typ`](./template.typ): Shared Typst template library exporting core layout and styling primitives:
-  - `ref-doc(title, subtitle, author, copyright, license, license-url, project-url, paper, margin, footer-descent, footer-size, font-family, font-size, ...)`: Document wrapper enforcing page geometry, PDF document metadata, print-safe MIT/repository footer, base typography, and running headers.
+  - `handout-doc(title, ...)` / `master-doc(title, ...)`: Preset wrappers over `ref-doc` encapsulating standard 1-page desk handout typography (`Inter`, `7.0pt`, `0.65cm` margins, `6.0pt` floor) and dense master catalog typography (`Roboto`, `5.15pt`, unconstrained).
+  - `ref-doc(title, subtitle, author, copyright, license, license-url, project-url, paper, margin, footer-descent, footer-size, font-family, font-size, ...)`: Underlying document wrapper enforcing page geometry, PDF document metadata (defaulting `subtitle` to `/VERSION`), print-safe MIT/repository footer, base typography, and running headers.
   - `card(title, ...)` / `#card("Title")[body]`: Standard bordered card container accepting positional or named titles with ergonomic defaults.
   - `two-col(left, right, columns, gutter)`: Clean 2-column layout helper replacing raw nested `#grid` calls.
   - `ref-table(columns, headers, inset, align, zebra, condensed, ...)`: Styled data grid for commands and shortcuts with auto-bold string headers and optional zebra striping.

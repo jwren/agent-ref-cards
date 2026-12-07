@@ -300,3 +300,55 @@
   v(header-spacing)
   body
 }
+
+// Preset: 1-Page Printable Desk Handout Card
+// Bakes in Inter typography, printer-safe 0.65cm margins, and a hard 6.0pt legibility floor.
+#let handout-doc(
+  font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
+  font-size: 7.0pt,
+  raw-size: 6.4pt,
+  title-size: 13.0pt,
+  subtitle-size: 7.2pt,
+  margin: (x: 0.65cm, top: 0.65cm, bottom: 1.05cm),
+  leading: 0.35em,
+  spacing: 0.28em,
+  min-font-size: 6.0pt,
+  ..args,
+) = ref-doc(
+  font-family: font-family,
+  font-size: font-size,
+  raw-size: raw-size,
+  title-size: title-size,
+  subtitle-size: subtitle-size,
+  margin: margin,
+  leading: leading,
+  spacing: spacing,
+  min-font-size: min-font-size,
+  ..args,
+)
+
+// Preset: Dense Comprehensive Master Catalog Card
+// Unconstrained by 1-page / 6.0pt handout floors (min-font-size: none).
+#let master-doc(
+  font-family: ("Roboto", "Helvetica Neue", "Arial"),
+  font-size: 5.15pt,
+  title-size: 9.2pt,
+  subtitle-size: 4.9pt,
+  header-spacing: 0.8pt,
+  margin: (x: 0.42cm, top: 0.35cm, bottom: 0.95cm),
+  leading: 0.28em,
+  spacing: 0.28em,
+  min-font-size: none,
+  ..args,
+) = ref-doc(
+  font-family: font-family,
+  font-size: font-size,
+  title-size: title-size,
+  subtitle-size: subtitle-size,
+  header-spacing: header-spacing,
+  margin: margin,
+  leading: leading,
+  spacing: spacing,
+  min-font-size: min-font-size,
+  ..args,
+)

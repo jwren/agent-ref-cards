@@ -3,13 +3,7 @@
 
 #import "../template.typ": *
 
-#show: ref-doc.with(
-  title: "Google Antigravity Reference Card",
-  font-size: 6.2pt,
-  margin: (x: 0.38cm, top: 0.26cm, bottom: 0.95cm),
-  leading: 0.32em,
-  spacing: 0.28em,
-)
+#show: master-doc.with(title: "Google Antigravity Reference Card")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
   #card("Slash Commands")[

@@ -3,14 +3,10 @@
 
 #import "../template.typ": *
 
-#show: ref-doc.with(
+#show: handout-doc.with(
   title: "Elephant-Goldfish Model (EGM) Reference Card",
-  font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
   font-size: 7.4pt,
   raw-size: 6.6pt,
-  title-size: 13.0pt,
-  subtitle-size: 7.2pt,
-  margin: (x: 0.65cm, top: 0.65cm, bottom: 1.05cm),
   leading: 0.36em,
   spacing: 0.30em,
 )
