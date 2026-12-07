@@ -11,23 +11,55 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
 
 <table>
   <tr>
-    <td align="center" width="50%">
+    <td align="center" width="33%">
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf">
-        <img src="assets/previews/agy-ide-card.png" alt="Antigravity IDE Reference Card" width="380" />
+        <img src="assets/previews/agy-ide-card.png" alt="Antigravity IDE Reference Card" width="260" />
       </a>
       <br />
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf"><strong>Antigravity</strong></a>
       <br />
       <sub>1-page handout &middot; <a href="src/agy/agy-ide-card.typ">Source</a></sub>
     </td>
-    <td align="center" width="50%">
+    <td align="center" width="33%">
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/claude-code-card.pdf">
-        <img src="assets/previews/claude-code-card.png" alt="Claude Code Reference Card" width="380" />
+        <img src="assets/previews/claude-code-card.png" alt="Claude Code Reference Card" width="260" />
       </a>
       <br />
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/claude-code-card.pdf"><strong>Claude Code</strong></a>
       <br />
       <sub>1-page handout &middot; <a href="src/claude/claude-code-card.typ">Source</a></sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/codex-card.pdf">
+        <img src="assets/previews/codex-card.png" alt="OpenAI Codex Reference Card" width="260" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/codex-card.pdf"><strong>OpenAI Codex</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/codex/codex-card.typ">Source</a></sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/jj-card.pdf">
+        <img src="assets/previews/jj-card.png" alt="Jujutsu (jj) Reference Card" width="260" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/jj-card.pdf"><strong>Jujutsu (<code>jj</code>)</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/jj/jj-card.typ">Source</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/egm-card.pdf">
+        <img src="assets/previews/egm-card.png" alt="Elephant-Goldfish Model (EGM) Reference Card" width="260" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/egm-card.pdf"><strong>Elephant-Goldfish Model (EGM)</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/egm/egm-card.typ">Source</a></sub>
     </td>
   </tr>
 </table>
@@ -37,7 +69,7 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
 ## System Overview
 Modern, automated Markdown-to-PDF and Typst typesetting pipeline for AI Agent Reference Cards.
 
-This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools (Google Antigravity, Anthropic Claude Code, OpenAI Codex).
+This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools and workflows (Google Antigravity, Anthropic Claude Code, OpenAI Codex, Jujutsu `jj`, and the Elephant-Goldfish Model).
 
 ## Subdirectories & System Boundaries
 - [`src`](./src/README.md): Central source tree containing card source documents and the shared layout template library (`template.typ`).
@@ -54,7 +86,7 @@ This repository publishes high-density, print-ready quick reference handout card
 - **Two-Tier Card Architecture**:
   - **Quick Reference Handout Cards (`*-card.typ`)**: Must strictly comply with the 1-page layout budget (1 page only), physical print-safe margins ($\ge 0.25\text{ in} / 0.60\text{ cm}$), and typography usability floor ($\ge 6.0\text{ pt}$).
   - **Master Catalog Cards (`*-master-card.typ`)**: Comprehensive, living knowledge bases unconstrained by single-page limits; newly released commands, flags, workflows, settings, or permissions must be cataloged here first.
-- **Verification Integrity**: Any change to handout cards must pass `make verify` (renders at 150 PPI and asserts exact 1-page output count).
+- **Verification Integrity**: Any change to handout cards must pass `make verify` (asserts 1-page output count, $\ge 6.0\text{ pt}$ font floor, and $\ge 18\text{ pt}$ 4-edge printer margin clearance).
 - **Font Dependency**: Compilation must reference the repository fonts root (`--font-path assets/fonts`).
 
 ## Global Side Effects
@@ -62,7 +94,8 @@ This repository publishes high-density, print-ready quick reference handout card
 - No external network calls, database connections, or background daemon processes.
 
 ## System Verification
-- Run: `make verify` (Validates 1-page constraint across all handout cards)
+- Run: `make verify` (Validates 1-page, $\ge 6.0\text{ pt}$ font floor, and $\ge 18\text{ pt}$ 4-edge printer margins across all handout cards)
+- Run: `make audit` (Verbose per-card typography and 4-edge printer margin breakdown)
 - Run: `make all` (Compiles all quick reference and master catalog cards into `pdfs/`)
 
 ---
@@ -117,7 +150,8 @@ pandoc --version
 │   └── jj-card.pdf
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
 ├── LICENSE         # MIT Open Source License
-├── Makefile        # Automated build and verification workflows
+├── Makefile        # Data-driven build, preview, and verification workflows
+├── VERSION         # Single source of truth for card calendar version (vYYYY.MM.DD)
 └── README.md
 ```
 
@@ -139,8 +173,9 @@ make claude              # Compile both Claude Code cards (quick & master)
 make codex               # Compile both Codex cards (quick & master)
 make egm                 # Compile Elephant-Goldfish Model 1-page handout card
 make jj                  # Compile Jujutsu (jj) 1-page handout card
-make verify              # Verify 1-page constraints on all handout cards
-make previews            # Regenerate 100 PPI README preview PNGs in assets/previews/
+make verify              # Verify 1-page, >=6.0pt font floor, and 4-edge printer margins
+make audit               # Run verbose font & 4-edge margin audit across all 1-pagers
+make previews            # Regenerate 100 PPI README preview PNGs for all 5 handouts
 make clean               # Clean output PDFs
 ```
 
@@ -232,7 +267,6 @@ done
   * Mathematica
   * Go (lang)
   * Rust
-  * EGM
   * Flutter
   * React Native
   * Flutter compared to React Native

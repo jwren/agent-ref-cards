@@ -7,128 +7,94 @@ TYPST := typst
 PYTHON ?= $(shell command -v python3.14 || command -v python3)
 AUDIT_SCRIPT := .agents/skills/usability-of-cards/scripts/audit_card_fonts.py
 
-AGY_SRC := $(SRC_DIR)/agy/agy-ide-card.typ
-AGY_MASTER_SRC := $(SRC_DIR)/agy/agy-master-card.typ
-CLAUDE_SRC := $(SRC_DIR)/claude/claude-code-card.typ
-CLAUDE_MASTER_SRC := $(SRC_DIR)/claude/claude-code-master-card.typ
-CODEX_SRC := $(SRC_DIR)/codex/codex-card.typ
-CODEX_MASTER_SRC := $(SRC_DIR)/codex/codex-master-card.typ
-EGM_SRC := $(SRC_DIR)/egm/egm-card.typ
-JJ_SRC := $(SRC_DIR)/jj/jj-card.typ
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
 VERSION_FILE := VERSION
 COMMON_DEPS := $(TEMPLATE_SRC) $(VERSION_FILE)
 
-PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf \
-        $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/claude-code-master-card.pdf \
-        $(OUT_DIR)/codex-card.pdf $(OUT_DIR)/codex-master-card.pdf \
-        $(OUT_DIR)/egm-card.pdf \
-        $(OUT_DIR)/jj-card.pdf
+# Single source of truth: <alias>:<path-under-src>
+HANDOUT_SPECS := \
+	agy:agy/agy-ide-card.typ \
+	claude:claude/claude-code-card.typ \
+	codex:codex/codex-card.typ \
+	egm:egm/egm-card.typ \
+	jj:jj/jj-card.typ
 
-.PHONY: all clean verify audit previews agy agy-quick agy-ide agy-master \
+MASTER_SPECS := \
+	agy-master:agy/agy-master-card.typ \
+	claude-master:claude/claude-code-master-card.typ \
+	codex-master:codex/codex-master-card.typ
+
+ALL_SPECS := $(HANDOUT_SPECS) $(MASTER_SPECS)
+
+# Derived path helpers (GNU Make 3.81+ compatible)
+_spec_alias = $(word 1,$(subst :, ,$(1)))
+_spec_rel   = $(word 2,$(subst :, ,$(1)))
+_spec_src   = $(SRC_DIR)/$(call _spec_rel,$(1))
+_spec_stem  = $(basename $(notdir $(call _spec_rel,$(1))))
+_spec_pdf   = $(OUT_DIR)/$(call _spec_stem,$(1)).pdf
+_spec_png   = $(PREVIEWS_DIR)/$(call _spec_stem,$(1)).png
+
+ONE_PAGE_CARDS   := $(foreach s,$(HANDOUT_SPECS),$(call _spec_src,$(s)))
+ONE_PAGE_PDFS    := $(foreach s,$(HANDOUT_SPECS),$(call _spec_pdf,$(s)))
+HANDOUT_PREVIEWS := $(foreach s,$(HANDOUT_SPECS),$(call _spec_png,$(s)))
+PDFS             := $(foreach s,$(ALL_SPECS),$(call _spec_pdf,$(s)))
+
+.PHONY: all clean verify audit previews help \
+        agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
         egm egm-quick \
         jj jj-quick \
-        watch-agy watch-agy-ide watch-agy-master \
-        watch-claude watch-claude-master \
-        watch-codex watch-codex-master \
-        watch-egm watch-jj help
+        watch-agy-ide
 
 all: $(PDFS)
 
-$(OUT_DIR)/agy-ide-card.pdf: $(AGY_SRC) $(COMMON_DEPS)
+# Generate PDF compile + watch-<alias> rules for every card in ALL_SPECS
+define CARD_RULES
+$(OUT_DIR)/$(3).pdf: $(SRC_DIR)/$(2) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) $$< $$@
+	@echo "✓ Compiled: $$@"
 
-$(OUT_DIR)/agy-master-card.pdf: $(AGY_MASTER_SRC) $(COMMON_DEPS)
-	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
+.PHONY: watch-$(1)
+watch-$(1):
+	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(SRC_DIR)/$(2) $(OUT_DIR)/$(3).pdf
+endef
 
-$(OUT_DIR)/claude-code-card.pdf: $(CLAUDE_SRC) $(COMMON_DEPS)
-	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
+# Generate <alias>-quick targets for each handout card
+define HANDOUT_ALIAS_RULES
+$(1)-quick: $(OUT_DIR)/$(2).pdf
+endef
 
-$(OUT_DIR)/claude-code-master-card.pdf: $(CLAUDE_MASTER_SRC) $(COMMON_DEPS)
-	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
+# Generate <alias> targets for each master card
+define MASTER_ALIAS_RULES
+$(1): $(OUT_DIR)/$(2).pdf
+endef
 
-$(OUT_DIR)/codex-card.pdf: $(CODEX_SRC) $(COMMON_DEPS)
-	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
+# Generate incremental 100-PPI README preview PNG rules for each handout
+define PREVIEW_RULES
+$(PREVIEWS_DIR)/$(2).png: $(SRC_DIR)/$(1) $(COMMON_DEPS)
+	@mkdir -p $(PREVIEWS_DIR)
+	$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi $(PREVIEW_PPI) $$< $$@
+	@echo "✓ Preview: $$@"
+endef
 
-$(OUT_DIR)/codex-master-card.pdf: $(CODEX_MASTER_SRC) $(COMMON_DEPS)
-	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
+$(foreach s,$(ALL_SPECS),$(eval $(call CARD_RULES,$(call _spec_alias,$(s)),$(call _spec_rel,$(s)),$(call _spec_stem,$(s)))))
+$(foreach s,$(HANDOUT_SPECS),$(eval $(call HANDOUT_ALIAS_RULES,$(call _spec_alias,$(s)),$(call _spec_stem,$(s)))))
+$(foreach s,$(MASTER_SPECS),$(eval $(call MASTER_ALIAS_RULES,$(call _spec_alias,$(s)),$(call _spec_stem,$(s)))))
+$(foreach s,$(HANDOUT_SPECS),$(eval $(call PREVIEW_RULES,$(call _spec_rel,$(s)),$(call _spec_stem,$(s)))))
 
-$(OUT_DIR)/egm-card.pdf: $(EGM_SRC) $(COMMON_DEPS)
-	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
-
-$(OUT_DIR)/jj-card.pdf: $(JJ_SRC) $(COMMON_DEPS)
-	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $< $@
-	@echo "✓ Compiled: $@"
-
-# Group compilation targets
-agy: $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/agy-master-card.pdf
-agy-quick: $(OUT_DIR)/agy-ide-card.pdf
-agy-ide: $(OUT_DIR)/agy-ide-card.pdf
-agy-master: $(OUT_DIR)/agy-master-card.pdf
-
-claude: $(OUT_DIR)/claude-code-card.pdf $(OUT_DIR)/claude-code-master-card.pdf
-claude-quick: $(OUT_DIR)/claude-code-card.pdf
-claude-master: $(OUT_DIR)/claude-code-master-card.pdf
-
-codex: $(OUT_DIR)/codex-card.pdf $(OUT_DIR)/codex-master-card.pdf
-codex-quick: $(OUT_DIR)/codex-card.pdf
-codex-master: $(OUT_DIR)/codex-master-card.pdf
-
-egm: $(OUT_DIR)/egm-card.pdf
-egm-quick: $(OUT_DIR)/egm-card.pdf
-
-jj: $(OUT_DIR)/jj-card.pdf
-jj-quick: $(OUT_DIR)/jj-card.pdf
-
-# Watch targets
-watch-agy:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_SRC) $(OUT_DIR)/agy-ide-card.pdf
-
+# Group & convenience aliases (backwards-compatible)
+agy: agy-quick agy-master
+agy-ide: agy-quick
 watch-agy-ide: watch-agy
 
-watch-agy-master:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(AGY_MASTER_SRC) $(OUT_DIR)/agy-master-card.pdf
-
-watch-claude:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CLAUDE_SRC) $(OUT_DIR)/claude-code-card.pdf
-
-watch-claude-master:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CLAUDE_MASTER_SRC) $(OUT_DIR)/claude-code-master-card.pdf
-
-watch-codex:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CODEX_SRC) $(OUT_DIR)/codex-card.pdf
-
-watch-codex-master:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(CODEX_MASTER_SRC) $(OUT_DIR)/codex-master-card.pdf
-
-watch-egm:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(EGM_SRC) $(OUT_DIR)/egm-card.pdf
-
-watch-jj:
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(JJ_SRC) $(OUT_DIR)/jj-card.pdf
+claude: claude-quick claude-master
+codex: codex-quick codex-master
+egm: egm-quick
+jj: jj-quick
 
 # Verification targets (validates 1-page, >=6.0pt font floor, and >=18pt 4-edge printer margins)
-ONE_PAGE_CARDS := $(AGY_SRC) $(CLAUDE_SRC) $(CODEX_SRC) $(EGM_SRC) $(JJ_SRC)
-ONE_PAGE_PDFS := $(OUT_DIR)/agy-ide-card.pdf $(OUT_DIR)/claude-code-card.pdf \
-                 $(OUT_DIR)/codex-card.pdf $(OUT_DIR)/egm-card.pdf $(OUT_DIR)/jj-card.pdf
-
 verify: all
 	@echo "Verifying 1-page constraints on handout cards..."
 	@for src in $(ONE_PAGE_CARDS); do \
@@ -150,11 +116,8 @@ verify: all
 audit: all
 	@$(PYTHON) $(AUDIT_SCRIPT) $(ONE_PAGE_PDFS)
 
-previews:
-	@mkdir -p $(PREVIEWS_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi $(PREVIEW_PPI) $(AGY_SRC) $(PREVIEWS_DIR)/agy-ide-card.png
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi $(PREVIEW_PPI) $(CLAUDE_SRC) $(PREVIEWS_DIR)/claude-code-card.png
-	@echo "✓ Updated README previews in $(PREVIEWS_DIR)/"
+previews: $(HANDOUT_PREVIEWS)
+	@echo "✓ All README previews up to date in $(PREVIEWS_DIR)/"
 
 clean:
 	rm -f $(OUT_DIR)/*.pdf $(OUT_DIR)/*.png
@@ -165,7 +128,7 @@ help:
 	@echo "  make all                 - Compile all reference cards to pdfs/"
 	@echo "  make verify              - Verify 1-page, >=6.0pt font floor, and 4-edge printer margins"
 	@echo "  make audit               - Run verbose font & 4-edge margin audit across all 1-pagers"
-	@echo "  make previews            - Regenerate 100 PPI README preview PNGs in assets/previews/"
+	@echo "  make previews            - Regenerate 100 PPI README preview PNGs for all 5 handouts"
 	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
 	@echo "  make agy-quick           - Compile Antigravity IDE 1-page handout card"
 	@echo "  make agy-ide             - Compile Antigravity IDE 1-page handout card"
@@ -188,5 +151,5 @@ help:
 	@echo "  make watch-codex         - Live watch Codex handout card"
 	@echo "  make watch-codex-master  - Live watch Codex master card"
 	@echo "  make watch-egm           - Live watch Elephant-Goldfish Model handout card"
-	@echo "  make watch-jj            - Live watch Jujutsu (jj) handout card"
+	@echo "  make watch-jj            - Live watch Jujutsu handout card"
 	@echo "  make clean               - Remove generated outputs in pdfs/"
