@@ -13,7 +13,7 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
   <tr>
     <td align="center" width="50%">
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf">
-        <img src="assets/previews/agy-ide-card.png" alt="Antigravity IDE Reference Card" width="380" />
+        <img src="assets/previews/agy-ide-card.png" alt="Antigravity Reference Card" width="380" />
       </a>
       <br />
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/agy-ide-card.pdf"><strong>Antigravity</strong></a>
@@ -28,6 +28,26 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
       <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/claude-code-card.pdf"><strong>Claude Code</strong></a>
       <br />
       <sub>1-page handout &middot; <a href="src/claude/claude-code-card.typ">Source</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/codex-card.pdf">
+        <img src="assets/previews/codex-card.png" alt="OpenAI Codex Reference Card" width="380" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/codex-card.pdf"><strong>OpenAI Codex</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/codex/codex-card.typ">Source</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/grok-build-card.pdf">
+        <img src="assets/previews/grok-build-card.png" alt="Grok Build Reference Card" width="380" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/grok-build-card.pdf"><strong>Grok Build</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/grok-build/grok-build-card.typ">Source</a></sub>
     </td>
   </tr>
 </table>
