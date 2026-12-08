@@ -4,7 +4,7 @@
 // template.typ — Reusable layout and styling template for Reference Cards / Quick References
 // Complies with Typst best practices: clean separation of layout/styling from content.
 
-#let default-version = read("/VERSION").trim()
+#let default-version = sys.inputs.at("version", default: read("/VERSION").trim())
 #let tool-versions = toml("/tool-versions.toml")
 #let default-author = "Jaime Wren"
 #let default-copyright = "Copyright (c) 2026 Jaime Wren"
