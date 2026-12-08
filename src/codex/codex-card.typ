@@ -8,7 +8,7 @@
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Slash Commands")[
     #ref-table(
-      columns: (1.06fr, 0.32fr, 3.12fr),
+      columns: (1.02fr, 0.44fr, 3.04fr),
       headers: ("Command", "Scope", "Workflow & Action"),
       [`/init`], tag-all, [Scaffold starter `AGENTS.md` in current repo.],
       [`/compact`], tag-all, [Summarize history to free context tokens.],

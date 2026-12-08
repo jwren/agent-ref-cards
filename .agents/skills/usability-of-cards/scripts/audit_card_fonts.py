@@ -16,9 +16,12 @@ Verifies:
    printer unprintable hardware gripper margins on all four edges (Top, Bottom,
    Left, Right; Brother/HP/Canon minimum: 0.25 in / 18.0 pt).
 3. Page Count: Confirms each 1-page handout strictly fits on exactly 1 page.
+4. Text Overlap / Collision Detection: Detects horizontal text-run bounding-box
+   collisions on the same line (e.g. narrow table column headers spilling into
+   adjacent columns).
 
 Usage:
-    python3 audit_card_fonts.py <pdf_path> [<pdf_path> ...] [--floor FLOAT] [--min-margin FLOAT]
+    python3 audit_card_fonts.py <pdf_path> [<pdf_path> ...] [--floor FLOAT] [--min-margin FLOAT] [--max-overlap FLOAT]
 """
 
 import argparse
@@ -512,6 +515,7 @@ def audit_pdf(
     floor: float = 6.0,
     min_margin: float = 18.0,
     max_pages: int = 1,
+    max_overlap: float = 0.4,
     quiet: bool = False,
 ) -> bool:
     with open(pdf_path, "rb") as fh:
@@ -534,6 +538,8 @@ def audit_pdf(
     results: List[Tuple[str, float, str]] = []
     # (sample, top_dist, bottom_dist, left_dist, right_dist, page_num)
     margin_records: List[Tuple[str, float, float, float, float, int]] = []
+    # (page_num, text, x_left, y_bottom, x_right, y_top)
+    text_boxes: List[Tuple[int, str, float, float, float, float]] = []
 
     identity = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 
@@ -659,13 +665,16 @@ def audit_pdf(
                         # Account for true CapHeight above baseline and Descent below baseline
                         cap_pt = ((cur_font.cap_height if cur_font else 720.0) / 1000.0) * eff_pt
                         des_pt = (abs(cur_font.descent if cur_font else -220.0) / 1000.0) * eff_pt
-                        top_dist = py1 - (max(y0, y1) + cap_pt)
-                        bottom_dist = (min(y0, y1) - des_pt) - py0
+                        y_top = max(y0, y1) + cap_pt
+                        y_bottom = min(y0, y1) - des_pt
+                        top_dist = py1 - y_top
+                        bottom_dist = y_bottom - py0
                         left_dist = x_left - px0
                         right_dist = px1 - x_right
                         margin_records.append(
                             (run_text[:32], top_dist, bottom_dist, left_dist, right_dist, page_idx + 1)
                         )
+                        text_boxes.append((page_idx + 1, run_text[:32], x_left, y_bottom, x_right, y_top))
 
                 operands.clear()
 
@@ -717,7 +726,32 @@ def audit_pdf(
         if not quiet:
             print("⚠️  No text runs detected in PDF.")
 
-    passed = not (has_font_violations or has_page_violation or has_margin_violations)
+    # --- 3. Text Overlap / Collision Detection ---
+    overlaps: List[Tuple[int, float, str, str]] = []
+    for i in range(len(text_boxes)):
+        p1, t1, x1a, y1a, x1b, y1b = text_boxes[i]
+        h1 = y1b - y1a
+        for j in range(i + 1, len(text_boxes)):
+            p2, t2, x2a, y2a, x2b, y2b = text_boxes[j]
+            if p1 != p2:
+                continue
+            oy = min(y1b, y2b) - max(y1a, y2a)
+            if oy <= 0.35 * min(h1, y2b - y2a):
+                continue
+            ox = min(x1b, x2b) - max(x1a, x2a)
+            if ox > max_overlap:
+                overlaps.append((p1, ox, t1, t2))
+
+    has_overlap_violations = len(overlaps) > 0
+    if not quiet:
+        print(f"\n--- 3. Text Overlap / Collision Detection (tolerance: {max_overlap:.1f} pt) ---")
+        if overlaps:
+            for page_num, ox, t1, t2 in overlaps:
+                print(f"⚠️  OVERLAP (p.{page_num}, {ox:.2f} pt): {t1!r} collides with {t2!r}")
+        else:
+            print("✅ OK — Zero horizontal text collisions detected.")
+
+    passed = not (has_font_violations or has_page_violation or has_margin_violations or has_overlap_violations)
 
     if quiet:
         min_pt = min((pt for _, pt, _ in results), default=0.0)
@@ -729,7 +763,8 @@ def audit_pdf(
         status_str = "PASS" if passed else "FAIL"
         print(
             f"{mark} {pdf_path}: {num_pages}p | min font {min_pt:.2f}pt (≥{floor:.1f}) "
-            f"| margins T:{min_t:.1f} B:{min_b:.1f} L:{min_l:.1f} R:{min_r:.1f}pt (≥{min_margin:.1f}) [{status_str}]"
+            f"| margins T:{min_t:.1f} B:{min_b:.1f} L:{min_l:.1f} R:{min_r:.1f}pt (≥{min_margin:.1f}) "
+            f"| overlaps:{len(overlaps)} [{status_str}]"
         )
         if not passed:
             if has_page_violation:
@@ -742,11 +777,14 @@ def audit_pdf(
                     nearest = min(margin_records, key=lambda m: m[idx])
                     if nearest[idx] < min_margin:
                         print(f"   - {label} margin {nearest[idx]:.1f}pt < {min_margin:.1f}pt ({nearest[0]!r})")
+            if has_overlap_violations:
+                for page_num, ox, t1, t2 in overlaps:
+                    print(f"   - Text collision (p.{page_num}, {ox:.2f}pt): {t1!r} <-> {t2!r}")
         return passed
 
     print("-------------------------------------------------------")
     if passed:
-        print("✅ RESULT: PASSED — Complies with font floor, page count, and 4-edge printer margins.")
+        print("✅ RESULT: PASSED — Complies with font floor, page count, 4-edge margins, and zero text overlaps.")
         return True
 
     print("❌ RESULT: FAILED Usability Checks:")
@@ -756,6 +794,8 @@ def audit_pdf(
         print(f"   - Text is within the {min_margin:.1f} pt ({min_margin/72:.2f} in) printer hardware gripper/clipping zone.")
     if has_page_violation:
         print(f"   - Document spans {num_pages} pages (expected <= {max_pages}).")
+    if has_overlap_violations:
+        print(f"   - Detected {len(overlaps)} horizontal text collision(s) (> {max_overlap:.1f} pt overlap).")
     return False
 
 
@@ -775,6 +815,12 @@ def main() -> None:
         help="Minimum printer margin in points on all 4 edges (default: 18.0 pt / 0.25 in)",
     )
     parser.add_argument("--max-pages", type=int, default=1, help="Maximum allowed pages (default: 1)")
+    parser.add_argument(
+        "--max-overlap",
+        type=float,
+        default=0.4,
+        help="Maximum tolerated horizontal text-run overlap in points (default: 0.4 pt)",
+    )
     parser.add_argument("-q", "--quiet", action="store_true", help="Print compact one-line summary per PDF")
     args = parser.parse_args()
 
@@ -785,6 +831,7 @@ def main() -> None:
             floor=args.floor,
             min_margin=args.min_margin,
             max_pages=args.max_pages,
+            max_overlap=args.max_overlap,
             quiet=args.quiet,
         ):
             all_passed = False

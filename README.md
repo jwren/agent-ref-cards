@@ -53,7 +53,7 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
 ## System Overview
 Modern, automated Markdown-to-PDF and Typst typesetting pipeline for AI Agent Reference Cards.
 
-This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools and workflows (Google Antigravity, Anthropic Claude Code, OpenAI Codex, Jujutsu `jj`, and the Elephant-Goldfish Model).
+This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools and workflows (Google Antigravity, Anthropic Claude Code, OpenAI Codex, Grok Build, Jujutsu `jj`, and the Elephant-Goldfish Model).
 
 ## Subdirectories & System Boundaries
 - [`src`](./src/README.md): Central source tree containing card source documents and the shared layout template library (`template.typ`).
@@ -61,10 +61,11 @@ This repository publishes high-density, print-ready quick reference handout card
   - [`src/claude`](./src/claude/README.md): Anthropic Claude Code reference card definitions (handout and master catalog).
   - [`src/codex`](./src/codex/README.md): OpenAI Codex CLI reference card definitions (handout and master catalog).
   - [`src/egm`](./src/egm/README.md): Elephant-Goldfish Model (EGM) reference card definitions (handout).
+  - [`src/grok-build`](./src/grok-build/README.md): Grok Build (CLI/TUI & Desktop IDE) reference card definitions (handout and master catalog).
   - [`src/jj`](./src/jj/README.md): Jujutsu (jj) distributed version control reference card definitions (handout).
 - `assets/fonts`: Bundled typography assets (Roboto, Roboto Mono, Inter, Open Sans) utilized by the Typst compiler.
 - `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control to keep repository size small).
-- `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `sync-egm-card`, `sync-jj-card`, `typst`, `usability-of-cards`).
+- `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `sync-egm-card`, `sync-grok-build-card`, `sync-jj-card`, `typst`, `usability-of-cards`).
 
 ## Global Invariants
 - **Two-Tier Card Architecture**:
@@ -121,6 +122,9 @@ pandoc --version
 │   │   └── codex-master-card.typ # Codex CLI Master Reference Card (Comprehensive Catalog)
 │   ├── egm/                # Elephant-Goldfish Model (EGM) card sources
 │   │   └── egm-card.typ          # EGM Quick Reference Card (1-Page Handout)
+│   ├── grok-build/         # Grok Build (CLI/TUI & Desktop IDE) card sources
+│   │   ├── grok-build-card.typ        # Grok Build Quick Reference Card (1-Page Handout)
+│   │   └── grok-build-master-card.typ # Grok Build Master Reference Card (Comprehensive Catalog)
 │   └── jj/                 # Jujutsu (jj) card sources
 │       └── jj-card.typ           # Jujutsu Quick Reference Card (1-Page Handout)
 ├── pdfs/           # Generated PDF outputs (not committed to keep repo size small)
@@ -131,6 +135,8 @@ pandoc --version
 │   ├── codex-card.pdf
 │   ├── codex-master-card.pdf
 │   ├── egm-card.pdf
+│   ├── grok-build-card.pdf
+│   ├── grok-build-master-card.pdf
 │   └── jj-card.pdf
 ├── .agents/skills/ # Custom Agent Skills for automated workflows
 ├── LICENSE         # MIT Open Source License
@@ -156,10 +162,11 @@ make agy                 # Compile both Antigravity cards (IDE & master)
 make claude              # Compile both Claude Code cards (quick & master)
 make codex               # Compile both Codex cards (quick & master)
 make egm                 # Compile Elephant-Goldfish Model 1-page handout card
+make grok-build          # Compile both Grok Build cards (quick & master)
 make jj                  # Compile Jujutsu (jj) 1-page handout card
 make verify              # Verify 1-page, >=6.0pt font floor, and 4-edge printer margins
 make audit               # Run verbose font & 4-edge margin audit across all 1-pagers
-make previews            # Regenerate 100 PPI README preview PNGs for all 5 handouts
+make previews            # Regenerate 100 PPI README preview PNGs for all 6 handouts
 make clean               # Clean output PDFs
 ```
 
@@ -184,6 +191,11 @@ make clean               # Clean output PDFs
   ```bash
   typst compile --root . --font-path assets/fonts src/egm/egm-card.typ pdfs/egm-card.pdf
   ```
+* **Grok Build Cards**:
+  ```bash
+  typst compile --root . --font-path assets/fonts src/grok-build/grok-build-card.typ pdfs/grok-build-card.pdf
+  typst compile --root . --font-path assets/fonts src/grok-build/grok-build-master-card.typ pdfs/grok-build-master-card.pdf
+  ```
 * **Jujutsu (jj) Card**:
   ```bash
   typst compile --root . --font-path assets/fonts src/jj/jj-card.typ pdfs/jj-card.pdf
@@ -198,6 +210,7 @@ make watch-agy           # or make watch-agy-master
 make watch-claude        # or make watch-claude-master
 make watch-codex         # or make watch-codex-master
 make watch-egm           # live watch EGM handout card
+make watch-grok-build    # or make watch-grok-build-master
 make watch-jj            # live watch Jujutsu handout card
 ```
 

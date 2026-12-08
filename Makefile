@@ -17,12 +17,14 @@ HANDOUT_SPECS := \
 	claude:claude/claude-code-card.typ \
 	codex:codex/codex-card.typ \
 	egm:egm/egm-card.typ \
+	grok-build:grok-build/grok-build-card.typ \
 	jj:jj/jj-card.typ
 
 MASTER_SPECS := \
 	agy-master:agy/agy-master-card.typ \
 	claude-master:claude/claude-code-master-card.typ \
-	codex-master:codex/codex-master-card.typ
+	codex-master:codex/codex-master-card.typ \
+	grok-build-master:grok-build/grok-build-master-card.typ
 
 ALL_SPECS := $(HANDOUT_SPECS) $(MASTER_SPECS)
 
@@ -44,6 +46,7 @@ PDFS             := $(foreach s,$(ALL_SPECS),$(call _spec_pdf,$(s)))
         claude claude-quick claude-master \
         codex codex-quick codex-master \
         egm egm-quick \
+        grok-build grok-build-quick grok-build-master \
         jj jj-quick \
         watch-agy-ide
 
@@ -92,6 +95,7 @@ watch-agy-ide: watch-agy
 claude: claude-quick claude-master
 codex: codex-quick codex-master
 egm: egm-quick
+grok-build: grok-build-quick grok-build-master
 jj: jj-quick
 
 # Verification targets (validates 1-page, >=6.0pt font floor, and >=18pt 4-edge printer margins)
@@ -128,7 +132,7 @@ help:
 	@echo "  make all                 - Compile all reference cards to pdfs/"
 	@echo "  make verify              - Verify 1-page, >=6.0pt font floor, and 4-edge printer margins"
 	@echo "  make audit               - Run verbose font & 4-edge margin audit across all 1-pagers"
-	@echo "  make previews            - Regenerate 100 PPI README preview PNGs for all 5 handouts"
+	@echo "  make previews            - Regenerate 100 PPI README preview PNGs for all 6 handouts"
 	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
 	@echo "  make agy-quick           - Compile Antigravity IDE 1-page handout card"
 	@echo "  make agy-ide             - Compile Antigravity IDE 1-page handout card"
@@ -141,6 +145,9 @@ help:
 	@echo "  make codex-master        - Compile Codex master catalog card"
 	@echo "  make egm                 - Compile Elephant-Goldfish Model 1-page handout card"
 	@echo "  make egm-quick           - Compile Elephant-Goldfish Model 1-page handout card"
+	@echo "  make grok-build          - Compile both Grok Build cards (quick & master)"
+	@echo "  make grok-build-quick    - Compile Grok Build 1-page handout card"
+	@echo "  make grok-build-master   - Compile Grok Build master catalog card"
 	@echo "  make jj                  - Compile Jujutsu (jj) 1-page handout card"
 	@echo "  make jj-quick            - Compile Jujutsu (jj) 1-page handout card"
 	@echo "  make watch-agy           - Live watch Antigravity IDE handout card"
@@ -151,5 +158,7 @@ help:
 	@echo "  make watch-codex         - Live watch Codex handout card"
 	@echo "  make watch-codex-master  - Live watch Codex master card"
 	@echo "  make watch-egm           - Live watch Elephant-Goldfish Model handout card"
+	@echo "  make watch-grok-build    - Live watch Grok Build handout card"
+	@echo "  make watch-grok-build-master - Live watch Grok Build master card"
 	@echo "  make watch-jj            - Live watch Jujutsu handout card"
 	@echo "  make clean               - Remove generated outputs in pdfs/"
