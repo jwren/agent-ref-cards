@@ -3,7 +3,7 @@
 
 #import "../template.typ": *
 
-#show: handout-doc.with(title: "Antigravity IDE Reference Card")
+#show: handout-doc.with(title: "Antigravity Reference Card")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Slash Commands")[
