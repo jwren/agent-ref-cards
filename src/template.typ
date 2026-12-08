@@ -179,6 +179,8 @@
     stroke: border-color,
     inset: resolved-inset,
     radius: 2pt,
+    clip: true,
+    breakable: false,
     width: 100%,
     if resolved-title != none {
       let eff-title = calc.max(resolved-title-size.to-absolute(), floor)
@@ -376,7 +378,7 @@
       ]
     ],
   )
-  set text(font: font-family, size: font-size)
+  set text(font: font-family, size: font-size, lang: "en")
   set par(justify: false, leading: leading, spacing: spacing)
   show raw: set text(font: raw-font, size: eff-raw-size)
 
