@@ -131,39 +131,18 @@
   text(eff, fill: fill)[#content]
 }
 
-// Section card component — accepts both positional #card("Title")[Body] and named #card(title: "Title")[Body]
+// Section card component — #card("Title")[Body]
 #let card(
-  title: none,
+  title,
+  body,
   title-size: 8.8pt,
   title-spacing: 0.8pt,
   brand-color: default-brand-color,
   border-color: default-border-color,
   inset: default-card-inset,
-  dense: false,
   above: auto,
   below: auto,
-  ..args
 ) = context {
-  let pos = args.pos()
-  let named = args.named()
-
-  let is-dense = if "dense" in named { named.dense } else { dense }
-
-  let resolved-title = if title != none {
-    title
-  } else if "title" in named {
-    named.title
-  } else if pos.len() > 1 {
-    pos.at(0)
-  } else {
-    none
-  }
-
-  let body = if pos.len() > 1 { pos.at(1) } else if pos.len() == 1 { pos.at(0) } else { [] }
-  let resolved-inset = if "inset" in named { named.inset } else if is-dense { 2.6pt } else { inset }
-  let resolved-title-size = if "title-size" in named { named.at("title-size") } else if is-dense { 6.0pt } else { title-size }
-  let resolved-title-spacing = if "title-spacing" in named { named.at("title-spacing") } else if is-dense { 0.3pt } else { title-spacing }
-
   let theme = theme-state.get()
   let gap = theme.card-gap
   let resolved-above = if above == auto { gap } else { above }
@@ -174,17 +153,17 @@
     above: resolved-above,
     below: resolved-below,
     stroke: border-color,
-    inset: resolved-inset,
+    inset: inset,
     radius: 2pt,
     clip: true,
     breakable: false,
     width: 100%,
-    if resolved-title != none {
-      let eff-title = calc.max(resolved-title-size.to-absolute(), floor)
+    if title != none {
+      let eff-title = calc.max(title-size.to-absolute(), floor)
       {
         show raw: set text(size: calc.max(eff-title * 0.92, floor))
-        text(eff-title, weight: "bold", fill: brand-color)[#resolved-title]
-      } + v(resolved-title-spacing) + body
+        text(eff-title, weight: "bold", fill: brand-color)[#title]
+      } + v(title-spacing) + body
     } else {
       body
     }
@@ -192,7 +171,7 @@
 }
 
 // Compact/Dense card for master catalog cards
-#let dense-card(..args) = card(dense: true, ..args)
+#let dense-card = card.with(inset: 2.6pt, title-size: 6.0pt, title-spacing: 0.3pt)
 
 // Code snippet card with lead-in caption and monospace codeblock
 #let snippet-card(
