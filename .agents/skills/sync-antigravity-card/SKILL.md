@@ -45,7 +45,7 @@ Cross-check both built-in skills and official live Markdown doc mirrors:
 Cross-reference `antigravity-guide`, `agy-customizations`, and `changelog.md` to verify:
 
 * **Slash Commands & Scopes**:
-  * **All Surfaces (`all`)**: `/goal`, `/plan`, `/compact`, `/schedule`, `/browser`, `/grill-me`, `/teamwork`, `/learn`, `/boost`, `/plugin` (confirm retired commands like `/owl` are absent).
+  * **All Surfaces (`all`)**: `/goal`, `/plan`, `/compact`, `/schedule`, `/automation`, `/browser`, `/grill-me`, `/teamwork`, `/swarm`, `/run-workflow`, `/learn`, `/boost`, `/plugin` (confirm retired commands like `/owl` are absent).
   * **CLI TUI Specific (`cli`)**: `/add-dir`, `/agents`, `/artifact`, `/btw`, `/clear` (`/new`), `/config` (`/settings`), `/context`, `/copy`, `/credits` (`/usage`, `/quota`), `/diff`, `/exit` (`/quit`), `/fast`, `/feedback`, `/fork` (`/branch`), `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model`, `/open`, `/permissions`, `/planning`, `/rename` (`/title`), `/resume` (`/switch`), `/rewind` (`/undo`), `/skills`, `/statusline`, `/tasks`, `/voice` (`/record`).
 * **CLI Flags & IDE Shortcuts**: `agy`, `agy -p`, `agy -c`/`--continue`, `agy --agent`, `agy --model`, `agy --sandbox`, `--dangerously-skip-permissions`, `!cmd`, `@path`, `Tab`/`Shift+Tab`, `⌘+→`, `⌘+I`, `⌘+L`, `⌘+Shift+L`, `⌘+Shift+P`, `Esc`.
 * **Customization Discovery Paths & Precedence**:
@@ -69,7 +69,7 @@ Cross-reference `antigravity-guide`, `agy-customizations`, and `changelog.md` to
 
 ### Step 3: Typography & Print Compliance
 Follow [`usability-of-cards`](../usability-of-cards/SKILL.md):
-* `agy-ide-card.typ` must render on **exactly 1 US Letter page**, with **zero glyphs below `6.0pt`** and **all 4 margins $\ge 18.0\text{ pt}$**.
+* `agy-ide-card.typ` must render on **exactly 1 US Letter page**, with **zero glyphs below `6.0pt`**, **all 4 margins $\ge 18.0\text{ pt}$**, and **zero horizontal text overlaps (`overlaps: 0`)**.
 * Condense prose telegraphically rather than shrinking fonts below `6.0pt`.
 
 ---

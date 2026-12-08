@@ -8,37 +8,50 @@
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Slash Commands")[
     #ref-table(
-      columns: (1.15fr, 3.35fr),
-      headers: ("Command", "Workflow & Action"),
-      [`/goal`], [Run autonomously until target objective is fully achieved.],
-      [`/plan`], [Explore codebase and draft reviewable plan before edits.],
-      [`/compact`], [Summarize conversation history to free context window.],
-      [`/schedule`], [Schedule recurring cron job or one-shot background timer.],
-      [`/grill-me`], [Run interactive interview to resolve specs and align plan.],
-      [`/learn`], [Persist user corrections and workflows as reusable skills.],
-      [`/boost`], [Invoke deep reasoning, planning, and rigorous verification.],
-      [`/<skill-name>`], [Invoke specialized project, global, or plugin agent skill.]
+      columns: (1.02fr, 0.44fr, 3.04fr),
+      headers: ("Command", "Scope", "Workflow & Action"),
+      [`/goal`], tag-all, [Run autonomously until objective is fully achieved.],
+      [`/plan`], tag-all, [Explore codebase and draft reviewable plan.],
+      [`/compact`], tag-all, [Summarize history to free context window.],
+      [`/schedule`], tag-all, [Schedule recurring cron job or one-shot timer.],
+      [`/automation`], tag-all, [Design and create scheduled background automations.],
+      [`/browser`], tag-all, [Delegate web browsing and visual UI checks.],
+      [`/grill-me`], tag-all, [Interactive interview to align on specs and plan.],
+      [`/teamwork`], tag-all, [Coordinate autonomous agents on multi-part work.],
+      [`/swarm`], tag-all, [Launch cooperative agent swarm on shared board.],
+      [`/run-workflow`], tag-all, [Run Python workflow script orchestrating agents.],
+      [`/learn`], tag-all, [Persist corrections and workflows as reusable skills.],
+      [`/boost`], tag-all, [Deep reasoning, planning, and rigorous verification.],
+      [`/plugin`], tag-all, [Install, toggle, or create namespaced plugins.],
+      [`/<skill-name>`], tag-all, [Invoke project, global, or plugin agent skill.],
+      [`/clear`, `/new`], tag-cli, [Clear screen and reset active conversation context.],
+      [`/resume`], tag-cli, [Open conversation picker to load prior threads.],
+      [`/fork`, `/branch`], tag-cli, [Clone current thread into a parallel session.],
+      [`/rewind`, `/undo`], tag-cli, [Roll back conversation history to prior message.],
+      [`/diff`], tag-cli, [Open interactive diff viewer for turns and commits.],
+      [`/model`], tag-cli, [Select active Gemini reasoning model backend.],
+      [`/permissions`], tag-cli, [Manage read/write tool and path permissions.]
     )
   ]
 
 
   #card("Keybindings")[
     #ref-table(
-      columns: (1.35fr, 2.65fr),
-      headers: ("Shortcut", "Action & Workspace View"),
-      [#keys("⌘+Shift+P", "Ctrl+Shift+P")], [*Command Palette*: Search IDE actions and settings.],
-      [#keys("⌘+P", "Ctrl+P")], [*Quick Open*: Jump immediately to files by name.],
-      [#keys("⌘+L", "Ctrl+L")], [*Sidebar Chat*: Focus collaborative agent chat pane.],
-      [#keys("⌘+Shift+L", "Ctrl+Shift+L")], [*New Chat*: Clear thread and start fresh session.],
-      [#keys("⌘+I", "Ctrl+I")], [*Inline Agent*: Refactor or generate code in editor.],
-      [#keys("⌘+→", "Ctrl+→")], [*Word Completion*: Accept ghost prediction word-by-word.],
-      [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Accept suggestion or cycle focus.],
-      [#keys("⌘+Shift+F", "Ctrl+Shift+F")], [*Global Search*: Text and regex search across workspace.],
-      [#keys("⌘+Shift+G", "Ctrl+Shift+G")], [*Source Control*: Review Git diffs, stage, and commit.],
-      [#keys("⌘+Shift+E", "Ctrl+Shift+E")], [*Explorer*: Browse project files and workspace outline.],
-      [#keys("⌘+Shift+X", "Ctrl+Shift+X")], [*Extensions*: Manage language packs and IDE plugins.],
-      [#keys("⌘+J", "Ctrl+J")], [*Toggle Panel*: Show/hide Terminal, Output, and Problems.],
-      [#kbd("Esc")], [*Interrupt*: Cancel streaming response or clear prompt.]
+      columns: (1.24fr, 0.44fr, 2.82fr),
+      headers: ("Shortcut", "Scope", "Action & Workspace View"),
+      [#keys("Tab", "Shift+Tab")], tag-all, [*Autocomplete*: Accept suggestion or cycle focus.],
+      [#kbd("Esc")], tag-all, [*Interrupt*: Cancel streaming response or clear prompt.],
+      [#keys("Shift+Enter", "Ctrl+J")], tag-cli, [*Newline*: Insert multiline break without submitting.],
+      [#kbd("Ctrl+D Ctrl+D")], tag-cli, [*Exit CLI*: Terminate interactive CLI session.],
+      [#kbd("!cmd")], tag-cli, [*Shell Command*: Prefix with `!` to run shell directly.],
+      [#keys("⌘+Shift+P", "Ctrl+Shift+P")], tag-ide, [*Command Palette*: Search actions and settings.],
+      [#keys("⌘+P", "Ctrl+P")], tag-ide, [*Quick Open*: Jump immediately to files by name.],
+      [#keys("⌘+L", "Ctrl+L")], tag-ide, [*Sidebar Chat*: Focus collaborative agent chat pane.],
+      [#keys("⌘+Shift+L", "Ctrl+Shift+L")], tag-ide, [*New Chat*: Clear thread and start fresh session.],
+      [#keys("⌘+I", "Ctrl+I")], tag-ide, [*Inline Agent*: Refactor or generate code in editor.],
+      [#keys("⌘+→", "Ctrl+→")], tag-ide, [*Word Completion*: Accept prediction word-by-word.],
+      [#keys("⌘+Shift+F", "Ctrl+Shift+F")], tag-ide, [*Global Search*: Text and regex search in workspace.],
+      [#keys("⌘+J", "Ctrl+J")], tag-ide, [*Toggle Panel*: Show/hide Terminal and Problems.]
     )
   ]
 
@@ -57,16 +70,16 @@
 ][
   #card([Context Mentions (`@` Mentions)])[
     #ref-table(
-      columns: (1.15fr, 2.85fr),
-      headers: ("Mention", "Injected Context & Modality"),
-      [`@file` / `@path`], [Attach targeted source files or folder directory trees.],
-      [`@conversation`], [Reference transcripts from prior sessions by ID/name.],
-      [`@rules`], [Attach project-scoped or global instruction rules.],
-      [`@rules:<name>`], [Target and inject a specific rule file by name.],
-      [`@git` / `@diff`], [Inject uncommitted changes, branch status, or diffs.],
-      [`@terminal`], [Pull active terminal buffer logs and command output.],
-      [`@problems`], [Feed compiler errors, lint warnings, and diagnostics.],
-      [`@mcp`], [Reference tools, resources, and schemas from MCP servers.]
+      columns: (1.06fr, 0.44fr, 2.50fr),
+      headers: ("Mention", "Scope", "Injected Context & Modality"),
+      [`@file` / `@path`], tag-all, [Attach source files or folder directory trees.],
+      [`@conversation`], tag-all, [Reference transcripts from prior sessions.],
+      [`@rules`], tag-all, [Attach project-scoped or global instruction rules.],
+      [`@rules:<name>`], tag-all, [Target and inject a specific rule file by name.],
+      [`@git` / `@diff`], tag-ide, [Inject uncommitted changes, status, or diffs.],
+      [`@terminal`], tag-ide, [Pull active terminal logs and command output.],
+      [`@problems`], tag-ide, [Feed compiler errors, lints, and diagnostics.],
+      [`@mcp`], tag-ide, [Reference tools, resources, and MCP schemas.]
     )
   ]
 
