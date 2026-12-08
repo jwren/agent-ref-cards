@@ -8,7 +8,7 @@
 #two-col[
   #card("Slash Commands")[
     #ref-table(
-      columns: (1.02fr, 0.44fr, 3.04fr),
+      columns: scope-cmd-cols,
       headers: ("Command", "Scope", "Workflow & Action"),
       [`/help`], tag-all, [Open fuzzy command menu (built-ins & skills).],
       [`/new`, `/clear`], tag-all, [Start fresh session and clear active history.],
@@ -37,7 +37,7 @@
 
   #card("Keybindings & Input Modes")[
     #ref-table(
-      columns: (1.24fr, 0.44fr, 2.82fr),
+      columns: scope-kbd-cols,
       headers: ("Shortcut", "Scope", "Action & Surface View"),
       [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`.],
       [#kbd("Ctrl+C")], tag-all, [*Cancel*: Interrupt active agent turn or command.],

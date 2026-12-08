@@ -8,7 +8,7 @@
 #two-col[
   #card("Slash Commands")[
     #ref-table(
-      columns: (1.02fr, 0.44fr, 3.04fr),
+      columns: scope-cmd-cols,
       headers: ("Command", "Scope", "Workflow & Action"),
       [`/init`], tag-all, [Analyze repo and generate starter `CLAUDE.md` guide.],
       [`/compact`], tag-all, [Summarize history (optional focus) to free tokens.],
@@ -30,7 +30,7 @@
 
   #card("Keybindings")[
     #ref-table(
-      columns: (1.24fr, 0.44fr, 2.82fr),
+      columns: scope-kbd-cols,
       headers: ("Shortcut", "Scope", "Action & Surface View"),
       [#kbd("Tab")], tag-all, [*Autocomplete*: Complete paths, commands, or mentions.],
       [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`.],

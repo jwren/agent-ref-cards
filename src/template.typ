@@ -16,6 +16,8 @@
 #let default-border-color = luma(165)
 #let default-card-inset = (x: 3.4pt, top: 2.8pt, bottom: 2.8pt)
 #let default-table-inset = (x: 2.8pt, top: 2.6pt, bottom: 2.2pt)
+#let scope-cmd-cols = (1.02fr, 0.44fr, 3.04fr)
+#let scope-kbd-cols = (1.24fr, 0.44fr, 2.82fr)
 
 // Unified preset theme state driven by handout-doc / master-doc / ref-doc
 #let theme-state = state("ref-doc-theme", (
@@ -54,14 +56,14 @@
   elements.join()
 }
 
-// Scope tags
-#let tag(label, fill: luma(235), stroke: luma(180), text-fill: luma(20), size: auto, weight: "bold") = context {
+// Scope tags & status badges
+#let tag(label, fill: luma(235), stroke: luma(180), stroke-width: 0.3pt, text-fill: luma(20), size: auto, weight: "bold") = context {
   let floor = theme-state.get().min-font-floor
   let resolved = if size == auto { 6.0pt } else { size.to-absolute() }
   let eff = calc.max(resolved, floor)
   box(
     fill: fill,
-    stroke: 0.3pt + stroke,
+    stroke: stroke-width + stroke,
     inset: (x: 2pt, y: 0.7pt),
     radius: 1.5pt,
     baseline: 0%,
@@ -73,20 +75,7 @@
 #let tag-ide = tag("ide")
 #let tag-all = tag("all", fill: luma(242), stroke: luma(190), text-fill: luma(60), weight: "regular")
 
-// Status badges
-#let badge(label, fill: luma(235), stroke: luma(120), text-fill: luma(10), size: auto) = context {
-  let floor = theme-state.get().min-font-floor
-  let resolved = if size == auto { 6.0pt } else { size.to-absolute() }
-  let eff = calc.max(resolved, floor)
-  box(
-    fill: fill,
-    stroke: 0.4pt + stroke,
-    inset: (x: 2pt, y: 0.7pt),
-    radius: 1.5pt,
-    baseline: 0%,
-    text(size: eff, weight: "bold", fill: text-fill, label)
-  )
-}
+#let badge = tag.with(stroke-width: 0.4pt, stroke: luma(120), text-fill: luma(10))
 
 #let badge-running = badge("running", fill: luma(235), stroke: luma(120), text-fill: luma(10))
 #let badge-done = badge("done", fill: luma(244), stroke: luma(170), text-fill: luma(40))
@@ -364,7 +353,7 @@
 
 // Preset: 1-Page Printable Desk Handout Card
 // Bakes in Inter typography, printer-safe 0.65cm margins, zebra tables, and a hard 6.0pt legibility floor.
-#let handout-doc(
+#let handout-doc = ref-doc.with(
   font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
   font-size: 7.0pt,
   raw-size: 6.4pt,
@@ -380,29 +369,11 @@
   note-spacing: 1.8pt,
   col-gutter: 8.5pt,
   min-font-size: 6.0pt,
-  ..args,
-) = ref-doc(
-  font-family: font-family,
-  font-size: font-size,
-  raw-size: raw-size,
-  title-size: title-size,
-  subtitle-size: subtitle-size,
-  margin: margin,
-  leading: leading,
-  spacing: spacing,
-  card-gap: card-gap,
-  table-zebra: table-zebra,
-  table-inset: table-inset,
-  note-size: note-size,
-  note-spacing: note-spacing,
-  col-gutter: col-gutter,
-  min-font-size: min-font-size,
-  ..args,
 )
 
 // Preset: Dense Comprehensive Master Catalog Card
 // Unconstrained by 1-page / 6.0pt handout floors (min-font-size: none).
-#let master-doc(
+#let master-doc = ref-doc.with(
   font-family: ("Roboto", "Helvetica Neue", "Arial"),
   font-size: 5.15pt,
   title-size: 9.2pt,
@@ -419,23 +390,4 @@
   note-spacing: 0.25pt,
   col-gutter: 4pt,
   min-font-size: none,
-  ..args,
-) = ref-doc(
-  font-family: font-family,
-  font-size: font-size,
-  title-size: title-size,
-  subtitle-size: subtitle-size,
-  title-spacing: title-spacing,
-  header-spacing: header-spacing,
-  margin: margin,
-  leading: leading,
-  spacing: spacing,
-  card-gap: card-gap,
-  table-zebra: table-zebra,
-  table-inset: table-inset,
-  note-size: note-size,
-  note-spacing: note-spacing,
-  col-gutter: col-gutter,
-  min-font-size: min-font-size,
-  ..args,
 )

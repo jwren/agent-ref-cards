@@ -8,7 +8,7 @@
 #two-col[
   #card("Slash Commands")[
     #ref-table(
-      columns: (1.02fr, 0.44fr, 3.04fr),
+      columns: scope-cmd-cols,
       headers: ("Command", "Scope", "Workflow & Action"),
       [`/goal`], tag-all, [Run autonomously until objective is fully achieved.],
       [`/plan`], tag-all, [Explore codebase and draft reviewable plan.],
@@ -37,7 +37,7 @@
 
   #card("Keybindings")[
     #ref-table(
-      columns: (1.24fr, 0.44fr, 2.82fr),
+      columns: scope-kbd-cols,
       headers: ("Shortcut", "Scope", "Action & Workspace View"),
       [#keys("Tab", "Shift+Tab")], tag-all, [*Autocomplete*: Accept suggestion or cycle focus.],
       [#kbd("Esc")], tag-all, [*Interrupt*: Cancel streaming response or clear prompt.],

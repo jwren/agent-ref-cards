@@ -8,7 +8,7 @@
 #two-col[
   #card("Slash Commands")[
     #ref-table(
-      columns: (1.02fr, 0.44fr, 3.04fr),
+      columns: scope-cmd-cols,
       headers: ("Command", "Scope", "Workflow & Action"),
       [`/init`], tag-all, [Scaffold starter `AGENTS.md` in current repo.],
       [`/compact`], tag-all, [Summarize history to free context tokens.],
@@ -39,7 +39,7 @@
 
   #card("Keybindings")[
     #ref-table(
-      columns: (1.24fr, 0.44fr, 2.82fr),
+      columns: scope-kbd-cols,
       headers: ("Shortcut", "Scope", "Action & Surface View"),
       [#keys("Tab", "Shift+Tab")], tag-all, [*Complete / Mode*: Autocomplete; cycle modes.],
       [#keys("Shift+Enter", "Ctrl+J")], tag-all, [*Newline*: Insert line break without submitting.],
