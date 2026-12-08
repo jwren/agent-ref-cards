@@ -24,7 +24,7 @@ Cross-check official Jujutsu docs alongside the locally installed `jj` binary:
   * Revsets Language: `https://docs.jj-vcs.dev/latest/revsets/`
   * Git Comparison: `https://docs.jj-vcs.dev/latest/git-comparison/`
   * Bookmarks & Git Colocation: `https://docs.jj-vcs.dev/latest/bookmarks/` and `https://docs.jj-vcs.dev/latest/git-compatibility/`
-  * Changelog: `https://docs.jj-vcs.dev/latest/changelog/`
+  * Changelog & Releases: `https://docs.jj-vcs.dev/latest/changelog/` and `https://github.com/jj-vcs/jj/releases`
 * **Local CLI Verification** *(if `jj` is installed)*:
   `jj --version`, `jj help`, `jj <subcommand> --help` (e.g. `jj git init --help`, `jj revert --help`, `jj rebase --help`, `jj bookmark --help`).
 
@@ -38,8 +38,8 @@ Inspect the latest Jujutsu changelog, CLI docs, and local `jj help` output to ve
 * **Daily Commands & Deprecations**: `status` (`st`), `log`, `diff`, `show`, `describe` (`desc`), `new`, `commit` (`ci`), `squash`, `absorb`, `restore`, `split`, `rebase` (`-o`/`-b`/`-s`/`-r`/`-A`/`-B`), `edit`, `revert` (replaces retired `backout`), `abandon`, `arrange`.
 * **Revset Functions & Built-ins**: `trunk()`, `root()`, `all()`, `mutable()`, `immutable()`, `mine()`, `author()`, `empty()`, `merges()`, `conflicts()`, `divergent()`, `heads()`, `roots()`, `fork_point()`, `ancestors()`, `descendants()`, `reachable()`, `bookmarks()`, `tags()`, `description()`, `files()`, `diff_lines()`, `present()`, `latest()`.
 * **Revset Symbols, Operators & Precedence**: `@`, `<ws>@`, `<name>@<remote>`, `x-`/`x+`, `::x`/`..x`, `x::`/`x..`, `x::y`, `x..y`, `|`, `&`, `~`, `kind:pattern` (`glob:`, `exact:`, `substring:`, `regex:`, `-i`) and operator precedence order.
-* **Git-to-JJ Matrix & Colocation**: Confirm `jj git init` default colocation behavior (`--no-colocate` opt-out), `jj bookmark set`/`advance`/`list`, `jj git fetch`, and `jj git push` flags (`-b`, `-c @`, `--named`).
-* **Recovery & Conflicts**: `jj undo`, `jj redo`, `jj op log`, `jj evolog`, `jj op restore`, `jj op revert`, `jj resolve`, `jj converge`.
+* **Git-to-JJ Matrix & Colocation**: Confirm `jj git init` default colocation behavior (`--no-colocate` opt-out), `jj workspace add --[no-]colocate`, `jj bookmark set`/`advance`/`list` (backwards/sideways moves allowed by default as of `v0.48.0`), `jj git fetch`, and `jj git push` flags (`-b`, `-c @`, `--named`).
+* **Recovery & Conflicts**: `jj undo`, `jj redo` (`--allow-cross-workspace`), `jj op log`, `jj evolog`, `jj op restore`, `jj op revert`, `jj resolve`, `jj converge`.
 
 ### Step 2: Content & Template Rules
 * **No Deprecated Terms**: Never recommend retired commands (`jj branch`, `jj backout`, `jj checkout`) except as brief parenthetical migration notes.
@@ -48,7 +48,7 @@ Inspect the latest Jujutsu changelog, CLI docs, and local `jj help` output to ve
 
 ### Step 3: Typography & Print Compliance
 Follow [`usability-of-cards`](../usability-of-cards/SKILL.md):
-* `jj-card.typ` must render on **exactly 1 US Letter page**, with **zero glyphs below `6.0pt`** and **all 4 margins $\ge 18.0\text{ pt}$**.
+* `jj-card.typ` must render on **exactly 1 US Letter page**, with **zero glyphs below `6.0pt`**, **all 4 margins $\ge 18.0\text{ pt}$**, and **zero horizontal text overlaps (`overlaps: 0`)**.
 * Condense prose telegraphically rather than shrinking fonts below `6.0pt`.
 
 ---
