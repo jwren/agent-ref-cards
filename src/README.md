@@ -14,8 +14,9 @@ Root source directory containing all Typst reference card definitions and the co
   - `ref-doc(title, subtitle, author, copyright, license, license-url, project-url, paper, margin, footer-descent, footer-size, font-family, font-size, card-gap, table-zebra, table-inset, note-size, note-spacing, ...)`: Underlying document wrapper enforcing page geometry, PDF document metadata (defaulting `subtitle` to `/VERSION`), print-safe MIT/repository footer, base typography, inter-card/table/note state defaults, and running headers.
   - `card(title, above, below, ...)` / `#card("Title")[body]`: Standard bordered card container accepting positional or named titles with automatic weak `card-gap` vertical spacing (overridable via `above`/`below`).
   - `two-col(left, right, columns, gutter)`: Clean 2-column layout helper replacing raw nested `#grid` calls.
-  - `ref-table(columns, headers, inset, align, zebra, condensed, ...)`: Styled data grid for commands and shortcuts with auto-bold string headers and preset-driven `inset`/`zebra` defaults.
-  - `kbd(k, size)` / `keys(..items, sep)` / `kbd-pair(mac, win)`: Keycap badge and shortcut pair builders that auto-scale without manual size repetition.
+  - `ref-table(columns, headers, inset, align, zebra, ...)`: Styled data grid for commands and shortcuts with auto-bold string headers and preset-driven `inset`/`zebra` defaults.
+  - `kbd(k, size)` / `keys(..items, sep)`: Keycap badge and shortcut pair builders that auto-scale without manual size repetition.
+  - `snippet-card(title, caption, code)` / `arch-card(title, columns, headers, footer-note, ..cells)`: Reusable lead-in code snippet and full-width bottom architecture card builders.
   - `tag(label, fill, stroke, text-fill, size, weight)` / `tag-cli`, `tag-ide`, `tag-all`: Scope tagging badges.
   - `badge(label, fill, stroke, text-fill, size)` / `badge-running`, `badge-done`, `badge-error`, `badge-killed`: Status indicators.
   - `codeblock(c, size, font)`: Syntax/monospace display box.

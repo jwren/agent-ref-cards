@@ -54,9 +54,6 @@
   elements.join()
 }
 
-// Pair shortcut alias
-#let kbd-pair(mac, win, sep: " / ") = keys(mac, win, sep: sep)
-
 // Scope tags
 #let tag(label, fill: luma(235), stroke: luma(180), text-fill: luma(20), size: auto, weight: "bold") = context {
   let floor = theme-state.get().min-font-floor
@@ -223,7 +220,6 @@
   header-stroke: 0.7pt,
   zebra: auto,
   zebra-fill: luma(249),
-  condensed: false,
   ..cells
 ) = context {
   let theme = theme-state.get()
@@ -238,7 +234,7 @@
     none
   }
 
-  let tbl = table(
+  table(
     columns: columns,
     inset: resolved-inset,
     align: align,
@@ -247,13 +243,6 @@
     table.header(..formatted-headers),
     ..cells
   )
-
-  if condensed {
-    set text(stretch: 75%)
-    tbl
-  } else {
-    tbl
-  }
 }
 
 // Full-width bottom architecture card with tuned inset & muted footer note
