@@ -16,9 +16,9 @@ Verifies:
    printer unprintable hardware gripper margins on all four edges (Top, Bottom,
    Left, Right; Brother/HP/Canon minimum: 0.25 in / 18.0 pt).
 3. Page Count: Confirms each 1-page handout strictly fits on exactly 1 page.
-4. Text Overlap / Collision Detection: Detects horizontal text-run bounding-box
-   collisions on the same line (e.g. narrow table column headers spilling into
-   adjacent columns).
+4. Text Overlap / Collision Detection: Detects 2D text-run bounding-box
+   collisions (both horizontal column spillover and vertical descender/ascender
+   collisions such as title-to-subtitle overlap).
 
 Usage:
     python3 audit_card_fonts.py <pdf_path> [<pdf_path> ...] [--floor FLOAT] [--min-margin FLOAT] [--max-overlap FLOAT]
@@ -726,30 +726,29 @@ def audit_pdf(
         if not quiet:
             print("⚠️  No text runs detected in PDF.")
 
-    # --- 3. Text Overlap / Collision Detection ---
-    overlaps: List[Tuple[int, float, str, str]] = []
+    # --- 3. Text Overlap / Collision Detection (Full 2D Bounding-Box Check) ---
+    overlaps: List[Tuple[int, float, float, str, str]] = []
     for i in range(len(text_boxes)):
         p1, t1, x1a, y1a, x1b, y1b = text_boxes[i]
-        h1 = y1b - y1a
         for j in range(i + 1, len(text_boxes)):
             p2, t2, x2a, y2a, x2b, y2b = text_boxes[j]
             if p1 != p2:
                 continue
-            oy = min(y1b, y2b) - max(y1a, y2a)
-            if oy <= 0.35 * min(h1, y2b - y2a):
-                continue
             ox = min(x1b, x2b) - max(x1a, x2a)
-            if ox > max_overlap:
-                overlaps.append((p1, ox, t1, t2))
+            if ox <= max_overlap:
+                continue
+            oy = min(y1b, y2b) - max(y1a, y2a)
+            if oy > max_overlap:
+                overlaps.append((p1, ox, oy, t1, t2))
 
     has_overlap_violations = len(overlaps) > 0
     if not quiet:
-        print(f"\n--- 3. Text Overlap / Collision Detection (tolerance: {max_overlap:.1f} pt) ---")
+        print(f"\n--- 3. Text Overlap / Collision Detection (2D tolerance: {max_overlap:.1f} pt) ---")
         if overlaps:
-            for page_num, ox, t1, t2 in overlaps:
-                print(f"⚠️  OVERLAP (p.{page_num}, {ox:.2f} pt): {t1!r} collides with {t2!r}")
+            for page_num, ox, oy, t1, t2 in overlaps:
+                print(f"⚠️  OVERLAP (p.{page_num}, x:{ox:.2f}pt, y:{oy:.2f}pt): {t1!r} collides with {t2!r}")
         else:
-            print("✅ OK — Zero horizontal text collisions detected.")
+            print("✅ OK — Zero 2D text collisions detected.")
 
     passed = not (has_font_violations or has_page_violation or has_margin_violations or has_overlap_violations)
 
@@ -778,8 +777,8 @@ def audit_pdf(
                     if nearest[idx] < min_margin:
                         print(f"   - {label} margin {nearest[idx]:.1f}pt < {min_margin:.1f}pt ({nearest[0]!r})")
             if has_overlap_violations:
-                for page_num, ox, t1, t2 in overlaps:
-                    print(f"   - Text collision (p.{page_num}, {ox:.2f}pt): {t1!r} <-> {t2!r}")
+                for page_num, ox, oy, t1, t2 in overlaps:
+                    print(f"   - Text collision (p.{page_num}, x:{ox:.2f}pt, y:{oy:.2f}pt): {t1!r} <-> {t2!r}")
         return passed
 
     print("-------------------------------------------------------")
@@ -795,7 +794,7 @@ def audit_pdf(
     if has_page_violation:
         print(f"   - Document spans {num_pages} pages (expected <= {max_pages}).")
     if has_overlap_violations:
-        print(f"   - Detected {len(overlaps)} horizontal text collision(s) (> {max_overlap:.1f} pt overlap).")
+        print(f"   - Detected {len(overlaps)} 2D text collision(s) (> {max_overlap:.1f} pt overlap).")
     return False
 
 

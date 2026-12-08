@@ -271,8 +271,8 @@
   raw-size: 6.6pt,
   title-size: 13.0pt,
   subtitle-size: 7.2pt,
-  title-spacing: 0.1pt,
-  header-spacing: 0.6pt,
+  title-spacing: 3.5pt,
+  header-spacing: 2.5pt,
   leading: 0.35em,
   spacing: 0.28em,
   card-gap: 6.0pt,
@@ -337,9 +337,12 @@
   show raw: set text(font: raw-font, size: eff-raw-size)
 
   align(center)[
-    #text(title-size, weight: "bold", font: title-font, fill: brand-color)[#title] \
-    #v(title-spacing)
-    #text(eff-subtitle-size, fill: luma(65))[#resolved-subtitle]
+    #stack(
+      dir: ttb,
+      spacing: title-spacing,
+      text(title-size, weight: "bold", font: title-font, fill: brand-color)[#title],
+      text(eff-subtitle-size, fill: luma(65))[#resolved-subtitle],
+    )
   ]
   v(header-spacing)
   body
@@ -388,7 +391,8 @@
   font-size: 5.15pt,
   title-size: 9.2pt,
   subtitle-size: 4.9pt,
-  header-spacing: 0.8pt,
+  title-spacing: 2.0pt,
+  header-spacing: 1.4pt,
   margin: (x: 0.42cm, top: 0.35cm, bottom: 0.95cm),
   leading: 0.28em,
   spacing: 0.28em,
