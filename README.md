@@ -3,7 +3,7 @@ Copyright (c) 2026 Jaime Wren
 SPDX-License-Identifier: MIT
 -->
 
-# Dev Tooling Ref Sheets
+# Agent Reference Sheets
 
 Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — print one out and keep it on your desk to level up your agent harness.
 
