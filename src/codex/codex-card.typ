@@ -39,19 +39,19 @@
 
   #card("Keybindings")[
     #ref-table(
-      columns: (1.35fr, 2.65fr),
-      headers: ("Shortcut", "Action & Terminal View"),
-      [#keys("Tab", "Shift+Tab")], [*Complete / Mode*: Autocomplete (or queue turn); cycle modes.],
-      [#keys("Shift+Enter", "Ctrl+J")], [*Newline*: Insert multiline line break without submitting.],
-      [#keys("Esc", "Esc Esc")], [*Stop / Fork*: Stop active turn (`Esc`); edit & fork (`Esc Esc`).],
-      [#kbd("Ctrl+C")], [*Interrupt / Close*: Stop turn or close active session.],
-      [#kbd("Ctrl+D")], [*Exit Session*: Terminate interactive session from empty prompt.],
-      [#kbd("Ctrl+G")], [*External Editor*: Draft long prompt in `$VISUAL` / `$EDITOR`.],
-      [#kbd("Ctrl+O")], [*Copy Output*: Copy latest completed response (same as `/copy`).],
-      [#kbd("Ctrl+L")], [*Clear View*: Redraw viewport while keeping session context.],
-      [#kbd("Ctrl+R")], [*Reverse Search*: Search interactively through prompt history.],
-      [#keys("↑", "↓")], [*History*: Scroll through previous prompt entries.],
-      [#kbd("!cmd")], [*Shell Command*: Prefix with `!` to run shell directly.]
+      columns: (1.24fr, 0.44fr, 2.82fr),
+      headers: ("Shortcut", "Scope", "Action & Surface View"),
+      [#keys("Tab", "Shift+Tab")], tag-all, [*Complete / Mode*: Autocomplete; cycle modes.],
+      [#keys("Shift+Enter", "Ctrl+J")], tag-all, [*Newline*: Insert line break without submitting.],
+      [#keys("Esc", "Esc Esc")], tag-all, [*Stop / Fork*: Stop (`Esc`); edit & fork (`Esc Esc`).],
+      [#keys("↑", "↓")], tag-all, [*History*: Scroll through previous prompt entries.],
+      [#kbd("Ctrl+C")], tag-cli, [*Interrupt / Close*: Stop turn or close session.],
+      [#kbd("Ctrl+D")], tag-cli, [*Exit Session*: Terminate from empty prompt.],
+      [#kbd("Ctrl+G")], tag-cli, [*External Editor*: Draft in `$VISUAL` / `$EDITOR`.],
+      [#kbd("Ctrl+O")], tag-cli, [*Copy Output*: Copy last response (`/copy`).],
+      [#kbd("Ctrl+L")], tag-cli, [*Clear View*: Redraw viewport keeping context.],
+      [#kbd("Ctrl+R")], tag-cli, [*Reverse Search*: Search through prompt history.],
+      [#kbd("!cmd")], tag-cli, [*Shell Command*: Prefix `!` to run shell directly.]
     )
   ]
 

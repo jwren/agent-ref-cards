@@ -45,8 +45,8 @@ Cross-check official Anthropic docs and local CLI output (when `claude` is insta
 Use web search against `code.claude.com/docs/en/` and local `claude --help` output to verify:
 
 * **Slash Commands & Aliases**: `/init`, `/help` (`?`), `/clear` (`/reset`, `/new`), `/compact`, `/plan`, `/review`, `/diff`, `/btw`, `/config` (`/settings`), `/model`, `/effort`, `/fast`, `/permissions`, `/hooks`, `/agents`, `/skills`, `/plugin`, `/mcp`, `/cost` (`/usage`), `/context`, `/doctor`, `/keybindings`, `/rename`, `/resume`, `/fork`, `/rewind` (`/undo`), `/tasks`, `/memory`, `/status`, `/vim`, `/login`, `/logout`, `/exit` (`/quit`).
-* **CLI Flags & Mentions**: `claude`, `claude -p` (`--print`), `claude -c` (`--continue`), `claude --resume`, `claude -w` (`--worktree`), `claude --model`, `claude --effort` (`low`, `medium`, `high`, `max`), `claude --add-dir`, `claude --verbose`, `claude --output-format json`, `--allowedTools`, `--disallowedTools`, `--dangerously-skip-permissions`; `@file`/`@path`, `@server:uri`, `@<agent-name>`, `@path/to/import` (in `CLAUDE.md`).
-* **Keybindings**: `Tab`, `Shift+Tab`, `Shift+Enter` / `Ctrl+J`, `Esc` / `Esc Esc`, `Ctrl+C`, `Ctrl+D`, `!cmd`, `Ctrl+B`, `Ctrl+T`, `Ctrl+G`, `Ctrl+R`, `Ctrl+O`, `Ctrl+V`.
+* **CLI Flags & Mentions**: `claude`, `claude -p` (`--print`), `claude -c` (`--continue`), `claude --resume`, `claude -w` (`--worktree`), `claude --bg` (`attach`/`logs`/`stop`/`rm`), `claude --cloud`, `claude --bare`, `claude --chrome`, `claude ultrareview`, `claude import`, `claude --model`, `claude --effort` (`low`, `medium`, `high`, `max`), `claude --add-dir`, `claude --verbose`, `claude --output-format json`, `--allowedTools`, `--disallowedTools`, `--dangerously-skip-permissions`; `@file`/`@path`, `@server:uri`, `@<agent-name>`, `@path/to/import` (in `CLAUDE.md`).
+* **Keybindings (`all` / `cli` / `ide`)**: `Tab`, `Shift+Tab`, `Shift+Enter` / `Ctrl+J`, `Esc` / `Esc Esc`, `Ctrl+C`, `Ctrl+D`, `!cmd`, `Ctrl+B`, `Ctrl+T`, `Ctrl+G`, `Ctrl+R`, `Ctrl+O`, `Ctrl+V`; IDE extension: `⌘+Esc` / `Ctrl+Esc` (toggle editor/panel), `⌥+K` / `Alt+K` (insert `@file#lines`).
 * **Permissions & Tool Matchers**:
   * Modes: `default`, `acceptEdits`, `auto`, `plan`, `dontAsk`, `bypassPermissions`.
   * Precedence: `Deny` $\succ$ `Ask` $\succ$ `Allow`.
@@ -68,7 +68,7 @@ Use web search against `code.claude.com/docs/en/` and local `claude --help` outp
 
 ### Step 3: Typography & Print Compliance
 Follow [`usability-of-cards`](../usability-of-cards/SKILL.md):
-* `claude-code-card.typ` must render on **exactly 1 US Letter page**, with **zero glyphs below `6.0pt`** and **all 4 margins $\ge 18.0\text{ pt}$**.
+* `claude-code-card.typ` must render on **exactly 1 US Letter page**, with **zero glyphs below `6.0pt`**, **all 4 margins $\ge 18.0\text{ pt}$**, and **zero horizontal text overlaps (`overlaps: 0`)**.
 * Condense prose telegraphically rather than shrinking fonts below `6.0pt`.
 
 ---

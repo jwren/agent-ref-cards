@@ -8,37 +8,45 @@
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Slash Commands")[
     #ref-table(
-      columns: (1.15fr, 3.35fr),
-      headers: ("Command", "Workflow & Action"),
-      [`/init`], [Analyze repo and generate starter `CLAUDE.md` guide.],
-      [`/compact`], [Summarize conversation history (optional focus) to free tokens.],
-      [`/clear`], [Reset conversation history to start fresh (`/reset`, `/new`).],
-      [`/plan`], [Enter read-only plan mode to design before editing.],
-      [`/review`], [Run automated code review on git diffs or PRs.],
-      [`/model`], [Switch model (`sonnet`, `opus`, `haiku`, `opusplan`) & effort.],
-      [`/rewind`], [Roll back conversation and code to prior checkpoint (`/undo`).],
-      [`/<skill-name>`], [Invoke specialized project, user, or plugin agent skill.]
+      columns: (1.02fr, 0.44fr, 3.04fr),
+      headers: ("Command", "Scope", "Workflow & Action"),
+      [`/init`], tag-all, [Analyze repo and generate starter `CLAUDE.md` guide.],
+      [`/compact`], tag-all, [Summarize history (optional focus) to free tokens.],
+      [`/clear`, `/new`], tag-all, [Reset conversation history to start fresh (`/reset`).],
+      [`/plan`], tag-all, [Enter read-only plan mode to design before editing.],
+      [`/review`], tag-all, [Run automated code review on git diffs or PRs.],
+      [`/model`], tag-all, [Switch model (`sonnet`, `opus`, `haiku`, `opusplan`).],
+      [`/effort`], tag-all, [Adjust reasoning effort (`low`, `medium`, `high`, `max`).],
+      [`/permissions`], tag-all, [Manage fine-grained tool rules (`allow`/`ask`/`deny`).],
+      [`/mcp`], tag-all, [List, authenticate, and manage connected MCP servers.],
+      [`/rewind`], tag-all, [Roll back conversation and code to checkpoint (`/undo`).],
+      [`/resume`, `/fork`], tag-all, [Resume saved session or branch into parallel thread.],
+      [`/context`], tag-all, [Inspect context usage, loaded memory, & `/cost`.],
+      [`/<skill-name>`], tag-all, [Invoke project, user, or plugin agent skill.],
+      [`/diff`, `/btw`], tag-cli, [Open interactive diff viewer or ask side question.]
     )
   ]
 
 
   #card("Keybindings")[
     #ref-table(
-      columns: (1.35fr, 2.65fr),
-      headers: ("Shortcut", "Action & Terminal View"),
-      [#kbd("Tab")], [*Autocomplete*: Complete paths, slash commands, or mentions.],
-      [#kbd("Shift+Tab")], [*Cycle Modes*: Toggle `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`.],
-      [#keys("Shift+Enter", "Ctrl+J")], [*Newline*: Insert line break without submitting (`\`+Enter).],
-      [#keys("Esc", "Esc Esc")], [*Stop / Rewind*: Cancel turn (`Esc`) or rewind (`Esc Esc`).],
-      [#kbd("Ctrl+C")], [*Interrupt*: Stop streaming, abort tool, or clear prompt.],
-      [#kbd("Ctrl+D")], [*Exit Session*: Press twice from empty prompt to exit.],
-      [#kbd("!cmd")], [*Shell Command*: Run bash and inject output into context.],
-      [#kbd("Ctrl+B")], [*Background*: Move running bash command or agent to bg.],
-      [#kbd("Ctrl+T")], [*Task List*: Show or hide live task checklist.],
-      [#kbd("Ctrl+G")], [*External Editor*: Edit prompt draft in default text editor.],
-      [#kbd("Ctrl+R")], [*Reverse Search*: Search interactively through prompt history.],
-      [#kbd("Ctrl+O")], [*Verbose Mode*: Toggle detailed transcript and tool logs.],
-      [#kbd("Ctrl+V")], [*Paste Image*: Paste screenshot or image from clipboard.]
+      columns: (1.24fr, 0.44fr, 2.82fr),
+      headers: ("Shortcut", "Scope", "Action & Surface View"),
+      [#kbd("Tab")], tag-all, [*Autocomplete*: Complete paths, commands, or mentions.],
+      [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`.],
+      [#keys("Shift+Enter", "Ctrl+J")], tag-all, [*Newline*: Insert line break without submitting.],
+      [#keys("Esc", "Esc Esc")], tag-all, [*Stop / Rewind*: Cancel (`Esc`) or rewind (`Esc Esc`).],
+      [#kbd("Ctrl+V")], tag-all, [*Paste Image*: Paste screenshot/image from clipboard.],
+      [#kbd("Ctrl+C")], tag-cli, [*Interrupt*: Stop streaming, abort tool, or clear.],
+      [#kbd("Ctrl+D")], tag-cli, [*Exit Session*: Press twice from empty prompt.],
+      [#kbd("!cmd")], tag-cli, [*Shell Command*: Run bash and inject output.],
+      [#kbd("Ctrl+B")], tag-cli, [*Background*: Move running bash or agent to bg.],
+      [#kbd("Ctrl+T")], tag-cli, [*Task List*: Show or hide live task checklist.],
+      [#kbd("Ctrl+G")], tag-cli, [*External Editor*: Edit prompt in default editor.],
+      [#kbd("Ctrl+R")], tag-cli, [*Reverse Search*: Search through prompt history.],
+      [#kbd("Ctrl+O")], tag-cli, [*Verbose Mode*: Toggle transcript and tool logs.],
+      [#keys("⌘+Esc", "Ctrl+Esc")], tag-ide, [*Focus Panel*: Toggle editor and Claude panel.],
+      [#keys("⌥+K", "Alt+K")], tag-ide, [*Mention Lines*: Insert `@file#L1-L2` from selection.]
     )
   ]
 
