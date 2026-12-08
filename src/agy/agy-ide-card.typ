@@ -100,24 +100,24 @@
   ]
 
 
-  #card("Rules")[
-    #text(6.8pt)[Persistent guidelines loaded across sessions (`GEMINI.md`, `AGENTS.md`, `.agents/rules/`):]
-    #v(1.4pt)
-    #codeblock("# Code Quality Rules
+  #snippet-card(
+    "Rules",
+    [Persistent guidelines loaded across sessions (`GEMINI.md`, `AGENTS.md`, `.agents/rules/`):],
+    "# Code Quality Rules
 - Always run static analysis and unit tests before completing tasks.
-- Never hardcode secrets, credentials, or API keys in code files.", size: 6.1pt)
-  ]
+- Never hardcode secrets, credentials, or API keys in code files.",
+  )
 
 
-  #card("Skills")[
-    #text(6.8pt)[On-demand procedural workflows in `.agents/skills/<name>/SKILL.md`:]
-    #v(1.4pt)
-    #codeblock("---
+  #snippet-card(
+    "Skills",
+    [On-demand procedural workflows in `.agents/skills/<name>/SKILL.md`:],
+    "---
 name: code-review
 description: Systematic PR diff analysis and lint inspection workflow
 ---
-# Instructions ...", size: 6.1pt)
-  ]
+# Instructions ...",
+  )
 
 
   #card("Hooks")[
@@ -135,17 +135,15 @@ description: Systematic PR diff analysis and lint inspection workflow
 ]
 
 
-#card("Workflow Artifacts & Storage Locations", inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
-  #ref-table(
-    columns: (0.95fr, 1.65fr, 2.25fr),
-    inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
-    headers: ("Artifact Item", "Storage Location", "Purpose & Lifecycle Role"),
-    [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component edits, and verification steps approved before edits.],
-    [*Walkthrough*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing changes, diffs, and test results.],
-    [*Browser Recordings*], [`<appData>/brain/<id>/*.webp`], [Animated WebP recordings capturing browser subagent visual sessions.],
-    [*Knowledge Items*], [`<appData>/knowledge/` (`metadata.json`)], [Curated repo snapshots, architectural patterns, idioms, and debugging notes.],
-    [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Chronological JSONL record (`transcript.jsonl`) of turns, tool calls, and logs.],
-    [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Disposable scripts, dry-run data, and scratchpads created during tasks.]
-  )
-  #note(fill: luma(60))[*`<appData>` Base Paths*: CLI `~/.gemini/antigravity-cli/` • IDE `~/.gemini/antigravity-ide/` • App 2.0 `~/.gemini/antigravity/`]
-]
+#arch-card(
+  "Workflow Artifacts & Storage Locations",
+  columns: (0.95fr, 1.65fr, 2.25fr),
+  headers: ("Artifact Item", "Storage Location", "Purpose & Lifecycle Role"),
+  footer-note: [*`<appData>` Base Paths*: CLI `~/.gemini/antigravity-cli/` • IDE `~/.gemini/antigravity-ide/` • App 2.0 `~/.gemini/antigravity/`],
+  [*Plan Document*], [`<appData>/brain/<id>/implementation_plan.md`], [Design blueprint, component edits, and verification steps approved before edits.],
+  [*Walkthrough*], [`<appData>/brain/<id>/walkthrough.md`], [Post-implementation report summarizing changes, diffs, and test results.],
+  [*Browser Recordings*], [`<appData>/brain/<id>/*.webp`], [Animated WebP recordings capturing browser subagent visual sessions.],
+  [*Knowledge Items*], [`<appData>/knowledge/` (`metadata.json`)], [Curated repo snapshots, architectural patterns, idioms, and debugging notes.],
+  [*Transcripts*], [`<appData>/brain/<id>/.system_generated/logs/`], [Chronological JSONL record (`transcript.jsonl`) of turns, tool calls, and logs.],
+  [*Scratch Files*], [`<appData>/brain/<id>/scratch/`], [Disposable scripts, dry-run data, and scratchpads created during tasks.]
+)

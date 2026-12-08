@@ -95,26 +95,26 @@
   ]
 
 
-  #card([Rules (`.grok/rules/` & `AGENTS.md`)])[
-    #text(6.8pt)[Directory-scoped Markdown rules (`AGENTS.md`, `CLAUDE.md` compat, & `.mdc` globs):]
-    #v(1.4pt)
-    #codeblock("---
+  #snippet-card(
+    [Rules (`.grok/rules/` & `AGENTS.md`)],
+    [Directory-scoped Markdown rules (`AGENTS.md`, `CLAUDE.md` compat, & `.mdc` globs):],
+    "---
 description: API route conventions
 globs: [\"src/api/**\"]
 ---
-- Validate payloads; run pytest before finishing edits.", size: 6.1pt)
-  ]
+- Validate payloads; run pytest before finishing edits.",
+  )
 
 
-  #card([Skills (`SKILL.md`)])[
-    #text(6.8pt)[Portable skills in `.grok/skills/<name>/SKILL.md` or `~/.agents/skills/` (`/<name>`):]
-    #v(1.4pt)
-    #codeblock("---
+  #snippet-card(
+    [Skills (`SKILL.md`)],
+    [Portable skills in `.grok/skills/<name>/SKILL.md` or `~/.agents/skills/` (`/<name>`):],
+    "---
 name: pr-audit
 description: Systematic PR diff and test verification workflow
 ---
-# Instructions ...", size: 6.1pt)
-  ]
+# Instructions ...",
+  )
 
 
   #card([Hooks (`.grok/hooks/*.json`)])[
@@ -132,17 +132,14 @@ description: Systematic PR diff and test verification workflow
 ]
 
 
-#card("Configuration & Workspace Architecture", inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
-  #ref-table(
-    columns: (0.95fr, 1.62fr, 2.28fr),
-    inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
-    headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
-    [*Rules & Guides*], [`.grok/rules/*.md`, `AGENTS.md`], [Directory-scoped repo instructions with native `CLAUDE.md` & `.cursor/rules/*.mdc` support.],
-    [*Config & Home*], [`~/.grok/config.toml`, `~/.grok/`], [Global preferences, model defaults, MCP config, and local home state (`grok du`).],
-    [*Hooks & Trust*], [`.grok/hooks/*.json`, `~/.grok/hooks/`], [Shell/HTTP lifecycle hooks (`PreToolUse` exit-2 gate) requiring explicit `/plugins trust`.],
-    [*Skills & Plugins*], [`.grok/skills/`, `~/.agents/skills/`], [Portable `SKILL.md` workflows registered as `/<name>` plus Git/marketplace plugins.],
-    [*Leader & Sessions*], [`~/.grok/leader.sock`, `~/.grok/`], [Shared leader daemon and persistent history backing `/resume`, `/dashboard`, & `grok export`.],
-    [*Memory & Worktrees*], [`grok memory`, `grok worktree`], [Cross-session memory (`--no-memory`, `--memory-flush`) and isolated Git worktree runs (`-w`).]
-  )
-  #note(fill: luma(60))[*Storage & Surface*: Global `~/.grok/` • Shared Skills `~/.agents/skills/` • Inspect `grok inspect --json` • Unified Desktop App + `grok` TUI config.]
-]
+#arch-card(
+  "Configuration & Workspace Architecture",
+  headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
+  footer-note: [*Storage & Surface*: Global `~/.grok/` • Shared Skills `~/.agents/skills/` • Inspect `grok inspect --json` • Unified Desktop App + `grok` TUI config.],
+  [*Rules & Guides*], [`.grok/rules/*.md`, `AGENTS.md`], [Directory-scoped repo instructions with native `CLAUDE.md` & `.cursor/rules/*.mdc` support.],
+  [*Config & Home*], [`~/.grok/config.toml`, `~/.grok/`], [Global preferences, model defaults, MCP config, and local home state (`grok du`).],
+  [*Hooks & Trust*], [`.grok/hooks/*.json`, `~/.grok/hooks/`], [Shell/HTTP lifecycle hooks (`PreToolUse` exit-2 gate) requiring explicit `/plugins trust`.],
+  [*Skills & Plugins*], [`.grok/skills/`, `~/.agents/skills/`], [Portable `SKILL.md` workflows registered as `/<name>` plus Git/marketplace plugins.],
+  [*Leader & Sessions*], [`~/.grok/leader.sock`, `~/.grok/`], [Shared leader daemon and persistent history backing `/resume`, `/dashboard`, & `grok export`.],
+  [*Memory & Worktrees*], [`grok memory`, `grok worktree`], [Cross-session memory (`--no-memory`, `--memory-flush`) and isolated Git worktree runs (`-w`).]
+)

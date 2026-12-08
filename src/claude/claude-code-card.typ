@@ -94,26 +94,26 @@
   ]
 
 
-  #card([Rules (`CLAUDE.md` & `rules/`)])[
-    #text(6.8pt)[Project context (`CLAUDE.md`) and path-gated rules (`paths:` in `.claude/rules/*.md`):]
-    #v(1.4pt)
-    #codeblock("# Build & Test Commands
+  #snippet-card(
+    [Rules (`CLAUDE.md` & `rules/`)],
+    [Project context (`CLAUDE.md`) and path-gated rules (`paths:` in `.claude/rules/*.md`):],
+    "# Build & Test Commands
 - npm run build: Compile TypeScript source
 - npm test: Run Jest test suite with coverage
 # Code Style Guidelines
-- Enforce strict TypeScript types; never hardcode secrets.", size: 6.1pt)
-  ]
+- Enforce strict TypeScript types; never hardcode secrets.",
+  )
 
 
-  #card("Skills")[
-    #text(6.8pt)[On-demand procedural workflows in `.claude/skills/<name>/SKILL.md`:]
-    #v(1.4pt)
-    #codeblock("---
+  #snippet-card(
+    "Skills",
+    [On-demand procedural workflows in `.claude/skills/<name>/SKILL.md`:],
+    "---
 name: code-review
 description: Systematic PR diff analysis and lint inspection workflow
 ---
-# Instructions ...", size: 6.1pt)
-  ]
+# Instructions ...",
+  )
 
 
   #card("Lifecycle Hooks")[
@@ -132,18 +132,16 @@ description: Systematic PR diff analysis and lint inspection workflow
 ]
 
 
-#card("Memory & Workspace Architecture", inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
-  #ref-table(
-    columns: (0.95fr, 1.55fr, 2.35fr),
-    inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
-    headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
-    [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo rules loaded on launch.],
-    [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Cross-session learned patterns and `MEMORY.md` saved automatically by Claude.],
-    [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across subagent runs (also `~/.claude/agent-memory/`).],
-    [*User / Local Rules*], [`~/.claude/CLAUDE.md`, `CLAUDE.local.md`], [Global cross-repo instructions and gitignored personal project overrides.],
-    [*Compacted History*], [`/compact` command], [Summarizes conversation transcript into dense context to free tokens.],
-    [*Session Transcripts*], [`~/.claude/projects/<id>/*.jsonl`], [Chronological JSONL record of turns, tool calls, and `~/.claude/history.jsonl`.],
-    [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific permissions, model overrides, and local paths.]
-  )
-  #note(fill: luma(60))[*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • Transcripts `~/.claude/projects/`]
-]
+#arch-card(
+  "Memory & Workspace Architecture",
+  columns: (0.95fr, 1.55fr, 2.35fr),
+  headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
+  footer-note: [*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • Transcripts `~/.claude/projects/`],
+  [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo rules loaded on launch.],
+  [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Cross-session learned patterns and `MEMORY.md` saved automatically by Claude.],
+  [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across subagent runs (also `~/.claude/agent-memory/`).],
+  [*User / Local Rules*], [`~/.claude/CLAUDE.md`, `CLAUDE.local.md`], [Global cross-repo instructions and gitignored personal project overrides.],
+  [*Compacted History*], [`/compact` command], [Summarizes conversation transcript into dense context to free tokens.],
+  [*Session Transcripts*], [`~/.claude/projects/<id>/*.jsonl`], [Chronological JSONL record of turns, tool calls, and `~/.claude/history.jsonl`.],
+  [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific permissions, model overrides, and local paths.]
+)

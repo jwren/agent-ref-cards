@@ -101,26 +101,26 @@
   ]
 
 
-  #card([Instructions (`AGENTS.md`)])[
-    #text(6.8pt)[Repo instructions & review guardrails loaded Git root to CWD (`AGENTS.override.md` overrides):]
-    #v(1.4pt)
-    #codeblock("# Build & Test Commands
+  #snippet-card(
+    [Instructions (`AGENTS.md`)],
+    [Repo instructions & review guardrails loaded Git root to CWD (`AGENTS.override.md` overrides):],
+    "# Build & Test Commands
 - pytest tests/: Run unit and integration tests
 - flake8 src/: Run lint checks and code style audit
 # Code Style Guidelines
-- Follow PEP 8 standards; enforce explicit type annotations.", size: 6.1pt)
-  ]
+- Follow PEP 8 standards; enforce explicit type annotations.",
+  )
 
 
-  #card([Skills (`$skill` & `SKILL.md`)])[
-    #text(6.8pt)[Progressive-disclosure workflows in `.agents/skills/<name>/SKILL.md` (trigger via `$name`):]
-    #v(1.4pt)
-    #codeblock("---
+  #snippet-card(
+    [Skills (`$skill` & `SKILL.md`)],
+    [Progressive-disclosure workflows in `.agents/skills/<name>/SKILL.md` (trigger via `$name`):],
+    "---
 name: code-review
 description: Systematic PR diff analysis and lint inspection workflow
 ---
-# Instructions ...", size: 6.1pt)
-  ]
+# Instructions ...",
+  )
 
 
   #card([Hooks (`hooks.json` / `[hooks]`)])[
@@ -138,17 +138,14 @@ description: Systematic PR diff analysis and lint inspection workflow
 ]
 
 
-#card("Configuration & Workspace Architecture", inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt))[
-  #ref-table(
-    columns: (0.95fr, 1.62fr, 2.28fr),
-    inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
-    headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
-    [*`AGENTS.md`*], [`<repo>/AGENTS.md`, `AGENTS.override.md`], [Project guide & review rules aggregated from Git root down to CWD on launch.],
-    [*Config & Profiles*], [`~/.codex/config.toml`, `<name>.config.toml`], [Global defaults, standalone `--profile` files, and trusted `.codex/config.toml` overrides.],
-    [*Hooks & Policy*], [`.codex/hooks.json`, `requirements.toml`], [Hash-verified lifecycle hooks and non-overridable MDM/admin `requirements.toml` ceilings.],
-    [*Rules & Subagents*], [`.codex/rules/*.rules`, `.codex/agents/*.toml`], [Starlark `prefix_rule` command policies (`forbidden` $succ$ `prompt` $succ$ `allow`) and custom subagents.],
-    [*Session History*], [`~/.codex/sessions/`], [Persistent session logs backing `/resume`, `/fork`, `/recap`, and `/compact`.],
-    [*Skills & Plugins*], [`.agents/skills/`, `~/.codex/plugins/`], [Progressive-disclosure `SKILL.md` workflows (`$skill`) and portable `plugin.json` bundles.]
-  )
-  #note(fill: luma(60))[*Storage Paths*: Global `~/.codex/` (`$CODEX_HOME`) • Repo Skills `.agents/skills/` • System `/etc/codex/` • Sessions `~/.codex/sessions/`]
-]
+#arch-card(
+  "Configuration & Workspace Architecture",
+  headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
+  footer-note: [*Storage Paths*: Global `~/.codex/` (`$CODEX_HOME`) • Repo Skills `.agents/skills/` • System `/etc/codex/` • Sessions `~/.codex/sessions/`],
+  [*`AGENTS.md`*], [`<repo>/AGENTS.md`, `AGENTS.override.md`], [Project guide & review rules aggregated from Git root down to CWD on launch.],
+  [*Config & Profiles*], [`~/.codex/config.toml`, `<name>.config.toml`], [Global defaults, standalone `--profile` files, and trusted `.codex/config.toml` overrides.],
+  [*Hooks & Policy*], [`.codex/hooks.json`, `requirements.toml`], [Hash-verified lifecycle hooks and non-overridable MDM/admin `requirements.toml` ceilings.],
+  [*Rules & Subagents*], [`.codex/rules/*.rules`, `.codex/agents/*.toml`], [Starlark `prefix_rule` command policies (`forbidden` $succ$ `prompt` $succ$ `allow`) and custom subagents.],
+  [*Session History*], [`~/.codex/sessions/`], [Persistent session logs backing `/resume`, `/fork`, `/recap`, and `/compact`.],
+  [*Skills & Plugins*], [`.agents/skills/`, `~/.codex/plugins/`], [Progressive-disclosure `SKILL.md` workflows (`$skill`) and portable `plugin.json` bundles.]
+)

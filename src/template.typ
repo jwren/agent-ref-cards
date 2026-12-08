@@ -193,6 +193,20 @@
 // Compact/Dense card for master catalog cards
 #let dense-card(..args) = card(dense: true, ..args)
 
+// Code snippet card with lead-in caption and monospace codeblock
+#let snippet-card(
+  title,
+  caption,
+  code,
+  caption-size: 6.8pt,
+  caption-spacing: 1.4pt,
+  code-size: 6.1pt,
+) = card(title)[
+  #text(caption-size)[#caption]
+  #v(caption-spacing)
+  #codeblock(code, size: code-size)
+]
+
 // Reusable Reference Table with smart header auto-bolding & preset-driven inset/zebra defaults
 #let ref-table(
   columns: (),
@@ -236,6 +250,25 @@
     tbl
   }
 }
+
+// Full-width bottom architecture card with tuned inset & muted footer note
+#let arch-card(
+  title,
+  columns: (0.95fr, 1.62fr, 2.28fr),
+  headers: (),
+  inset: (x: 3.6pt, top: 2.8pt, bottom: 2.8pt),
+  table-inset: (x: 2.8pt, top: 2.4pt, bottom: 2.1pt),
+  footer-note: none,
+  ..cells,
+) = card(title, inset: inset)[
+  #ref-table(
+    columns: columns,
+    inset: table-inset,
+    headers: headers,
+    ..cells,
+  )
+  #if footer-note != none { note(fill: luma(60), footer-note) }
+]
 
 // Reusable 2-Column Grid Layout Helper (inherits gutter from handout-doc / master-doc preset)
 #let two-col(
