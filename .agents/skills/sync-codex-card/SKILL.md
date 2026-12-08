@@ -22,10 +22,11 @@ This skill guides agents in auditing, validating, and updating the **OpenAI Code
 
 Cross-check both live docs and local CLI output (when `codex` is installed):
 
-* **OpenAI Codex Docs & CLI Reference**:
+* **OpenAI Codex Docs, Changelog & CLI Reference**:
   `https://developers.openai.com/codex/cli`
+  `https://developers.openai.com/codex/changelog`
   `https://platform.openai.com/docs/codex`
-  `https://github.com/openai/codex`
+  `https://github.com/openai/codex/releases`
 * **Configuration (`config.toml`, `AGENTS.md`, `requirements.toml`)**:
   `https://developers.openai.com/codex/config-basic`
   `https://developers.openai.com/codex/guides/agents-md`
