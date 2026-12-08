@@ -1,0 +1,29 @@
+# Single source of truth for latest upstream software tool versions displayed
+# on reference cards (1-page handouts and master sheets).
+# Use optional `cli_version` when a tool's CLI ships on a separate version track.
+
+# Google Antigravity: https://antigravity.google/docs/changelog.md
+[agy]
+label = "Antigravity"
+version = "2.38.0"
+cli_version = "1.5.16"
+
+# Anthropic Claude Code: https://github.com/anthropics/claude-code/releases
+[claude]
+label = "Claude Code"
+version = "2.1.339"
+
+# OpenAI Codex: https://github.com/openai/codex/releases (also https://developers.openai.com/codex/changelog)
+[codex]
+label = "Codex"
+version = "0.174.0"
+
+# Grok Build (xAI / SpaceX): https://docs.x.ai/build/overview
+[grok-build]
+label = "Grok Build"
+version = "1.0.106"
+
+# Jujutsu (jj): https://github.com/jj-vcs/jj/releases
+[jj]
+label = "jj"
+version = "0.48.0"

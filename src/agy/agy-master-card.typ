@@ -3,7 +3,7 @@
 
 #import "../template.typ": *
 
-#show: master-doc.with(title: "Google Antigravity Reference Card")
+#show: master-doc.with(title: "Google Antigravity Reference Card", tool-key: "agy")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
   #card("Slash Commands")[

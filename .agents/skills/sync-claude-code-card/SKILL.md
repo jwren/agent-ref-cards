@@ -63,7 +63,7 @@ Use web search against `code.claude.com/docs/en/` and local `claude --help` outp
 ### Step 2: Content Synchronization Rules
 * **Master-First Cataloging**: Add new commands/flags to `claude-code-master-card.typ` first, then curate high-frequency updates into `claude-code-card.typ`.
 * **Verbatim Path Accuracy**: Verify exact filenames and directories against `code.claude.com/docs/en/` before editing.
-* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) via [`sync-card-versions`](../sync-card-versions/SKILL.md).
+* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) and update `[claude]` in [`tool-versions.toml`](../../../tool-versions.toml) to the latest upstream release during sync audits.
 * **Template Presets**: Keep `handout-doc` on `claude-code-card.typ` and `master-doc` on `claude-code-master-card.typ` (clean section titles, no numeric prefixes).
 
 ### Step 3: Typography & Print Compliance

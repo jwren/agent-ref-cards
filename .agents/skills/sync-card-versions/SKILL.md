@@ -18,10 +18,12 @@ This skill manages the calendar-versioned date tag (`vYYYY.MM.DD`) stored in the
 ## 1. Version Format & Single Source of Truth
 
 * **Version Format**: `vYYYY.MM.DD` using zero-padded month and day from the current local date (e.g. `v2026.12.06`), or an explicit date requested by the user.
-* **Single Source of Truth (`VERSION`)**: The root [`VERSION`](../../../VERSION) file holds the sole canonical version string (one line, e.g. `v2026.12.06`).
-  * [`src/template.typ`](../../../src/template.typ) reads it automatically via `#let default-version = read("/VERSION").trim()` and passes it as the default `subtitle:` for `ref-doc`.
+* **Single Source of Truth (`VERSION` & `tool-versions.toml`)**:
+  * Root [`VERSION`](../../../VERSION) holds the shared card calendar version (`vYYYY.MM.DD`).
+  * Root [`tool-versions.toml`](../../../tool-versions.toml) holds the latest upstream release version for each software tool (`agy`, `claude`, `codex`, `grok-build`, `jj`, with optional `cli_version` when a tool's CLI ships on a separate version track).
+  * [`src/template.typ`](../../../src/template.typ) reads both automatically (`read("/VERSION")` and `toml("/tool-versions.toml")`) and formats `vYYYY.MM.DD • <Tool> vX.Y.Z` whenever a card passes `tool-key:` (non-tool cards like `egm-card.typ` omit `tool-key` and render just `vYYYY.MM.DD`).
   * Individual `src/*/*-card.typ` files should **omit** `subtitle:` unless intentionally pinning a per-card override.
-  * [`Makefile`](../../../Makefile) lists `VERSION` as a prerequisite on every PDF target so updating `VERSION` automatically rebuilds all PDFs.
+  * [`Makefile`](../../../Makefile) lists both `VERSION` and `tool-versions.toml` in `COMMON_DEPS` so updating either automatically rebuilds all PDFs and previews.
 * **PDF Metadata Propagation**: Because `ref-doc` in `src/template.typ` embeds `subtitle` inside `#set document(description: ...)`, updating `VERSION` automatically updates both the visible subtitle and the PDF's embedded `Subject`/`Description` metadata across all cards.
 
 ---
@@ -36,8 +38,9 @@ This skill manages the calendar-versioned date tag (`vYYYY.MM.DD`) stored in the
    grep -n 'subtitle:' src/*/*-card.typ || true
    ```
 
-### Step 2: Update `VERSION`
-Write the new version string (`vYYYY.MM.DD`) to the root `VERSION` file (and remove any stale per-card `subtitle:` overrides unless the user explicitly requested a partial bump).
+### Step 2: Update `VERSION` & Verify `tool-versions.toml`
+1. Write the new version string (`vYYYY.MM.DD`) to the root `VERSION` file (and remove any stale per-card `subtitle:` overrides unless the user explicitly requested a partial bump).
+2. Verify each tool entry in [`tool-versions.toml`](../../../tool-versions.toml) matches the latest upstream release (not just locally installed binaries) and include the tool version summary in the release commit message, signed tag annotation, and GitHub Release notes.
 
 ### Step 3: Rebuild & Verify All Cards
 1. Rebuild all PDFs and run full 1-page + `>= 6.0pt` font floor + `>= 18.0pt` 4-edge printer margin verification:

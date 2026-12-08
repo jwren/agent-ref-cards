@@ -3,7 +3,7 @@
 
 #import "../template.typ": *
 
-#show: handout-doc.with(title: "Claude Code Reference Card")
+#show: handout-doc.with(title: "Claude Code Reference Card", tool-key: "claude")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Slash Commands")[

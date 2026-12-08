@@ -61,7 +61,7 @@ Use web search against the official URLs above and local `codex --help` output t
 ### Step 2: Content Synchronization Rules
 * **Master-First Cataloging**: Add new commands/flags to `codex-master-card.typ` first, then curate high-frequency updates into `codex-card.typ`.
 * **Remove Retired Items**: Do not keep deprecated flags (`--config`, `--full-auto`, `CODEX.md`) except as brief migration callouts when helpful.
-* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) via [`sync-card-versions`](../sync-card-versions/SKILL.md).
+* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) and update `[codex]` in [`tool-versions.toml`](../../../tool-versions.toml) to the latest upstream release during sync audits.
 * **Template Presets**: Keep `handout-doc` on `codex-card.typ` and `master-doc` on `codex-master-card.typ` (clean section titles, no numeric prefixes).
 
 ### Step 3: Typography & Print Compliance

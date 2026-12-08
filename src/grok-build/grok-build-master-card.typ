@@ -3,7 +3,7 @@
 
 #import "../template.typ": *
 
-#show: master-doc.with(title: "Grok Build Reference Card")
+#show: master-doc.with(title: "Grok Build Reference Card", tool-key: "grok-build")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
   #dense-card("Slash Commands")[

@@ -3,7 +3,7 @@
 
 #import "../template.typ": *
 
-#show: master-doc.with(title: "Anthropic Claude Code Reference Card")
+#show: master-doc.with(title: "Anthropic Claude Code Reference Card", tool-key: "claude")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
   #dense-card("Slash Commands")[

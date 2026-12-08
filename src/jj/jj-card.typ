@@ -5,6 +5,7 @@
 
 #show: handout-doc.with(
   title: "Jujutsu (jj) Reference Card",
+  tool-key: "jj",
   font-size: 6.7pt,
   raw-size: 6.1pt,
   leading: 0.33em,

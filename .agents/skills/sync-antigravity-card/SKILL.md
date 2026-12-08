@@ -64,7 +64,7 @@ Cross-reference `antigravity-guide`, `agy-customizations`, and `changelog.md` to
 ### Step 2: Content Synchronization Rules
 * **Master-First Cataloging**: Add newly released commands, flags, or settings to `agy-master-card.typ` first, then curate high-frequency updates into `agy-ide-card.typ`.
 * **Scope Clarity**: Maintain clear `all` / `cli` / `ide` scope tags on `agy-master-card.typ`.
-* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) via [`sync-card-versions`](../sync-card-versions/SKILL.md).
+* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) and update `[agy]` (`version` and `cli_version`) in [`tool-versions.toml`](../../../tool-versions.toml) to the latest upstream release during sync audits.
 * **Template Presets**: Keep `handout-doc` on `agy-ide-card.typ` and `master-doc` on `agy-master-card.typ` (clean section titles, no numeric prefixes).
 
 ### Step 3: Typography & Print Compliance

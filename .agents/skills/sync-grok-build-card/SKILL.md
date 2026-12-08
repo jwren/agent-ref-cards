@@ -49,7 +49,7 @@ Use web search against the official URLs above and local `grok --help` output to
 
 ### Step 2: Content Synchronization Rules
 * **Master-First Cataloging**: Add new commands/flags to `grok-build-master-card.typ` first (tagged with `tag-all`, `tag-cli`, or `tag-ide`), then curate high-frequency updates into `grok-build-card.typ`.
-* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) via [`sync-card-versions`](../sync-card-versions/SKILL.md).
+* **Version Handling**: Never hardcode `subtitle:` in `.typ` files; manage the shared `vYYYY.MM.DD` date tag in [`VERSION`](../../../VERSION) and update `[grok-build]` in [`tool-versions.toml`](../../../tool-versions.toml) to the latest upstream release during sync audits.
 * **Template Presets**: Keep `handout-doc` on `grok-build-card.typ` and `master-doc` on `grok-build-master-card.typ` (clean section titles, no numeric prefixes).
 
 ### Step 3: Typography & Print Compliance

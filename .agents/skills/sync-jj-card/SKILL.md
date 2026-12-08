@@ -43,7 +43,7 @@ Inspect the latest Jujutsu changelog, CLI docs, and local `jj help` output to ve
 
 ### Step 2: Content & Template Rules
 * **No Deprecated Terms**: Never recommend retired commands (`jj branch`, `jj backout`, `jj checkout`) except as brief parenthetical migration notes.
-* **Version Handling**: Never hardcode `subtitle:` in `jj-card.typ`; manage `vYYYY.MM.DD` in [`VERSION`](../../../VERSION) via [`sync-card-versions`](../sync-card-versions/SKILL.md).
+* **Version Handling**: Never hardcode `subtitle:` in `jj-card.typ`; manage `vYYYY.MM.DD` in [`VERSION`](../../../VERSION) and update `[jj]` in [`tool-versions.toml`](../../../tool-versions.toml) to the latest upstream release during sync audits.
 * **Template Preset**: Preserve `handout-doc` in `src/jj/jj-card.typ` with clean section titles (no numeric prefixes).
 
 ### Step 3: Typography & Print Compliance

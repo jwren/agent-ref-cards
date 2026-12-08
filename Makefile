@@ -9,7 +9,8 @@ AUDIT_SCRIPT := .agents/skills/usability-of-cards/scripts/audit_card_fonts.py
 
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
 VERSION_FILE := VERSION
-COMMON_DEPS := $(TEMPLATE_SRC) $(VERSION_FILE)
+TOOL_VERSIONS_FILE := tool-versions.toml
+COMMON_DEPS := $(TEMPLATE_SRC) $(VERSION_FILE) $(TOOL_VERSIONS_FILE)
 
 # Single source of truth: <alias>:<path-under-src>
 HANDOUT_SPECS := \

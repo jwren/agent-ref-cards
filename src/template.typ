@@ -5,6 +5,7 @@
 // Complies with Typst best practices: clean separation of layout/styling from content.
 
 #let default-version = read("/VERSION").trim()
+#let tool-versions = toml("/tool-versions.toml")
 #let default-author = "Jaime Wren"
 #let default-copyright = "Copyright (c) 2026 Jaime Wren"
 #let default-license = "MIT License"
@@ -252,6 +253,7 @@
 #let ref-doc(
   title: "AI Agent Reference Card",
   subtitle: default-version,
+  tool-key: none,
   author: default-author,
   copyright: default-copyright,
   license: default-license,
@@ -292,6 +294,19 @@
   let eff-footer-size = calc.max(footer-size, resolved-floor)
   let eff-subtitle-size = calc.max(subtitle-size, resolved-floor)
 
+  let resolved-subtitle = if tool-key != none and tool-key in tool-versions {
+    let entry = tool-versions.at(tool-key)
+    let tool-str = entry.label + " v" + entry.version
+    let tool-str = if "cli_version" in entry and entry.cli_version != "" {
+      tool-str + " • CLI v" + entry.cli_version
+    } else {
+      tool-str
+    }
+    if subtitle != "" { subtitle + " • " + tool-str } else { tool-str }
+  } else {
+    subtitle
+  }
+
   min-font-floor.update(resolved-floor)
   card-gap-state.update(card-gap)
   table-zebra-state.update(table-zebra)
@@ -301,8 +316,8 @@
   set document(
     title: title,
     author: author,
-    description: if subtitle != "" {
-      subtitle + " • " + copyright + " (" + license + ")"
+    description: if resolved-subtitle != "" {
+      resolved-subtitle + " • " + copyright + " (" + license + ")"
     } else {
       copyright + " (" + license + ")"
     },
@@ -324,7 +339,7 @@
   align(center)[
     #text(title-size, weight: "bold", font: title-font, fill: brand-color)[#title] \
     #v(title-spacing)
-    #text(eff-subtitle-size, fill: luma(65))[#subtitle]
+    #text(eff-subtitle-size, fill: luma(65))[#resolved-subtitle]
   ]
   v(header-spacing)
   body

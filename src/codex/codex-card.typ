@@ -3,7 +3,7 @@
 
 #import "../template.typ": *
 
-#show: handout-doc.with(title: "OpenAI Codex Reference Card")
+#show: handout-doc.with(title: "OpenAI Codex Reference Card", tool-key: "codex")
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
   #card("Slash Commands")[
