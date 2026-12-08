@@ -6,13 +6,13 @@
 #show: handout-doc.with(
   title: "Jujutsu (jj) Reference Card",
   tool-key: "jj",
-  font-size: 6.7pt,
-  raw-size: 6.1pt,
-  leading: 0.33em,
-  spacing: 0.25em,
-  card-gap: 5.2pt,
-  note-size: 6.2pt,
-  note-spacing: 2.0pt,
+  font-size: 6.9pt,
+  raw-size: 6.3pt,
+  leading: 0.35em,
+  spacing: 0.27em,
+  card-gap: 6.2pt,
+  note-size: 6.3pt,
+  note-spacing: 2.2pt,
 )
 
 #two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
@@ -25,27 +25,28 @@
       [*Operation Log*], [*Reversible History*: Every command appends to `jj op log`, enabling fearless deterministic `jj undo` & `jj redo`.],
       [*First-Class Conflicts*], [*Async Conflicts*: Conflicts never halt rebases; they record inside commits for later resolution.]
     )
+    #note[*Core Workflows*: *Squash* (`desc` $arrow.r$ `new` $arrow.r$ `squash`) • *Edit* (`new` $arrow.r$ `edit` $arrow.r$ `next --edit`)]
   ]
 
 
   #card("Daily Driver Command Reference")[
     #ref-table(
-      columns: (1.45fr, 3.05fr),
+      columns: (1.55fr, 2.95fr),
       headers: ("Command / Action", "Workflow Phase & Execution Contract"),
       [`jj status` (`st`)], [*Inspect Status*: View working edits, `@` Change ID, parent, and conflicts.],
-      [`jj log`], [*Commit Graph*: Topological graph of Change IDs, hashes, bookmarks, and messages.],
-      [`jj diff`], [*Inspect Diffs*: Compare `@` against parent; use `-r <rev>` for any revision.],
+      [`jj log [-r <r>] [-n <N>]`], [*Commit Graph*: Topological graph; filter by revset `-r` or limit count `-n`.],
+      [`jj diff [-r <rev>]`], [*Inspect Diffs*: Compare `@` against parent, or inspect any `<rev>`.],
       [`jj show <rev>`], [*Show Revision*: Display metadata, description, and file diff for `<rev>`.],
       [`jj describe -m "..."`], [*Label Change* (`desc`): Set or update `@` description in-place without advancing.],
-      [`jj new [<rev>]`], [*Advance Work*: Open new empty working copy on `@` or `<rev>` (`-A`/`-B` insert).],
+      [`jj new [<rev>...] [-m]`], [*Advance / Merge*: New empty change on `@`, `trunk()`, or `<r1> <r2>` (megamerge; `-A`/`-B` insert).],
       [`jj commit -m "..."`], [*Describe & Advance* (`ci`): Label `@` and open a new empty change on top.],
       [`jj squash`], [*Fold Backward*: Move edits from `@` into parent (`-i` interactive; `-f`/`-t`).],
       [`jj absorb`], [*Auto-Absorb Stack*: Route each hunk in `@` into the mutable ancestor that wrote it.],
       [`jj restore [<paths>]`], [*Restore File*: Reset path to `@-` (`-f <rev>` source, `-c <rev>` undo rev changes).],
       [`jj split`], [*Partition Change*: Split revision into two commits (`-i` interactive or paths).],
       [`jj rebase -o <dest>`], [*Move History*: Rebase branch (`-b @`), subtree (`-s`), or rev (`-r`) onto `<dest>` (`-A`/`-B`).],
-      [`jj edit <rev>`], [*Edit Past Commit*: Set historical `<rev>` as active working copy `@` (`prev`/`next`).],
-      [`jj revert -r <r> -o @`], [*Reverse Commit*: Apply reverse diff of `<r>` onto `@` (replaces old `backout`).],
+      [`jj edit <rev>`], [*Edit Past Commit*: Set historical `<rev>` as active working copy `@`.],
+      [`jj next` / `prev --edit`], [*Walk Stack*: Step forward or backward across a commit stack in-place.],
       [`jj abandon [<rev>]`], [*Discard Revision*: Delete commit from history; children auto-reparent.]
     )
   ]
@@ -56,18 +57,15 @@
       columns: (1.35fr, 1.05fr, 2.10fr),
       headers: ("Revset Function", "Git Equivalent", "Target Revision Set & Filtering"),
       [`trunk()`], [`origin/main`], [*Integration Head*: Default branch head on `upstream`/`origin`.],
-      [`root()` / `all()`], [*(Genesis)* / `--all`], [*Bounds*: Virtual root commit or all visible commits.],
+      [`all()`], [`--all`], [*Full Graph*: All visible commits in the repository.],
       [`mutable()` / `immutable()`], [*(Local / Locked)*], [*Rewrite Safety*: Editable commits vs locked trunk/tags.],
       [`mine()` / `author(p)`], [`--author=p`], [*Authorship*: Commits by you or matching name/email `p`.],
-      [`empty()` / `merges()`], [*(No diff)* / `--merges`], [*Commit Shape*: No-op commits or merge commits.],
+      [`empty()`], [*(No diff)*], [*Commit Shape*: No-op commits with empty diffs.],
       [`conflicts()` / `divergent()`], [*(Unmerged)*], [*Anomalies*: Unresolved conflicts or divergent Change IDs.],
       [`heads(x)` / `roots(x)`], [*(Tips / Bases)*], [*Boundaries*: Tip-most (`x ~ ::x-`) or base-most commits.],
       [`fork_point(x)`], [`git merge-base`], [*Common Base*: Greatest common ancestor(s) of set `x`.],
-      [`ancestors(x, d)`], [`x~d..x`], [*Depth-Limited*: Ancestors up to depth `d` (also `descendants`).],
-      [`reachable(s, d)`], [*(Subgraph walk)*], [*Scoped Stack*: Commits connected to `s` within domain `d`.],
       [`bookmarks([p])` / `tags([p])`], [`--branches`/`--tags`], [*Ref Targets*: Local bookmarks or tags matching `p`.],
-      [`description(p)` / `files(p)`], [`--grep` / `-- <p>`], [*Content Filter*: Match text, `diff_lines()`, or file paths.],
-      [`present(x)` / `latest(x, n)`], [*(Safe ref)* / `-n`], [*Utilities*: Return `none()` if missing; newest `n` commits.]
+      [`description(p)` / `files(p)`], [`--grep` / `-- <p>`], [*Content Filter*: Match message text, `diff_lines()`, or paths.]
     )
     #note[*Idioms*: `trunk()..@` (branch) • `reachable(@, mutable())` (stack) • `mutable() & ~empty()`]
   ]
@@ -76,35 +74,30 @@
     #ref-table(
       columns: (1.22fr, 1.08fr, 2.20fr),
       headers: ("Symbol / Op", "Git / Set Equiv.", "Resolution, DAG Traversal & Semantics"),
-      [`@` / `<ws>@`], [`HEAD` / worktree], [*Working Copy*: Active commit (`@`) or workspace `<ws>@`.],
-      [`<change>` / `<id>`], [`<sha>` prefix], [*Identifier*: Stable Change ID prefix or hash; `/n` offset.],
+      [`@` / `@-`], [`HEAD` / `HEAD^`], [*Working Copy*: Active commit (`@`) and its parent (`@-`).],
+      [`<change>` / `<id>`], [`<sha>` prefix], [*Identifier*: Stable Change ID prefix or commit hash.],
       [`<name>@<remote>`], [`<remote>/<ref>`], [*Remote Ref*: Remote-tracking bookmark or tag (`main@origin`).],
       [`x-` / `x+`], [`x^` / *(Child)*], [*Parent / Child*: Immediate parent/child (`@--` grandparent).],
       [`::x` / `..x`], [`x` *(ancestors)*], [*Ancestors*: All ancestors (`::x` includes `root()`).],
       [`x::` / `x..`], [*(Descendants)*], [*Descendants / Post*: `x` & descendants, or not ancestors.],
-      [`x::y`], [`--ancestry-path`], [*Lineage Range*: Descendants of `x` that are ancestors of `y`.],
-      [`x..y`], [`x..y`], [*Ancestor Diff*: Ancestors of `y` not ancestors of `x` (`::y ~ ::x`).],
+      [`x::y` / `x..y`], [`--ancestry` / `x..y`], [*Ranges*: Lineage from `x` to `y` (`::`), or `::y ~ ::x` (`..`).],
       [`x | y` / `x & y`], [*Union / Intersect*], [*Set Logic*: Revisions in either (`|`) or both (`&`) sets.],
-      [`x ~ y` / `~x`], [`x ^y` / `--not x`], [*Diff / Negate*: `x` excluding `y`, or all except `x`.],
-      [`kind:pattern`], [`--grep` / glob], [*Pattern Prefix*: `glob:` (default), `exact:`, `substring:`, `regex:` (`-i`).]
+      [`x ~ y` / `~x`], [`x ^y` / `--not x`], [*Diff / Negate*: `x` excluding `y`, or all except `x`.]
     )
-    #note[*Precedence (High $arrow.r$ Low)*: `f(x)` $arrow.r$ `x-`/`x+` $arrow.r$ `kind:p` $arrow.r$ `::`/`..` $arrow.r$ `~x` $arrow.r$ `&`/`~` $arrow.r$ `|`]
   ]
 
 
   #card("Git-to-JJ Direct Translation Matrix")[
     #ref-table(
-      columns: (1.28fr, 1.38fr, 1.84fr),
+      columns: (1.26fr, 1.44fr, 1.80fr),
       headers: ("Git Operation", "Jujutsu Equivalent", "Key Behavioral Difference"),
-      [`git status`], [`jj st` / `jj status`], [Shows active `@` commit metadata automatically.],
       [`git add <file>`], [*(None needed)*], [Working directory edits are auto-recorded.],
-      [`git commit -m`], [`jj ci -m` / `desc -m`], [`ci` labels & advances; `desc` updates in-place.],
-      [`git commit --amend`], [`jj squash`], [Folds edits into parent without index steps.],
-      [`git restore <file>`], [`jj restore <file>`], [Discards uncommitted file edits (resets to `@-`).],
-      [`git checkout -b <b>`], [`jj new; jj b set <b>`], [Separates commit creation from naming.],
-      [`git checkout <rev>`], [`jj new` / `jj edit`], [`new` branches off; `edit` edits in-place.],
+      [`git commit --amend`], [`jj squash`], [Folds `@` edits into parent without index steps.],
+      [`git checkout -b <b>`], [`jj new trunk(); jj b s <b>`], [Branch off trunk; name bookmark when ready.],
+      [`git checkout <rev>`], [`jj new <r>` / `jj edit <r>`], [`new` branches off; `edit` edits in-place.],
+      [`git merge <rev>`], [`jj new @ <rev>`], [Multi-parent `new` merges (or megamerges) branches.],
       [`git stash [pop]`], [`jj new` / `jj squash`], [Stash is obsolete; open change or squash.],
-      [`git rebase -i`], [`jj rebase` / `split` / `arrange`], [Atomic CLI & interactive graph arrangement.],
+      [`git rebase -i`], [`jj rebase` / `split` / `squash`], [Atomic CLI commands replace interactive TODOs.],
       [`git reset --hard`], [`jj undo` / `jj abandon`], [Non-destructive recovery via operation log.]
     )
   ]
@@ -112,13 +105,13 @@
 
   #card("Bookmarks & Remote Synchronization (Git Colocation)")[
     #ref-table(
-      columns: (1.72fr, 2.78fr),
+      columns: (1.88fr, 2.62fr),
       headers: ("Command", "Remote & Bookmark Semantics"),
-      [`jj git init`], [*Colocate Repo*: Init `jj` in Git dir (colocated by default; `--no-colocate`).],
-      [`jj bookmark set <name>`], [*Create / Move* (`b s`): Create or move bookmark to `@` (`b a` advances closest).],
-      [`jj bookmark list` (`b l`)], [*List Bookmarks*: Show local bookmarks and tracked remote targets.],
+      [`jj git clone <url>` / `init`], [*Clone / Colocate*: Clone repo or init `jj` in Git dir (`--no-colocate` opt-out).],
+      [`jj bookmark set <n> [-r @-]`], [*Create / Move* (`b s`): Point `<n>` at `@` or `@-` after `ci`/`new` (`b a` advances).],
+      [`jj bookmark track <n>@origin`], [*Track / Manage*: Track remote bookmark (`b l` list; `b delete`/`forget` remove).],
       [`jj git fetch`], [*Fetch Remote*: Pull updates without modifying active `@`.],
-      [`jj git push [-b | -c @]`], [*Push Remote*: Push tracked bookmarks, `-b`, `-c @`, or `--named <n>=@`.]
+      [`jj git push [-b | -c @]`], [*Push Remote*: Push tracked bookmarks, `-b <n>`, `-c @`, or `--named <n>=@`.]
     )
   ]
 
