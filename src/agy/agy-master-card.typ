@@ -5,7 +5,7 @@
 
 #show: master-doc.with(title: "Google Antigravity Reference Card", tool-key: "agy")
 
-#two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
+#two-col[
   #card("Slash Commands")[
     #ref-table(
       columns: (1.22fr, 0.32fr, 3.26fr),

@@ -5,7 +5,7 @@
 
 #show: master-doc.with(title: "Anthropic Claude Code Reference Card", tool-key: "claude")
 
-#two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
+#two-col[
   #dense-card("Slash Commands")[
     #ref-table(
       columns: (1.06fr, 0.34fr, 3.00fr),

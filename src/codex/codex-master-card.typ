@@ -5,7 +5,7 @@
 
 #show: master-doc.with(title: "OpenAI Codex Reference Card", tool-key: "codex")
 
-#two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
+#two-col[
   #dense-card("Slash Commands")[
     #ref-table(
       columns: (1.05fr, 0.34fr, 3.01fr),

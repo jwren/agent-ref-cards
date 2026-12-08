@@ -15,7 +15,7 @@
   note-spacing: 2.2pt,
 )
 
-#two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
+#two-col[
   #card("Architectural Mental Model (The Paradigm Shifts)")[
     #ref-table(
       columns: (1.18fr, 3.32fr),

@@ -5,7 +5,7 @@
 
 #show: handout-doc.with(title: "Claude Code Reference Card", tool-key: "claude")
 
-#two-col(columns: (1.03fr, 0.97fr), gutter: 8.5pt)[
+#two-col[
   #card("Slash Commands")[
     #ref-table(
       columns: (1.02fr, 0.44fr, 3.04fr),

@@ -26,6 +26,7 @@
 #let table-inset-state = state("ref-doc-table-inset", default-table-inset)
 #let note-size-state = state("ref-doc-note-size", 6.4pt)
 #let note-spacing-state = state("ref-doc-note-spacing", 1.8pt)
+#let col-gutter-state = state("ref-doc-col-gutter", 8.5pt)
 
 // Keyboard shortcut pill (clamped to min-font-floor so relative em sizing never drops below 6.0pt on handouts)
 #let kbd(k, size: auto) = context {
@@ -236,18 +237,21 @@
   }
 }
 
-// Reusable 2-Column Grid Layout Helper
+// Reusable 2-Column Grid Layout Helper (inherits gutter from handout-doc / master-doc preset)
 #let two-col(
   left,
   right,
-  columns: (1.05fr, 0.95fr),
-  gutter: 7pt
-) = grid(
-  columns: columns,
-  gutter: gutter,
-  left,
-  right
-)
+  columns: (1.03fr, 0.97fr),
+  gutter: auto,
+) = context {
+  let resolved-gutter = if gutter == auto { col-gutter-state.get() } else { gutter }
+  grid(
+    columns: columns,
+    gutter: resolved-gutter,
+    left,
+    right,
+  )
+}
 
 // Document Template Wrapper
 #let ref-doc(
@@ -280,6 +284,7 @@
   table-inset: default-table-inset,
   note-size: 6.4pt,
   note-spacing: 1.8pt,
+  col-gutter: 8.5pt,
   brand-color: default-brand-color,
   body
 ) = {
@@ -313,6 +318,7 @@
   table-inset-state.update(table-inset)
   note-size-state.update(note-size)
   note-spacing-state.update(note-spacing)
+  col-gutter-state.update(col-gutter)
   set document(
     title: title,
     author: author,
@@ -364,6 +370,7 @@
   table-inset: default-table-inset,
   note-size: 6.4pt,
   note-spacing: 1.8pt,
+  col-gutter: 8.5pt,
   min-font-size: 6.0pt,
   ..args,
 ) = ref-doc(
@@ -380,6 +387,7 @@
   table-inset: table-inset,
   note-size: note-size,
   note-spacing: note-spacing,
+  col-gutter: col-gutter,
   min-font-size: min-font-size,
   ..args,
 )
@@ -401,6 +409,7 @@
   table-inset: (x: 2.0pt, y: 0.75pt),
   note-size: 4.4pt,
   note-spacing: 0.25pt,
+  col-gutter: 4pt,
   min-font-size: none,
   ..args,
 ) = ref-doc(
@@ -408,6 +417,7 @@
   font-size: font-size,
   title-size: title-size,
   subtitle-size: subtitle-size,
+  title-spacing: title-spacing,
   header-spacing: header-spacing,
   margin: margin,
   leading: leading,
@@ -417,6 +427,7 @@
   table-inset: table-inset,
   note-size: note-size,
   note-spacing: note-spacing,
+  col-gutter: col-gutter,
   min-font-size: min-font-size,
   ..args,
 )

@@ -5,7 +5,7 @@
 
 #show: master-doc.with(title: "Grok Build Reference Card", tool-key: "grok-build")
 
-#two-col(columns: (1.03fr, 0.97fr), gutter: 4pt)[
+#two-col[
   #dense-card("Slash Commands")[
     #ref-table(
       columns: (1.08fr, 0.34fr, 2.98fr),
