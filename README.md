@@ -83,7 +83,7 @@ This repository publishes high-density, print-ready quick reference handout card
   - [`src/egm`](./src/egm/README.md): Elephant-Goldfish Model (EGM) reference card definitions (handout).
   - [`src/grok-build`](./src/grok-build/README.md): Grok Build (CLI/TUI & Desktop IDE) reference card definitions (handout and master catalog).
   - [`src/jj`](./src/jj/README.md): Jujutsu (jj) distributed version control reference card definitions (handout).
-- `assets/fonts`: Bundled typography assets (Roboto, Roboto Mono, Inter, Open Sans) utilized by the Typst compiler.
+- `assets/fonts`: Bundled typography assets (Google Sans, Inter, Open Sans, Plus Jakarta Sans, Roboto, Roboto Mono, Source Serif 4) utilized by the Typst compiler.
 - `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control to keep repository size small).
 - `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `sync-egm-card`, `sync-grok-build-card`, `sync-jj-card`, `typst`, `usability-of-cards`).
 
@@ -127,7 +127,7 @@ pandoc --version
 ```text
 .
 ├── assets/         # Project assets (fonts, previews, etc.)
-│   ├── fonts/      # Bundled font families (Roboto, Roboto Mono, Inter, Open Sans)
+│   ├── fonts/      # Bundled font families (Google Sans, Inter, Open Sans, Plus Jakarta Sans, Roboto, Roboto Mono, Source Serif 4)
 │   └── previews/   # 100 PPI Typst-rendered PNG thumbnails for README.md
 ├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
 │   ├── template.typ        # Reusable typography and layout template component library
@@ -282,9 +282,9 @@ done
 ## FAQ
 
 ### Why create these?
-I’ve had the privilege of speaking at various developer conferences about IDEs and productivity, particularly in the Dart and Flutter ecosystems. At the end of every talk, I give developers the homework of taking home the [JetBrains](https://resources.jetbrains.com/storage/products/intellij-idea/docs/IntelliJIDEA_ReferenceCard.pdf) or [VS Code](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf) keybinding sheets to tape them to their desks to become a better users of their tools.
+I’ve had the privilege of speaking at various developer conferences about IDEs and productivity, particularly in the Dart and Flutter ecosystems. At the end of every talk, I give developers the homework of taking home the [JetBrains](https://resources.jetbrains.com/storage/products/intellij-idea/docs/IntelliJIDEA_ReferenceCard.pdf) or [VS Code](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf) keybinding sheets to tape them to their desks to become better users of their tools.
 
-In 2026, while prepping for a talk on Agent Harnesses, I couldn't find equivalent reference PDFs for slash commands, rules, Skills, and MCPs that I was happy with—- so I built them.
+In 2026, while prepping for a talk on Agent Harnesses, I couldn't find equivalent reference PDFs for slash commands, rules, Skills, and MCPs that I was happy with — so I built them.
 
 ### Where do I download the PDFs, and why aren't they committed to Git?
 Download pre-built PDFs from [GitHub Releases](https://github.com/jwren/agent-ref-cards/releases/latest). Compiled PDFs are excluded via `.gitignore` to keep Git history lightweight and diffable; run `make all` to compile all cards locally in seconds with Typst.
