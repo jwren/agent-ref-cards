@@ -163,7 +163,7 @@ pandoc --version
 ├── Makefile        # Data-driven build, preview, and verification workflows
 ├── VERSION         # Single source of truth for card calendar version (vYYYY.MM.DD)
 ├── tool-versions.toml # Single source of truth for latest upstream tool versions
-└── README.md
+└── README.md       # This file
 ```
 
 ---
