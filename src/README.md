@@ -22,14 +22,16 @@ Root source directory containing all Typst reference card definitions and the co
   - `codeblock(c, size, font)`: Syntax/monospace display box.
   - `subhead(title, ...)` / `note(content, ...)`: Formatted subheaders and annotation callouts.
 - Subdirectories & Component Contracts:
+  - [`a2ui`](./a2ui/README.md): A2UI (Agent-to-User Interface) v1.0 quick reference handout and master catalog cards.
   - [`agy`](./agy/README.md): Google Antigravity 2.0 IDE quick reference handout and master catalog cards.
   - [`claude`](./claude/README.md): Anthropic Claude Code quick reference handout and master catalog cards.
   - [`codex`](./codex/README.md): OpenAI Codex CLI quick reference handout and master catalog cards.
   - [`egm`](./egm/README.md): Elephant-Goldfish Model (EGM) quick reference handout card.
+  - [`grok-build`](./grok-build/README.md): Grok Build (CLI/TUI & Desktop IDE) quick reference handout and master catalog cards.
   - [`jj`](./jj/README.md): Jujutsu (jj) distributed version control quick reference handout card.
 
 ## Invariants
-- **Separation of Style & Content**: Document files (`agy/*.typ`, `claude/*.typ`, `codex/*.typ`, `egm/*.typ`, `jj/*.typ`) consume `template.typ` primitives rather than defining ad-hoc page frames or low-level layout rules.
+- **Separation of Style & Content**: Document files (`a2ui/*.typ`, `agy/*.typ`, `claude/*.typ`, `codex/*.typ`, `egm/*.typ`, `grok-build/*.typ`, `jj/*.typ`) consume `template.typ` primitives rather than defining ad-hoc page frames or low-level layout rules.
 - **Minimum Usability Floor**: `template.typ` primitives enforce a strict minimum legible text floor ($\ge 6.0\text{ pt}$ for annotations/tags/badges, typically $7.0\text{ pt}$ to $7.6\text{ pt}$ for table content).
 - **Consistent Page Geometry**: All handout cards target `us-letter` with physical print-safe margins ($\ge 0.60\text{ cm}$).
 

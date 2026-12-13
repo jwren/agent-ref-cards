@@ -50,6 +50,17 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
       <sub>1-page handout &middot; <a href="src/grok-build/grok-build-card.typ">Source</a></sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/a2ui-card.pdf">
+        <img src="assets/previews/a2ui-card.png" alt="A2UI Reference Card" width="380" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/a2ui-card.pdf"><strong>A2UI (v1.0)</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/a2ui/a2ui-card.typ">Source</a></sub>
+    </td>
+  </tr>
 </table>
 
 ---
@@ -73,10 +84,11 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
 ## System Overview
 Modern, automated Markdown-to-PDF and Typst typesetting pipeline for AI Agent Reference Cards.
 
-This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools and workflows (Google Antigravity, Anthropic Claude Code, OpenAI Codex, Grok Build, Jujutsu `jj`, and the Elephant-Goldfish Model).
+This repository publishes high-density, print-ready quick reference handout cards and comprehensive master catalog cards for modern AI agent developer tools, protocols, and workflows (A2UI, Google Antigravity, Anthropic Claude Code, OpenAI Codex, Grok Build, Jujutsu `jj`, and the Elephant-Goldfish Model).
 
 ## Subdirectories & System Boundaries
 - [`src`](./src/README.md): Central source tree containing card source documents and the shared layout template library (`template.typ`).
+  - [`src/a2ui`](./src/a2ui/README.md): A2UI (Agent-to-User Interface) v1.0 reference card definitions (handout and master catalog).
   - [`src/agy`](./src/agy/README.md): Google Antigravity reference card definitions (IDE handout and master catalog).
   - [`src/claude`](./src/claude/README.md): Anthropic Claude Code reference card definitions (handout and master catalog).
   - [`src/codex`](./src/codex/README.md): OpenAI Codex CLI reference card definitions (handout and master catalog).
@@ -85,7 +97,7 @@ This repository publishes high-density, print-ready quick reference handout card
   - [`src/jj`](./src/jj/README.md): Jujutsu (jj) distributed version control reference card definitions (handout).
 - `assets/fonts`: Bundled typography assets (Google Sans, Inter, Open Sans, Plus Jakarta Sans, Roboto, Roboto Mono, Source Serif 4) utilized by the Typst compiler.
 - `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control to keep repository size small).
-- `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `sync-egm-card`, `sync-grok-build-card`, `sync-jj-card`, `typst`, `usability-of-cards`).
+- `.agents/skills`: Local agent workflows and synchronization skills (`sync-a2ui-card`, `sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `sync-egm-card`, `sync-grok-build-card`, `sync-jj-card`, `typst`, `usability-of-cards`).
 
 ## Global Invariants
 - **Two-Tier Card Architecture**:
@@ -131,6 +143,9 @@ pandoc --version
 │   └── previews/   # 100 PPI Typst-rendered PNG thumbnails for README.md
 ├── src/            # Source Typst (.typ), templates, and Markdown (.md) documents
 │   ├── template.typ        # Reusable typography and layout template component library
+│   ├── a2ui/               # A2UI (Agent-to-User Interface) v1.0 card sources
+│   │   ├── a2ui-card.typ        # A2UI Quick Reference Card (1-Page Handout)
+│   │   └── a2ui-master-card.typ # A2UI Master Reference Card (Comprehensive Catalog)
 │   ├── agy/                # Google Antigravity card sources
 │   │   ├── agy-ide-card.typ    # Antigravity IDE Quick Reference Card (1-Page Handout)
 │   │   └── agy-master-card.typ # Antigravity Master Reference Card (Comprehensive Catalog)
@@ -148,6 +163,8 @@ pandoc --version
 │   └── jj/                 # Jujutsu (jj) card sources
 │       └── jj-card.typ           # Jujutsu Quick Reference Card (1-Page Handout)
 ├── pdfs/           # Generated PDF outputs (not committed to keep repo size small)
+│   ├── a2ui-card.pdf
+│   ├── a2ui-master-card.pdf
 │   ├── agy-ide-card.pdf
 │   ├── agy-master-card.pdf
 │   ├── claude-code-card.pdf
@@ -179,6 +196,7 @@ All compiled PDF outputs are directed into the [`pdfs/`](./pdfs/) directory.
 
 ```bash
 make all                 # Compile all reference cards (quick & master)
+make a2ui                # Compile both A2UI cards (quick & master)
 make agy                 # Compile both Antigravity cards (IDE & master)
 make claude              # Compile both Claude Code cards (quick & master)
 make codex               # Compile both Codex cards (quick & master)
@@ -187,12 +205,17 @@ make grok-build          # Compile both Grok Build cards (quick & master)
 make jj                  # Compile Jujutsu (jj) 1-page handout card
 make verify              # Verify 1-page, >=6.0pt font floor, and 4-edge printer margins
 make audit               # Run verbose font & 4-edge margin audit across all 1-pagers
-make previews            # Regenerate 100 PPI README preview PNGs for all 6 handouts
+make previews            # Regenerate 100 PPI README preview PNGs for all 7 handouts
 make clean               # Clean output PDFs
 ```
 
 ### 1. Compile Reference Cards (CLI)
 
+* **A2UI Cards**:
+  ```bash
+  typst compile --root . --font-path assets/fonts src/a2ui/a2ui-card.typ pdfs/a2ui-card.pdf
+  typst compile --root . --font-path assets/fonts src/a2ui/a2ui-master-card.typ pdfs/a2ui-master-card.pdf
+  ```
 * **Google Antigravity Cards**:
   ```bash
   typst compile --root . --font-path assets/fonts src/agy/agy-ide-card.typ pdfs/agy-ide-card.pdf
@@ -227,6 +250,7 @@ make clean               # Clean output PDFs
 Typst features instant recompilation upon saving changes:
 
 ```bash
+make watch-a2ui          # or make watch-a2ui-master
 make watch-agy           # or make watch-agy-master
 make watch-claude        # or make watch-claude-master
 make watch-codex         # or make watch-codex-master

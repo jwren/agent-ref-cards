@@ -14,6 +14,7 @@ COMMON_DEPS := $(TEMPLATE_SRC) $(VERSION_FILE) $(TOOL_VERSIONS_FILE)
 
 # Single source of truth: <alias>:<path-under-src>
 HANDOUT_SPECS := \
+	a2ui:a2ui/a2ui-card.typ \
 	agy:agy/agy-ide-card.typ \
 	claude:claude/claude-code-card.typ \
 	codex:codex/codex-card.typ \
@@ -22,6 +23,7 @@ HANDOUT_SPECS := \
 	jj:jj/jj-card.typ
 
 MASTER_SPECS := \
+	a2ui-master:a2ui/a2ui-master-card.typ \
 	agy-master:agy/agy-master-card.typ \
 	claude-master:claude/claude-code-master-card.typ \
 	codex-master:codex/codex-master-card.typ \
@@ -43,6 +45,7 @@ HANDOUT_PREVIEWS := $(foreach s,$(HANDOUT_SPECS),$(call _spec_png,$(s)))
 PDFS             := $(foreach s,$(ALL_SPECS),$(call _spec_pdf,$(s)))
 
 .PHONY: all clean verify audit previews help \
+        a2ui a2ui-quick a2ui-master \
         agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
@@ -89,6 +92,7 @@ $(foreach s,$(MASTER_SPECS),$(eval $(call MASTER_ALIAS_RULES,$(call _spec_alias,
 $(foreach s,$(HANDOUT_SPECS),$(eval $(call PREVIEW_RULES,$(call _spec_rel,$(s)),$(call _spec_stem,$(s)))))
 
 # Group & convenience aliases (backwards-compatible)
+a2ui: a2ui-quick a2ui-master
 agy: agy-quick agy-master
 agy-ide: agy-quick
 watch-agy-ide: watch-agy
@@ -133,7 +137,10 @@ help:
 	@echo "  make all                 - Compile all reference cards to pdfs/"
 	@echo "  make verify              - Verify 1-page, >=6.0pt font floor, and 4-edge printer margins"
 	@echo "  make audit               - Run verbose font & 4-edge margin audit across all 1-pagers"
-	@echo "  make previews            - Regenerate 100 PPI README preview PNGs for all 6 handouts"
+	@echo "  make previews            - Regenerate 100 PPI README preview PNGs for all 7 handouts"
+	@echo "  make a2ui                - Compile both A2UI cards (quick & master)"
+	@echo "  make a2ui-quick          - Compile A2UI 1-page handout card"
+	@echo "  make a2ui-master         - Compile A2UI master catalog card"
 	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
 	@echo "  make agy-quick           - Compile Antigravity IDE 1-page handout card"
 	@echo "  make agy-ide             - Compile Antigravity IDE 1-page handout card"
@@ -151,6 +158,8 @@ help:
 	@echo "  make grok-build-master   - Compile Grok Build master catalog card"
 	@echo "  make jj                  - Compile Jujutsu (jj) 1-page handout card"
 	@echo "  make jj-quick            - Compile Jujutsu (jj) 1-page handout card"
+	@echo "  make watch-a2ui          - Live watch A2UI handout card"
+	@echo "  make watch-a2ui-master   - Live watch A2UI master card"
 	@echo "  make watch-agy           - Live watch Antigravity IDE handout card"
 	@echo "  make watch-agy-ide       - Live watch Antigravity IDE handout card"
 	@echo "  make watch-agy-master    - Live watch Antigravity master card"
