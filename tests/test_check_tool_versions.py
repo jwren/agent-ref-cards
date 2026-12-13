@@ -200,6 +200,13 @@ version = "0.48.0"
         self.assertEqual(spec.repo, "google/elephant-goldfish-model")
         self.assertEqual(spec.card_files, ("src/egm/egm-card.typ",))
 
+    def test_a2ui_spec_is_registered(self) -> None:
+        spec = ctv.TOOL_SPECS["a2ui"]
+        self.assertEqual(spec.sync_skill, "/sync-a2ui-card")
+        self.assertEqual(spec.strategy, "manual")
+        self.assertEqual(spec.repo, "google/A2UI")
+        self.assertEqual(spec.card_files, ("src/a2ui/a2ui-master-card.typ", "src/a2ui/a2ui-card.typ"))
+
 
 if __name__ == "__main__":
     unittest.main()

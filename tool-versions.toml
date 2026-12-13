@@ -2,6 +2,11 @@
 # on reference cards (1-page handouts and master sheets).
 # Use optional `cli_version` when a tool's CLI ships on a separate version track.
 
+# A2UI (Agent-to-User Interface): https://a2ui.org/specification/v1_0/protocol-specification/
+[a2ui]
+label = "A2UI"
+version = "1.0"
+
 # Google Antigravity: https://antigravity.google/docs/changelog.md
 [agy]
 label = "Antigravity"

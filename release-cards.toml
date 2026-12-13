@@ -35,3 +35,8 @@ label = "Jujutsu (jj)"
 pdf = "pdfs/egm-card.pdf"
 tool_key = "egm"
 label = "Elephant-Goldfish Model (EGM)"
+
+[[cards]]
+pdf = "pdfs/a2ui-card.pdf"
+tool_key = "a2ui"
+label = "A2UI (Agent-to-User Interface)"

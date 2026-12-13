@@ -43,10 +43,18 @@ class RepoInvariantTests(unittest.TestCase):
         for key, spec in ctv.TOOL_SPECS.items():
             entry = tv_data[key]
             self.assertTrue(str(entry.get("label", "")).strip(), f"Missing label for [{key}]")
-            self.assertIsNotNone(
-                ctv.parse_semver(str(entry.get("version", ""))),
-                f"Invalid SemVer for [{key}].version: {entry.get('version')!r}",
-            )
+            ver_str = str(entry.get("version", "")).strip()
+            if spec.strategy == "manual":
+                self.assertRegex(
+                    ver_str,
+                    r"^\d+\.\d+(?:\.\d+)?(?:-[0-9A-Za-z.-]+)?$",
+                    f"Invalid version for manual spec [{key}].version: {ver_str!r}",
+                )
+            else:
+                self.assertIsNotNone(
+                    ctv.parse_semver(ver_str),
+                    f"Invalid SemVer for [{key}].version: {ver_str!r}",
+                )
             for rel_card in spec.card_files:
                 self.assertTrue(
                     (REPO_ROOT / rel_card).is_file(),

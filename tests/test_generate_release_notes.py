@@ -38,6 +38,7 @@ class AllowlistValidationTests(unittest.TestCase):
                 "pdfs/grok-build-card.pdf",
                 "pdfs/jj-card.pdf",
                 "pdfs/egm-card.pdf",
+                "pdfs/a2ui-card.pdf",
             ],
         )
         for pdf in pdfs:
@@ -243,6 +244,7 @@ class ReleaseNotesRenderingTests(unittest.TestCase):
                 "pdfs/grok-build-card.pdf",
                 "pdfs/jj-card.pdf",
                 "pdfs/egm-card.pdf",
+                "pdfs/a2ui-card.pdf",
             ],
         )
 

@@ -157,6 +157,14 @@ class ToolSpec:
 
 
 TOOL_SPECS: dict[str, ToolSpec] = {
+    "a2ui": ToolSpec(
+        key="a2ui",
+        sync_skill="/sync-a2ui-card",
+        card_files=("src/a2ui/a2ui-master-card.typ", "src/a2ui/a2ui-card.typ"),
+        strategy="manual",
+        repo="google/A2UI",
+        source_url="https://a2ui.org/specification/v1_0/protocol-specification/",
+    ),
     "agy": ToolSpec(
         key="agy",
         sync_skill="/sync-antigravity-card",
