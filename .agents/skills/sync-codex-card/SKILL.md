@@ -40,9 +40,9 @@ Cross-check both live docs and local CLI output (when `codex` is installed):
 ### Step 1: Research Current Release Specifications
 Use web search against the official URLs above and local `codex --help` output to verify:
 
-* **Slash Commands**: `/init`, `/new`, `/clear`, `/plan`, `/goal`, `/review`, `/compact`, `/model`, `/permissions`, `/agents`, `/subagents`, `/skills`, `/hooks`, `/plugins`, `/diff`, `/fork`, `/ps`, `/stop`, `/btw`, `/copy`, `/status`, `/usage`, `/recap`, `/resume`, `/mcp`, `/exit`.
-* **CLI Subcommands, Flags & Triggers**: `codex`, `codex exec` (`--json`), `codex review`, `codex resume` / `fork` (`--last`), `-c k=v`, `-p <profile>`, `-s <sandbox>`, `-a <approval>`, `--add-dir`, `--worktree`, `--oss`, `--approve-for-me`, `--yolo`, `!cmd`, `@path`, `$skill`.
-* **Keybindings**: `Tab`, `Shift+Tab`, `Shift+Enter` / `Ctrl+J`, `Esc` / `Esc Esc`, `Ctrl+C`, `Ctrl+D`, `Ctrl+G`, `Ctrl+O`, `Ctrl+L`, `Ctrl+R`, `↑` / `↓`.
+* **Slash Commands**: `/init`, `/new`, `/clear`, `/plan`, `/goal`, `/persistent`, `/review`, `/compact`, `/model` (`GPT-6.3 Astra` default), `/permissions`, `/agents`, `/subagents`, `/skills`, `/hooks`, `/plugins`, `/diff` (worktree-wide), `/fork`, `/ps`, `/stop`, `/btw`, `/copy`, `/status`, `/usage`, `/recap`, `/resume`, `/mcp` (`/mcp login` autocomplete), `/exit`.
+* **CLI Subcommands, Flags & Triggers**: `codex`, `codex exec` (`--json`, `--cloud`, `--env`), `codex review`, `codex resume` / `fork` (`--last`), `-p <profile>`, `-s <sandbox>`, `-a <approval>`, `--add-dir`, `--worktree`, `--oss`, `--approve-for-me`, `--yolo`, `!cmd`, `@path`, `$skill` (`-c`/`--config` deprecated to legacy keys only; `codex cloud` and `codex apply` removed in `v0.175.0`).
+* **Keybindings**: `Tab` (autocomplete / steer turn while busy or sleeping), `Shift+Tab`, `Shift+Enter` / `Ctrl+J`, `Esc` / `Esc Esc`, `Ctrl+X O` (hide both sidebars), `Ctrl+C`, `Ctrl+D`, `Ctrl+G`, `Ctrl+O`, `Ctrl+L`, `Ctrl+R`, `↑` / `↓`.
 * **Sandbox & Approval Policies**:
   * Sandbox (`-s`): `read-only`, `workspace-write`, `danger-full-access`.
   * Approval (`-a`): `on-request`, `never` (verify retired `untrusted` / `--full-auto` status).
@@ -55,8 +55,8 @@ Use web search against the official URLs above and local `codex --help` output t
   * Config & Profiles: `.codex/config.toml` (trusted), `<name>.config.toml` vs `~/.codex/config.toml`, `/etc/codex/`.
   * Hooks: `.codex/hooks.json` (`trusted_hash`), `[hooks]` vs `~/.codex/hooks.json`, `/etc/codex/`.
   * MCP: `[mcp_servers.<name>]` in `config.toml` (`codex mcp`).
-  * Plugins: `.codex-plugin/plugin.json` vs `~/.codex/plugins/`, `~/.agents/plugins/`.
-  * Enterprise Ceiling: `requirements.toml` (MDM/admin) $\succ$ CLI `-c` $\succ$ Project $\succ$ Profile $\succ$ User $\succ$ System.
+  * Plugins: `plugin.json` (supports hooks in `v0.175.0+`; legacy `.codex-plugin/plugin.json`) vs `~/.codex/plugins/`, `~/.agents/plugins/`.
+  * Enterprise Ceiling: `requirements.toml` (MDM/admin) $\succ$ CLI flags $\succ$ Project $\succ$ Profile $\succ$ User $\succ$ System.
 
 ### Step 2: Content Synchronization Rules
 * **Master-First Cataloging**: Add new commands/flags to `codex-master-card.typ` first, then curate high-frequency updates into `codex-card.typ`.

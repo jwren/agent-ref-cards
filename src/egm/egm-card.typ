@@ -35,6 +35,7 @@
       [`/egm-review`], [*Adversarial Review*: Execute 5-stage zero-context audit (Zoom Out $arrow.r$ Comprehension $arrow.r$ Design $arrow.r$ Intermediate $arrow.r$ Readiness).],
       [`/egm-review-loop`], [*Review Driver*: Orchestrate repeated review cycles between Goldfish auditors and Elephant resolver until clean.],
       [`/egm-resolve`], [*Elephant Resolution*: Classify findings (`CONTEST` vs `PROPOSE FIX`), apply textual repairs, and write report.],
+      [`/egm-lite`], [*Lightweight Protocol*: Rapid 5-step flow (critique, checklist, edit, Goldfish diff review, resolve) for small tasks.],
       [`/egm-bootstrap`], [*Codebase Docs*: Bottom-up discovery (`egm-bootstrap-orchestrator`) generating Peanuts & Hay.],
       [`/egm-drift-report`], [*Drift Detection*: Compare design specs and README contracts against codebase implementation to flag divergence.]
     )

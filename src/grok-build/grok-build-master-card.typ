@@ -45,16 +45,16 @@
       headers: ("Command / Flag / Key", "Operation & Modality"),
       [`grok`], [Launch interactive fullscreen Grok Build TUI in current directory.],
       [`grok -p "..."`], [Headless single-turn run (`--single`, `--output-format json|stream-json`).],
-      [`grok -c` / `-r [id]`], [Continue latest CWD session or resume by ID (`--fork-session`, `--restore-code`).],
+      [`grok -c` / `-r` / `--fork`], [Continue latest CWD, resume, or fork by ID (`--fork-session`, `--restore-code`).],
       [`grok -w [name]`], [Start session in new Git worktree (`--worktree-ref <ref>`; `grok worktree`).],
       [`grok dashboard`], [Open the live Agent Dashboard view directly at startup.],
       [`grok inspect`], [Show discovered rules, hooks, plugins, and MCP servers (`--json`).],
       [`grok mcp <cmd>`], [Manage MCP servers (`list`, `add`, `remove`, `list-tools`, `login`, `doctor`).],
       [`grok plugin <cmd>`], [Manage plugins (`list`, `install`, `uninstall`, `update`, `validate`, `marketplace`).],
-      [`grok sessions`], [List, search, or delete saved sessions (`list`, `search`, `delete`; `grok export`).],
+      [`grok sessions`], [List, search, or restore saved sessions (`grok export` to Markdown).],
       [`grok memory` / `du`], [Manage cross-session memory or inspect `~/.grok` disk usage (`grok usage`).],
       [`grok agent <cmd>`], [Run headless agent (`stdio` ACP, `headless` WS relay, `serve`, `leader`).],
-      [`grok login` / `update`], [Authenticate (`--oauth`, `--device-auth`), `grok doctor`, `update`, or `setup`.],
+      [`grok login` / `update`], [Authenticate (`--oauth`), `grok doctor`, `update`, `setup`, or `leader`.],
       [`grok clone` / `worker`], [Lazy-clone repo via grove (NFS/FUSE) or run Cursor private worker.],
       [`-m <id>` / `--effort`], [Select model ID (`grok models`) and `--reasoning-effort` level.],
       [`--permission-mode`], [Set `default`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions`, or `plan`.],
@@ -108,7 +108,7 @@
       [*Hooks*], [`.grok/hooks/*.json`], [`~/.grok/hooks/*.json` (Cursor/Claude compat)],
       [*Config*], [Discovered via `grok inspect`], [`~/.grok/config.toml`],
       [*MCP Servers*], [`.cursor/mcp.json` (compat)], [`~/.grok/config.toml` (`grok mcp`)],
-      [*Plugins*], [`--plugin-dir <path>`], [`~/.grok/plugins/` (`grok plugin`)],
+      [*Plugins*], [`grok plugin install`], [`~/.grok/plugins/` (`grok plugin`)],
       [*Leader / Home*], [`--leader-socket <path>`], [`~/.grok/leader.sock`, `~/.grok/`]
     )
     #note[*Diagnostics*: Run `grok inspect` (or `grok inspect --json`) in any directory to inspect effective rules, hooks, plugins, and MCP servers.]

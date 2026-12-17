@@ -14,7 +14,7 @@
       [`/clear`, `/reset`, `/new`], tag-all, [Clears conversation history and resets active context memory.],
       [`/compact`], tag-all, [Summarizes conversation history (optional focus prompt) to free context.],
       [`/plan`], tag-all, [Enables read-only plan mode to design and review changes before editing.],
-      [`/review`], tag-all, [Initiates automated code review on uncommitted local git changes or PRs.],
+      [`/review`], tag-all, [Initiates automated code review on diffs or PRs (`/code-review --stack`).],
       [`/model`], tag-all, [Switches active model (`sonnet`, `opus`, `haiku`, `opusplan`, or full ID).],
       [`/effort`], tag-all, [Adjusts reasoning effort depth (`low`, `medium`, `high`, `max`).],
       [`/permissions`], tag-all, [Manages fine-grained tool authorization rules (`allow`, `ask`, `deny`).],
@@ -23,7 +23,7 @@
       [`/skills`], tag-all, [Lists and manages available project and user skills (`SKILL.md`).],
       [`/plugin`], tag-all, [Installs, manages, and browses Claude Code plugins and marketplaces.],
       [`/mcp`], tag-all, [Lists, registers, authenticates, and manages connected MCP server tools.],
-      [`/memory`], tag-all, [Inspects and edits `CLAUDE.md` rules and auto-memory files.],
+      [`/memory`], tag-all, [Inspects and edits `CLAUDE.md` rules and auto-memory (incl. web cloud sessions).],
       [`/rewind`, `/undo`], tag-all, [Rolls back conversation history and file changes to an earlier checkpoint.],
       [`/resume`], tag-all, [Lists and resumes previous conversation sessions by ID or name.],
       [`/fork`], tag-all, [Branches current conversation thread into a new parallel session.],
@@ -33,6 +33,7 @@
       [`/help`, `?`], tag-cli, [Opens interactive help panel showing commands, shortcuts, and active modes.],
       [`/diff`], tag-cli, [Opens interactive diff viewer to inspect changes made during the session.],
       [`/btw <q>`], tag-cli, [Asks a quick side question without adding to main conversation history.],
+      [`/changelog`], tag-cli, [Displays Claude Code release notes (alias: `/release-notes`).],
       [`/config`, `/settings`], tag-cli, [Opens interactive settings overlay for model, permissions, and tool preferences.],
       [`/fast`], tag-cli, [Toggles fast mode for direct tool execution without multi-turn planning.],
       [`/doctor`], tag-cli, [Runs environment, Node, and network diagnostics to troubleshoot installation.],
@@ -62,7 +63,7 @@
       [`claude ultrareview`], tag-cli, [Run cloud-hosted multi-agent review (`claude import` imports other agent configs).],
       [`claude --add-dir <path>`], tag-cli, [Add external directories or packages into active context.],
       [`claude --verbose`], tag-cli, [Enable detailed debugging logs and tool execution traces.],
-      [`claude --output-format json`], tag-cli, [Format headless output as structured JSON.],
+      [`claude --output-format json`], tag-cli, [Format headless output as structured JSON (supports `earlier_results`).],
       [`claude --allowedTools <t>`], tag-cli, [Grant immediate permission rules for specified tools.],
       [`claude --disallowedTools <t>`], tag-cli, [Explicitly block execution of specified tools.],
       [`claude --dangerously-skip-permissions`], tag-cli, [Bypass interactive confirmation prompts (isolated CI/containers only).],
@@ -77,6 +78,8 @@
       [#keys("Ctrl+G", "Ctrl+R")], tag-cli, [Edit prompt in external editor (`Ctrl+G`) or reverse history search (`Ctrl+R`).],
       [#keys("Ctrl+O", "Ctrl+C")], tag-cli, [Toggle verbose logs (`Ctrl+O`) or interrupt/clear prompt (`Ctrl+C`).],
       [#kbd("Ctrl+D")], tag-cli, [Exit interactive session (`Ctrl+D` ×2 from empty prompt).],
+      [#keys("Ctrl+X Y", "O", "D")], tag-cli, [Auto-mode blocked action: allow always (`Y`), once (`O`), or deny & continue (`D`).],
+      [#keys("Shift+Left", "Ctrl+]")], tag-cli, [Fullscreen: select text at empty prompt (`Shift+Left`); open link (`Ctrl+]`).],
       [#keys("⌘+Esc", "Ctrl+Esc")], tag-ide, [Jump between active code editor and Claude Code sidebar panel.],
       [#keys("⌥+K", "Alt+K")], tag-ide, [Insert `@file#L1-L2` mention for active editor selection.]
     )
@@ -88,13 +91,13 @@
       columns: (1.05fr, 2.35fr),
       headers: ("Permission Mode", "Behavior & Approval Gates"),
       [`default`], [Prompts for approval on file edits, `Bash`, and network/MCP calls.],
-      [`acceptEdits`], [Auto-approves file edits & basic fs ops; still prompts on general `Bash`.],
+      [`acceptEdits`], [Auto-approves file edits; still prompts on general `Bash` and `mv` commands.],
       [`auto`], [AI classifier auto-approves safe actions and pauses on risky operations.],
       [`plan`], [Read-only exploration & planning until execution plan is approved.],
       [`dontAsk`], [Auto-denies any tool requiring confirmation (locked-down CI scripts).],
       [`bypassPermissions`], [Skips all approval prompts (`--dangerously-skip-permissions`; containers only).]
     )
-    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read(path)`, `Edit(path)`, `Write(path)`, `WebFetch(domain)`, `mcp__<srv>__<tool>`.]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)` (no `xargs`), `Read`, `Edit`, `Write`, `WebFetch`, `mcp__<srv>__<tool>` (per-param rules) • Managed `lockedEffortLevel`.]
   ]
 ][
   #dense-card([Context Mentions (`@` Mentions)])[
@@ -113,7 +116,7 @@
     #ref-table(
       columns: (0.9fr, 1.35fr, 1.35fr),
       headers: ("Customization", "Workspace Path (High Pri)", "Global Path (Fallback)"),
-      [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `rules/`],
+      [*Rules*], [`CLAUDE.md`, `AGENTS.md`, `.claude/rules/`], [`~/.claude/CLAUDE.md`, `rules/`],
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
       [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
       [*Custom Prompts*], [`.claude/commands/`], [`~/.claude/commands/`],
@@ -162,7 +165,7 @@ description: Write docs
 Follow style guide...")
       ]
     )
-    #note[*Precedence*: Project (`.claude/skills/`) $succ$ Global (`~/.claude/skills/`) $succ$ Built-in Defaults.]
+    #note[*Precedence*: Project (`.claude/skills/`) $succ$ Global (`~/.claude/skills/`) $succ$ MCP Server Skills (GA) $succ$ Built-ins.]
   ]
 
 
@@ -173,7 +176,7 @@ Follow style guide...")
       columns: (0.95fr, 0.85fr, 1.7fr),
       headers: ("Event", "Matcher Target", "Purpose & Control Contract"),
       [`SessionStart`], [Session lifecycle], [Run on session start/resume; `stdout` injects dynamic context.],
-      [`UserPromptSubmit`], [Per-turn], [Validate prompt or inject context via `stdout` before model runs.],
+      [`UserPromptSubmit`], [Per-turn], [Validate prompt & `attachments` paths, or inject context via `stdout`.],
       [`PreToolUse`], [Tool regex (`Bash`, `Edit`)], [Gate tool calls; exit `2` or JSON (`deny`/`ask`) blocks execution.],
       [`PermissionRequest`], [Tool regex], [Auto-approve/deny dialogs via JSON `behavior` or `updatedPermissions`.],
       [`PostToolUse`], [Tool regex (`Edit|Write`)], [Post-tool auto-formatters, linters, or feedback text to Claude.],
@@ -181,7 +184,7 @@ Follow style guide...")
       [`Stop` / `SubagentStop`], [Loop / subagent], [Audit completion or block exit if checks/tasks remain unfinished.],
       [`WorktreeCreate`], [Git worktree], [Initialize isolated worktree environment on `claude --worktree`.]
     )
-    #note[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`).]
+    #note[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`) • Supports enterprise hook extensions.]
   ]
 
 
@@ -189,7 +192,7 @@ Follow style guide...")
     #text(4.6pt)[Connects external tool servers, enterprise APIs, and live resources via JSON-RPC.]
     #v(0.3pt)
     #codeblock("{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"]\n    }\n  }\n}")
-    #note[*Precedence*: Local (`~/.claude.json` per-project) $succ$ Project (`.mcp.json`) $succ$ User (`~/.claude.json`).]
+    #note[*Precedence*: Local (`~/.claude.json` per-project) $succ$ Project (`.mcp.json`) $succ$ User (`~/.claude.json`) • `claude mcp get` redacts secrets • Beta events: `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`.]
   ]
 ]
 

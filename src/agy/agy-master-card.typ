@@ -28,16 +28,18 @@
       [`/agents`], tag-cli, [Opens the Agent Manager to monitor or switch background subagents.],
       [`/artifact`], tag-cli, [Opens the interactive Artifact Review panel.],
       [`/btw <q>`], tag-cli, [Asks a side question in the background without interrupting conversation.],
+      [`/changelog`], tag-cli, [Displays cached rolling release notes and version history.],
       [`/clear`, `/new`], tag-cli, [Clears the terminal screen and resets active conversation contexts.],
       [`/config`, `/settings`], tag-cli, [Opens interactive settings overlay for workspace behavior, editor, permissions.],
       [`/context`], tag-cli, [Opens the context token usage and window visualization panel.],
       [`/copy`], tag-cli, [Copies the last agent response to the system clipboard.],
-      [`/credits`, `/usage`, `/quota`], tag-cli, [Displays model quotas and AI credit usage.],
+      [`/credits`, `/usage`, `/quota`], tag-cli, [Displays model quotas and AI credit usage (manual refresh in `v2.41.1+`).],
+      [`/detach`], tag-cli, [Detaches from active session while shared `agy server` continues running.],
       [`/diff`], tag-cli, [Opens interactive diff viewer to inspect turns, file changes, and commits.],
       [`/exit`, `/quit`], tag-cli, [Terminates the active CLI session.],
       [`/fast`], tag-cli, [Executes tasks directly (bypasses planning); ideal for simple, quick requests.],
       [`/feedback`], tag-cli, [Submits product feedback or bug diagnostics from the CLI session.],
-      [`/fork`, `/branch`], tag-cli, [Clones current conversation thread into a new parallel session.],
+      [`/fork`, `/branch`], tag-cli, [Clones current conversation thread into a new parallel session (App forks in UI).],
       [`/help`], tag-cli, [Opens the help panel showing commands and shortcuts in the CLI.],
       [`/hooks`], tag-cli, [Inspects and browses active lifecycle script hooks in the session.],
       [`/keybindings`], tag-cli, [Opens interactive keyboard shortcut editor.],
@@ -63,10 +65,13 @@
       columns: (1.05fr, 2.1fr),
       headers: ("Flag / Key", "Operation & Modality"),
       [`agy`], [Launch interactive Antigravity CLI session in current directory.],
+      [`agy agentview`], [Open full-screen split view of conversations (`Alt+[`; `--needs-you`).],
+      [`agy server <cmd>`], [Manage shared local CLI server (`start|status|stop|restart|run`; `--server`/`--no-server`).],
+      [`agy --hub`], [Serve embedded Web UI on local port (`--hub-port`, default `4400`).],
       [`agy -p "prompt"`], [Execute single headless print command and exit (pair with `--add-dir`).],
       [`agy -c / --continue`], [Resume target conversation from local workspace cache.],
       [`agy --agent <name>`], [Run specific customized agent or subagent workflow.],
-      [`agy --model <name>`], [Specify active Gemini model backend (e.g. Gemini Flash, Gemini Pro).],
+      [`agy --model <name>`], [Specify active Gemini model backend (e.g. Gemini Flash, Pro, Helium).],
       [`agy --sandbox`], [Enforce isolated OS-level kernel sandbox mode for execution.],
       [`agy --dangerously-skip-permissions`], [Bypass interactive approval prompts for automated/trusted environments.],
       [`!cmd`], [Prefix with `!` to run standard shell commands directly in prompt.],
@@ -160,7 +165,8 @@
       [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
       [*MCP Config*], [`plugins/<name>/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
       [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
-      [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`]
+      [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`],
+      [*CLI Themes*], [—], [`~/.gemini/antigravity-cli/themes/`]
     )
     #note[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
   ]
@@ -231,7 +237,7 @@ You are an expert security review subagent. Focus on finding vulnerabilities..."
       [`PostInvocation`], [N/A (flat array)], [Inspect model outputs; control loop (`force_continue` or `terminate`).],
       [`Stop`], [N/A (flat array)], [Block termination if tasks/tests remain (`decision: "continue"`).]
     )
-    #note[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`).]
+    #note[*Precedence*: Workspace (`.agents/hooks.json`) $succ$ Global (`~/.gemini/config/hooks.json`) • Agent Plugins 1.1.0 `hooks.json` (`UserPromptSubmit`) • *SDK*: `InspectHook`, `DecideHook`, `TransformHook`.]
   ]
 
 

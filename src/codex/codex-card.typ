@@ -13,9 +13,9 @@
       [`/init`], tag-all, [Scaffold starter `AGENTS.md` in current repo.],
       [`/compact`], tag-all, [Summarize history to free context tokens.],
       [`/plan`], tag-all, [Toggle planning mode before editing code.],
-      [`/goal`], tag-all, [Set, pause, resume, or clear autonomous goal.],
+      [`/goal`], tag-all, [Set, pause, or resume goal (`/persistent` mode).],
       [`/review`], tag-all, [Audit workspace diffs or PRs for issues.],
-      [`/model`], tag-all, [Switch model (GPT-6.2 Sol/Astra, Luna).],
+      [`/model`], tag-all, [Switch model (GPT-6.3 Astra default, Sol, Luna).],
       [`/approve`], tag-all, [Approve retry of recent `AutoReview` denial.],
       [`/memories`], tag-all, [Configure persistent cross-session memories.],
       [`/mcp`], tag-all, [Inspect/login to MCP servers (`/mcp login`).],
@@ -41,7 +41,7 @@
     #ref-table(
       columns: scope-kbd-cols,
       headers: ("Shortcut", "Scope", "Action & Surface View"),
-      [#keys("Tab", "Shift+Tab")], tag-all, [*Complete / Mode*: Autocomplete; cycle modes.],
+      [#keys("Tab", "Shift+Tab")], tag-all, [*Complete / Steer*: Autocomplete/steer turn; cycle.],
       [#keys("Shift+Enter", "Ctrl+J")], tag-all, [*Newline*: Insert line break without submitting.],
       [#keys("Esc", "Esc Esc")], tag-all, [*Stop / Fork*: Stop (`Esc`); edit & fork (`Esc Esc`).],
       [#keys("↑", "↓")], tag-all, [*History*: Scroll through previous prompt entries.],
@@ -49,7 +49,7 @@
       [#kbd("Ctrl+D")], tag-cli, [*Exit Session*: Terminate from empty prompt.],
       [#kbd("Ctrl+G")], tag-cli, [*External Editor*: Draft in `$VISUAL` / `$EDITOR`.],
       [#kbd("Ctrl+O")], tag-cli, [*Copy Output*: Copy last response (`/copy`).],
-      [#kbd("Ctrl+L")], tag-cli, [*Clear View*: Redraw viewport keeping context.],
+      [#kbd("Ctrl+L")], tag-cli, [*Clear / Focus*: Redraw (`Ctrl+L`); hide sidebars (`Ctrl+X O`).],
       [#kbd("Ctrl+R")], tag-cli, [*Reverse Search*: Search through prompt history.],
       [#kbd("!cmd")], tag-cli, [*Shell Command*: Prefix `!` to run shell directly.]
     )
@@ -73,10 +73,10 @@
     #ref-table(
       columns: (1.28fr, 2.72fr),
       headers: ("Flag / Trigger", "Execution Modality or Injected Context"),
-      [`codex exec "..."`], [Run headless task (`--json` stream, `--trust`, `--ephemeral`).],
+      [`codex exec "..."`], [Run headless (`--json`, `--cloud`, `--trust`, `--ephemeral`).],
       [`codex review`], [Run non-interactive code review on local diff or PR.],
       [`codex resume` / `fork`], [Resume or fork session (`--last`, `--cloud`).],
-      [`codex -c k=v` / `-p`], [Override `config.toml` or load `<name>.config.toml` profile.],
+      [`codex -p` / `-c k=v`], [Load `<name>.config.toml` profile (`-c` legacy-only).],
       [`--add-dir` / `--worktree`], [Grant extra write dirs or run in isolated Git worktree.],
       [`codex --oss`], [Route to local providers (Ollama, LM Studio, vLLM).],
       [`@path` / `$skill`], [Attach workspace files/symbols or invoke `SKILL.md` on demand.]
@@ -97,7 +97,7 @@
       [*MCP*], [`[mcp_servers.<name>]` in TOML], [`~/.codex/config.toml` (`codex mcp`)],
       [*Plugins*], [`plugin.json` (`.codex-plugin/`)], [`~/.codex/plugins/`, `~/.agents/plugins/`]
     )
-    #note[*Ceiling*: `requirements.toml` (MDM/admin) $succ$ *Defaults*: CLI `-c` $succ$ Project $succ$ Profile $succ$ User $succ$ System.]
+    #note[*Ceiling*: `requirements.toml` (MDM/admin) $succ$ *Defaults*: CLI flags $succ$ Project $succ$ Profile $succ$ User $succ$ System.]
   ]
 
 

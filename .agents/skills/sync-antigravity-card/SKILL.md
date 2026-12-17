@@ -46,8 +46,8 @@ Cross-reference `antigravity-guide`, `agy-customizations`, and `changelog.md` to
 
 * **Slash Commands & Scopes**:
   * **All Surfaces (`all`)**: `/goal`, `/plan`, `/compact`, `/schedule`, `/automation`, `/browser`, `/grill-me`, `/teamwork`, `/swarm`, `/run-workflow`, `/learn`, `/boost`, `/plugin` (confirm retired commands like `/owl` are absent).
-  * **CLI TUI Specific (`cli`)**: `/add-dir`, `/agents`, `/artifact`, `/btw`, `/clear` (`/new`), `/config` (`/settings`), `/context`, `/copy`, `/credits` (`/usage`, `/quota`), `/diff`, `/exit` (`/quit`), `/fast`, `/feedback`, `/fork` (`/branch`), `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model`, `/open`, `/permissions`, `/planning`, `/rename` (`/title`), `/resume` (`/switch`), `/rewind` (`/undo`), `/skills`, `/statusline`, `/tasks`, `/voice` (`/record`).
-* **CLI Flags & IDE Shortcuts**: `agy`, `agy -p`, `agy -c`/`--continue`, `agy --agent`, `agy --model`, `agy --sandbox`, `--dangerously-skip-permissions`, `!cmd`, `@path`, `Tab`/`Shift+Tab`, `⌘+→`, `⌘+I`, `⌘+L`, `⌘+Shift+L`, `⌘+Shift+P`, `Esc`.
+  * **CLI TUI Specific (`cli`)**: `/add-dir`, `/agents`, `/artifact`, `/btw`, `/changelog`, `/clear` (`/new`), `/config` (`/settings`), `/context`, `/copy`, `/credits` (`/usage`, `/quota`), `/detach`, `/diff`, `/exit` (`/quit`), `/fast`, `/feedback`, `/fork` (`/branch`), `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model`, `/open`, `/permissions`, `/planning`, `/rename` (`/title`), `/resume` (`/switch`), `/rewind` (`/undo`), `/skills`, `/statusline`, `/tasks`, `/voice` (`/record`).
+* **CLI Flags & IDE Shortcuts**: `agy`, `agy agentview` (`Alt+[`), `agy server <start|status|stop|restart|run>` (`--server`/`--no-server`), `agy --hub` (`--hub-port`, default `4400`), `agy -p`, `agy -c`/`--continue`, `agy --agent`, `agy --model`, `agy --sandbox`, `--dangerously-skip-permissions`, `!cmd`, `@path`, `Tab`/`Shift+Tab`, `Shift+Backspace`, `⌘+→`, `⌘+I`, `⌘+L`, `⌘+Shift+L`, `⌘+Shift+P`, `Esc`.
 * **Customization Discovery Paths & Precedence**:
   * Rules: `.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md` (CWD to repo root) vs `~/.gemini/config/rules/`.
   * Skills: `.agents/skills/<name>/SKILL.md` vs `~/.gemini/config/skills/`.
@@ -55,8 +55,8 @@ Cross-reference `antigravity-guide`, `agy-customizations`, and `changelog.md` to
   * Sidecars: `plugins/<name>/sidecars/<id>/` vs `~/.gemini/config/sidecars/`.
   * Hooks: `.agents/hooks.json` vs `~/.gemini/config/hooks.json` (and `<plugin_dir>/hooks.json`).
   * MCP: `plugins/<name>/mcp_config.json` vs `~/.gemini/config/mcp_config.json` (Stdio & Streamable HTTP).
-  * Plugins & JSON Configs: `.agents/plugins/<name>/`, `.agents/{skills,plugins}.json` vs `~/.gemini/config/`.
-* **Lifecycle Hooks (`hooks.json`)**: `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` — camelCase JSON stdin/stdout contracts (`allow`, `deny`, `ask`, `force_ask`, `overwrite`, `overwriteResult`, `injectSteps`, `terminate`, `force_continue`, `continue`).
+  * Plugins & JSON Configs: `.agents/plugins/<name>/`, `.agents/{skills,plugins}.json` vs `~/.gemini/config/`; CLI custom themes in `~/.gemini/antigravity-cli/themes/`.
+* **Lifecycle Hooks (`hooks.json`)**: `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop` (plus Agent Plugins 1.1.0 `hooks.json` with `UserPromptSubmit` in CLI `v1.6.1+`) — camelCase JSON stdin/stdout contracts (`allow`, `deny`, `ask`, `force_ask`, `overwrite`, `overwriteResult`, `injectSteps`, `terminate`, `force_continue`, `continue`); Python SDK `google-antigravity` provides `InspectHook`, `DecideHook`, `TransformHook`.
 * **Security & Execution Modes**: `always-proceed`, `request-review`, `strict`, `proceed-in-sandbox`; `Deny` $\succ$ `Ask` $\succ$ `Allow`; OS sandboxes (`sandbox-exec`, `nsjail`, AppContainer).
 * **Context Mentions (`@`)**: `@file`/`@path`, `@conversation`, `@rules`, `@rules:<name>`, `@git`/`@diff`, `@terminal`, `@problems`, `@mcp`.
 * **Workflow Artifacts & `<appData>` Roots**: `implementation_plan.md`, `walkthrough.md`, `*.webp`, `knowledge/metadata.json`, `.system_generated/logs/transcript.jsonl`, `scratch/`; base roots `~/.gemini/antigravity-cli/`, `~/.gemini/antigravity-ide/`, `~/.gemini/antigravity/`.

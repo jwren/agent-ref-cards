@@ -21,7 +21,7 @@ Cross-check the upstream repository and any locally installed EGM plugin/subagen
 
 * **Upstream Repository**:
   `https://github.com/google/elephant-goldfish-model`
-  * Skills: `skills/` (`/egm-brainstorm`, `/egm-draft`, `/egm-review`, `/egm-review-loop`, `/egm-resolve`, `/egm-bootstrap`, `/egm-drift-report`)
+  * Skills: `skills/` (`/egm-brainstorm`, `/egm-draft`, `/egm-review`, `/egm-review-loop`, `/egm-resolve`, `/egm-lite`, `/egm-bootstrap`, `/egm-drift-report`)
   * Goldfish Reviewer Personas: `agents/`
   * Evaluation Standards: `resources/document_standards/`
 * **Local Plugin / Subagents** *(if installed)*:
@@ -35,7 +35,7 @@ Cross-check the upstream repository and any locally installed EGM plugin/subagen
 Inspect `google/elephant-goldfish-model` (and installed EGM subagents if present) to verify:
 
 * **Core Metaphors**: The Elephant (deep context & drafting), The Goldfish (zero-context stateless reviewer), The Human (owns outcomes), Peanuts (leaf component `README.md` contracts), Hay (parent blueprint rollups).
-* **EGM Skills & Slash Commands**: `/egm-brainstorm`, `/egm-draft`, `/egm-review`, `/egm-review-loop`, `/egm-resolve`, `/egm-bootstrap`, `/egm-drift-report` (check for any newly added or renamed workflow skills).
+* **EGM Skills & Slash Commands**: `/egm-brainstorm`, `/egm-draft`, `/egm-review`, `/egm-review-loop`, `/egm-resolve`, `/egm-lite`, `/egm-bootstrap`, `/egm-drift-report` (check for any newly added or renamed workflow skills).
 * **Goldfish Reviewer Personas (`agents/*.md`)**: Verify hyphenated `egm-*` agent IDs and roles: `egm-zoom-out`, `egm-comprehension`, `egm-design`, `egm-implementation-readiness`, `egm-codebase-details`, `egm-inventive-catalyst`, `egm-structural`, `egm-style`, `egm-synthesizer`, and `egm-bootstrap-orchestrator`.
 * **Evaluation Standards (`resources/document_standards/`)**: `feature-spec`, `implementation-readiness`, `zoom-out`, `heilmeier`, `re-implementation`.
 * **Operational Invariants (Golden Rules)**: Artifact-First Delivery, Anti-Glazing Directive, Silent Guard & No Meta, One Question at a Time, Contradiction Auditing, Plain-English Standard.

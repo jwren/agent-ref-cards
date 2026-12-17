@@ -68,7 +68,7 @@
       columns: (1.28fr, 2.72fr),
       headers: ("Command / Flag", "Execution Modality or Diagnostics"),
       [`grok -p "..."`], [Run single-turn headless (`--output-format json`).],
-      [`grok -c` / `-r [id]`], [Continue latest CWD or resume (`--fork-session`).],
+      [`grok -c` / `-r` / `--fork`], [Continue CWD, resume, or fork session (`--restore-code`).],
       [`grok -w [name]`], [Start in new Git worktree (`--worktree-ref <ref>`).],
       [`grok inspect`], [Show discovered rules, hooks, plugins, MCP (`--json`).],
       [`grok mcp <cmd>`], [Manage MCP (`add`, `list-tools`, `login`, `doctor`).],
@@ -88,7 +88,7 @@
       [*Hooks*], [`.grok/hooks/*.json`], [`~/.grok/hooks/*.json` (Cursor/Claude)],
       [*Config*], [Verified via `grok inspect`], [`~/.grok/config.toml`],
       [*MCP*], [`.cursor/mcp.json` (compat)], [`~/.grok/config.toml` (`grok mcp`)],
-      [*Plugins*], [`--plugin-dir <path>`], [`~/.grok/plugins/` (`grok plugin`)],
+      [*Plugins*], [`grok plugin install`], [`~/.grok/plugins/` (`grok plugin`)],
       [*Leader*], [`--leader-socket <path>`], [`~/.grok/leader.sock`, `~/.grok/`]
     )
     #note[*Audit*: Run `grok inspect --json` to verify active rules, hooks, plugins, & MCP.]

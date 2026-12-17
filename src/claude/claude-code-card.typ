@@ -18,11 +18,11 @@
       [`/model`], tag-all, [Switch model (`sonnet`, `opus`, `haiku`, `opusplan`).],
       [`/effort`], tag-all, [Adjust reasoning effort (`low`, `medium`, `high`, `max`).],
       [`/permissions`], tag-all, [Manage fine-grained tool rules (`allow`/`ask`/`deny`).],
-      [`/mcp`], tag-all, [List, authenticate, and manage connected MCP servers.],
+      [`/mcp`], tag-all, [List, auth, & manage MCP servers (beta events).],
       [`/rewind`], tag-all, [Roll back conversation and code to checkpoint (`/undo`).],
       [`/resume`, `/fork`], tag-all, [Resume saved session or branch into parallel thread.],
       [`/context`], tag-all, [Inspect context usage, loaded memory, & `/cost`.],
-      [`/<skill-name>`], tag-all, [Invoke project, user, or plugin agent skill.],
+      [`/<skill-name>`], tag-all, [Invoke project, user, plugin, or MCP server skill.],
       [`/diff`, `/btw`], tag-cli, [Open interactive diff viewer or ask side question.]
     )
   ]
@@ -56,7 +56,7 @@
       columns: (1.28fr, 2.72fr),
       headers: ("Mode / Rule", "Behavior & Approval Gates"),
       [`default` / `ask`], [Prompt before file edits, `Bash`, and network/MCP calls.],
-      [`acceptEdits`], [Auto-approve file edits; still prompt on general `Bash`.],
+      [`acceptEdits`], [Auto-approve file edits; prompt on `Bash` & `mv`.],
       [`auto` / `allow`], [AI classifier approves safe ops (`auto`) or rule allows (`allow`).],
       [`plan` / `deny`], [Read-only planning (`plan`) or hard-block matching tools (`deny`).],
       [`bypassPermissions`], [Skip all prompts (`--dangerously-skip-permissions`; containers).]
@@ -83,7 +83,7 @@
     #ref-table(
       columns: (0.85fr, 1.50fr, 1.45fr),
       headers: ("Type", "Workspace Path (High Pri)", "Global Path (Fallback)"),
-      [*Rules*], [`CLAUDE.md`, `.claude/rules/*.md`], [`~/.claude/CLAUDE.md`, `rules/`],
+      [*Rules*], [`CLAUDE.md`, `AGENTS.md`, `.claude/rules/`], [`~/.claude/CLAUDE.md`, `rules/`],
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
       [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
       [*Hooks*], [`.claude/settings.json` (`hooks`)], [`~/.claude/settings.json` (`hooks`)],
@@ -121,7 +121,7 @@ description: Systematic PR diff analysis and lint inspection workflow
       columns: (1.12fr, 0.85fr, 1.83fr),
       headers: ("Event", "Matcher", "Purpose & Control Contract"),
       [`SessionStart`], [Session], [Inject startup context via `stdout` on new/resumed session.],
-      [`UserPromptSubmit`], [Per-turn], [Validate prompt or inject context via `stdout` before turn.],
+      [`UserPromptSubmit`], [Per-turn], [Validate prompt/`attachments` or inject via `stdout`.],
       [`PreToolUse`], [`Bash`, `Edit`], [Gate calls; exit `0` allows, exit `2` or JSON denies.],
       [`PermissionRequest`], [Tool regex], [Auto-approve/deny dialogs via JSON `behavior` decision.],
       [`PostToolUse`], [`Edit|Write`], [Run auto-formatters (Prettier/Black) and lint feedback.],

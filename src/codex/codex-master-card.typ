@@ -15,10 +15,10 @@
       [`/plan`], tag-all, [Toggles multi-step planning mode to map changes before executing edits.],
       [`/goal`], tag-all, [Sets, pauses, resumes, edits, or clears a persistent autonomous goal loop.],
       [`/review`], tag-all, [Reviews current workspace changes, diffs, or PRs to spot bugs and issues.],
-      [`/model`], tag-all, [Switches active model (`GPT-6.2 Sol` / `Astra`, `GPT-6 Luna`) and reasoning effort.],
+      [`/model`], tag-all, [Switches active model (`GPT-6.3 Astra` default, `GPT-6.2 Sol`, `GPT-6 Luna`) and effort.],
       [`/approve`], tag-all, [Approves one retry of a recent automatic-review denial (`AutoReview`).],
       [`/memories`], tag-all, [Configures reading from and writing to persistent cross-session memories.],
-      [`/mcp`], tag-all, [Lists, inspects, and authenticates MCP servers (`/mcp login <name>`).],
+      [`/mcp`], tag-all, [Lists, inspects, and authenticates MCP servers (`/mcp login <name>` autocomplete).],
       [`/fork`], tag-all, [Branches current session into a new local chat thread without altering origin.],
       [`/btw`, `/side`], tag-all, [Asks a quick side question or opens a temporary side chat off main thread.],
       [`/feedback`], tag-all, [Sends diagnostic logs and bug reports directly to OpenAI maintainers.],
@@ -26,6 +26,7 @@
       [`/clear`], tag-cli, [Clears terminal viewport and resets active conversation context.],
       [`/recap`], tag-cli, [Generates an on-demand summary of the current conversation state.],
       [`/permissions`], tag-cli, [Views or adjusts approval policy (`on-request`, `never`) and sandbox mode.],
+      [`/persistent`], tag-cli, [Toggles Persistent reasoning mode on or off for the active session.],
       [`/presets`], tag-cli, [Manages and switches saved Codex configuration or harness presets.],
       [`/config`], tag-cli, [Opens interactive preferences UI; inspect merged layers with `/debug-config`.],
       [`/skills`], tag-cli, [Browses, manages, and toggles installed modular Agent Skills (`SKILL.md`).],
@@ -33,7 +34,7 @@
       [`/plugins`], tag-cli, [Lists, enables, disables, and configures installed plugins and extensions.],
       [`/apps`], tag-cli, [Manages connected apps and external tool integrations for the workspace.],
       [`/agents`, `/subagents`], tag-cli, [Opens agent command center to switch threads or manage custom subagents.],
-      [`/diff`], tag-cli, [Displays current Git diffs (including untracked files) in the workspace.],
+      [`/diff`], tag-cli, [Displays staged, unstaged, and untracked Git diffs across the full worktree.],
       [`/worktree`], tag-cli, [Creates or switches isolated Git worktrees for parallel task sessions.],
       [`/copy`], tag-cli, [Copies the latest completed Codex output to clipboard (shortcut `Ctrl+O`).],
       [`/resume`], tag-cli, [Lists and resumes previous saved sessions by ID, name, or timestamp.],
@@ -62,29 +63,30 @@
       columns: (1.18fr, 1.97fr),
       headers: ("Command / Flag / Key", "Operation & Modality"),
       [`codex`], [Launch interactive TUI session in current working directory.],
-      [`codex exec "prompt"`], [Run non-interactive headless task (`codex e`; `--json`, `--trust`, `--ephemeral`).],
+      [`codex exec "prompt"`], [Run headless task (`codex e`; `--json`, `--cloud`, `--trust`, `--ephemeral`).],
       [`codex review`], [Run non-interactive code review on local diff, branch, or PR.],
       [`codex resume` / `fork`], [Resume or fork previous interactive session (`--last`, `--all`, `--cloud`).],
-      [`codex apply`], [Apply latest Codex diff via `git apply` (`codex a`; also `codex cloud`).],
+      [`codex exec --cloud`], [Run or resume scripted Codex Cloud task (`--env <id>`; replaces `cloud`/`apply`).],
       [`codex agents`], [Open the agent command center to browse and switch sessions.],
       [`codex mcp` / `plugin`], [Manage MCP servers (`mcp add`) and plugins (`plugin add`).],
       [`codex sandbox`], [Execute arbitrary commands inside a Codex OS-level sandbox.],
       [`codex execpolicy check`], [Validate Starlark `.rules` files against sample command vectors.],
       [`codex login` / `doctor`], [Authenticate (OAuth/device/API key), diagnose setup, or `codex update`.],
-      [`-m` / `--model <id>`], [Force specific model (e.g. `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-luna`).],
+      [`-m` / `--model <id>`], [Force specific model (e.g. `gpt-6.3-astra` default, `gpt-6.2-sol`, `gpt-6-luna`).],
       [`-p` / `--profile <n>`], [Load standalone profile `$CODEX_HOME/<n>.config.toml`.],
-      [`-c` / `--config k=v`], [Override any `config.toml` option dynamically (`--enable` / `--disable` flags).],
+      [`-c` / `--config k=v`], [Deprecated: override legacy keys only (prefer dedicated flags or `config.toml`).],
       [`-a <pol>` / `-s <mode>`], [Set `--ask-for-approval` (`on-request`, `never`) & `--sandbox` mode.],
-      [`--approve-for-me`], [Auto-review preset (`workspace-write` + `on-request`).],
+      [`--approve-for-me`], [Route approvals via auto-review using the `workspace-write` sandbox.],
       [`--cloud` / `--env <id>`], [Open or resume session on Codex Cloud targeting saved environment.],
       [`--add-dir` / `-C <p>`], [Grant extra write dirs, attach `-i <file>`, or set working dir (`--cd`).],
       [`--worktree` / `--oss`], [Run in isolated Git worktree or route to Ollama / LM Studio / vLLM (`--search`).],
       [`--yolo`], [Alias for `--dangerously-bypass-approvals-and-sandbox` (containers only).],
-      [#keys("Tab", "Shift+Tab")], [Autocomplete (or queue next turn while busy); cycle TUI modes (`Shift+Tab`).],
+      [#keys("Tab", "Shift+Tab")], [Autocomplete (or steer current turn while busy/sleeping); cycle modes (`Shift+Tab`).],
       [#keys("Shift+Enter", "Ctrl+J")], [Insert multiline newline in prompt without submitting.],
       [#keys("Esc", "Esc Esc")], [Stop active turn (`Esc`); edit prior prompt & fork history (`Esc Esc`).],
       [#keys("Ctrl+G", "Ctrl+O")], [Edit draft in external `$EDITOR` (`Ctrl+G`); copy last output (`Ctrl+O`).],
       [#keys("Ctrl+L", "Ctrl+R")], [Clear screen keeping context (`Ctrl+L`); reverse history search (`Ctrl+R`).],
+      [#kbd("Ctrl+X O")], [Hide both sidebars to focus on conversation while preserving prompt draft.],
       [#keys("Ctrl+C", "Ctrl+D")], [Interrupt/close session (`Ctrl+C`); exit from empty prompt (`Ctrl+D`).]
     )
   ]
@@ -101,7 +103,7 @@
       [`never` (`-a`)], [Suppresses interactive prompts; commands stay bounded by active sandbox.],
       [`.rules` (`prefix_rule`)], [Starlark argv-prefix command policy: `forbidden` $succ$ `prompt` $succ$ `allow`.]
     )
-    #note[*Deprecated*: `--full-auto` & `approval_policy = "untrusted"` retired • *Bypass*: `--yolo` (containers only) • *OS*: Landlock/seccomp, sandbox-exec, AppContainer.]
+    #note[*Deprecated*: `--full-auto` & `untrusted` retired • Rerun outside sandbox prompts separately • *Bypass*: `--yolo` (containers only) • *OS*: Landlock, sandbox-exec, AppContainer.]
   ]
 ][
   #dense-card([Composer Triggers (`@`, `$`, `!`, `/`)])[
@@ -130,7 +132,7 @@
       [*MCP Config*], [`[mcp_servers.<name>]` in TOML], [`~/.codex/config.toml` (`codex mcp`)],
       [*Plugins*], [`plugin.json` (`.codex-plugin/` legacy)], [`~/.codex/plugins/`, `~/.agents/plugins/`]
     )
-    #note[*Hard Ceiling*: Enterprise/MDM `requirements.toml` (non-overridable) • *Config Defaults*: CLI `-c` $succ$ Trusted `.codex/config.toml` $succ$ Profile $succ$ User `~/.codex/config.toml` $succ$ `/etc/codex/config.toml` $succ$ Built-ins.]
+    #note[*Hard Ceiling*: Enterprise/MDM `requirements.toml` (non-overridable) • *Config Defaults*: CLI flags $succ$ Trusted `.codex/config.toml` $succ$ Profile $succ$ User `~/.codex/config.toml` $succ$ `/etc/codex/config.toml` $succ$ Built-ins.]
   ]
 
 
@@ -149,7 +151,7 @@
       ],
       [
         #codeblock("# .codex/agents/auditor.toml
-model = \"gpt-6.2-astra\"
+model = \"gpt-6.3-astra\"
 reasoning_effort = \"high\"
 sandbox = \"read-only\"
 instructions = \"Audit PR code.\"")
@@ -239,7 +241,7 @@ prefix_rule(
     [*Config & Profiles*], [`~/.codex/config.toml`, `<name>.config.toml`], [User defaults, standalone `--profile` configs, and trusted project `.codex/config.toml` overrides.],
     [*Governance Ceiling*], [`/etc/codex/requirements.toml` (MDM/Cloud)], [Non-overridable enterprise constraints (allowed profiles, blocked sandboxes, network ceilings).],
     [*Hooks & Exec Rules*], [`.codex/hooks.json`, `.codex/rules/*.rules`], [Hash-verified lifecycle hooks (`trusted_hash`) and Starlark `prefix_rule` execution guardrails.],
-    [*Subagents & Plugins*], [`.codex/agents/*.toml`, `~/.codex/plugins/`], [Specialized parallel worker definitions and portable `plugin.json` skill/MCP bundles.],
+    [*Subagents & Plugins*], [`.codex/agents/*.toml`, `~/.codex/plugins/`], [Specialized parallel worker definitions and portable `plugin.json` skill/MCP/hook bundles.],
     [*Session History*], [`~/.codex/sessions/`], [Persistent session logs supporting `/resume`, `/fork`, `/recap`, and `/compact` summarization.],
     [*Agent Skills*], [`.agents/skills/`, `~/.agents/skills/`], [Progressive-disclosure `SKILL.md` workflows triggered automatically or via `$<skill-name>`.]
   )

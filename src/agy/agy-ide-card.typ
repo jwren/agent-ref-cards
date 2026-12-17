@@ -26,9 +26,10 @@
       [`/<skill-name>`], tag-all, [Invoke project, global, or plugin agent skill.],
       [`/clear`, `/new`], tag-cli, [Clear screen and reset active conversation context.],
       [`/resume`], tag-cli, [Open conversation picker to load prior threads.],
-      [`/fork`, `/branch`], tag-cli, [Clone current thread into a parallel session.],
+      [`/fork`, `/branch`], tag-cli, [Clone thread into parallel session (App forks in UI).],
       [`/rewind`, `/undo`], tag-cli, [Roll back conversation history to prior message.],
       [`/diff`], tag-cli, [Open interactive diff viewer for turns and commits.],
+      [`/detach`], tag-cli, [Detach while shared `agy server` keeps running.],
       [`/model`], tag-cli, [Select active Gemini reasoning model backend.],
       [`/permissions`], tag-cli, [Manage read/write tool and path permissions.]
     )
@@ -44,6 +45,7 @@
       [#keys("Shift+Enter", "Ctrl+J")], tag-cli, [*Newline*: Insert multiline break without submitting.],
       [#kbd("Ctrl+D Ctrl+D")], tag-cli, [*Exit CLI*: Terminate interactive CLI session.],
       [#kbd("!cmd")], tag-cli, [*Shell Command*: Prefix with `!` to run shell directly.],
+      [#kbd("Alt+[")], tag-cli, [*Agent View*: Split view of active chats (`agy agentview`).],
       [#keys("⌘+Shift+P", "Ctrl+Shift+P")], tag-ide, [*Command Palette*: Search actions and settings.],
       [#keys("⌘+P", "Ctrl+P")], tag-ide, [*Quick Open*: Jump immediately to files by name.],
       [#keys("⌘+L", "Ctrl+L")], tag-ide, [*Sidebar Chat*: Focus collaborative agent chat pane.],
