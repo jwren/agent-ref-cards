@@ -15,11 +15,12 @@
       [`/compact`], tag-all, [Summarizes conversation history (optional focus prompt) to free context.],
       [`/plan`], tag-all, [Enables read-only plan mode to design and review changes before editing.],
       [`/review`], tag-all, [Initiates automated code review on diffs or PRs (`/code-review --stack`).],
-      [`/model`], tag-all, [Switches active model (`sonnet`, `opus`, `haiku`, `opusplan`, or full ID).],
+      [`/model`], tag-all, [Switches active model (`opus`, `sonnet`, `haiku`, `fable`, `opusplan`, `[1m]`, or ID).],
       [`/effort`], tag-all, [Adjusts reasoning effort depth (`low`, `medium`, `high`, `max`).],
       [`/permissions`], tag-all, [Manages fine-grained tool authorization rules (`allow`, `ask`, `deny`).],
       [`/hooks`], tag-all, [Inspects and configures deterministic lifecycle hooks interactively.],
       [`/agents`], tag-all, [Lists and configures custom subagents and active subagent workflows.],
+      [`/workflows`], tag-all, [Runs JS dynamic workflows in `.claude/workflows/*.js` (press `p` to resume).],
       [`/skills`], tag-all, [Lists and manages available project and user skills (`SKILL.md`).],
       [`/plugin`], tag-all, [Installs, manages, and browses Claude Code plugins and marketplaces.],
       [`/mcp`], tag-all, [Lists, registers, authenticates, and manages connected MCP server tools.],
@@ -56,7 +57,7 @@
       [`claude`], tag-cli, [Launch interactive TUI session in current working directory.],
       [`claude -p "prompt"`], tag-cli, [Execute single headless command with tools and exit (`--print`).],
       [`claude -c / --continue`], tag-cli, [Resume most recent conversation session from workspace cache.],
-      [`claude --model <id>`], tag-cli, [Set session model alias (`sonnet`, `opus`, `haiku`, `opusplan`) or model ID.],
+      [`claude --model <id>`], tag-cli, [Set model alias (`opus`, `sonnet`, `haiku`, `fable`, `opusplan`, `[1m]`) or ID.],
       [`claude --effort <lvl>`], tag-cli, [Set reasoning effort depth (`low`, `medium`, `high`, `max`).],
       [`claude -w / --worktree`], tag-cli, [Start session in an isolated Git worktree (`.claude/worktrees/<name>`; `--tmux`).],
       [`claude --bg` / `--cloud`], tag-cli, [Run background (`attach`/`logs`/`stop`/`rm`) or cloud session (`--bare`, `--chrome`).],
@@ -119,10 +120,11 @@
       [*Rules*], [`CLAUDE.md`, `AGENTS.md`, `.claude/rules/`], [`~/.claude/CLAUDE.md`, `rules/`],
       [*Skills*], [`.claude/skills/<name>/SKILL.md`], [`~/.claude/skills/`],
       [*Subagents*], [`.claude/agents/*.md`], [`~/.claude/agents/*.md`],
+      [*Workflows*], [`.claude/workflows/*.js`], [`~/.claude/workflows/*.js`],
       [*Custom Prompts*], [`.claude/commands/`], [`~/.claude/commands/`],
       [*Hooks*], [`.claude/settings.json` (`hooks`)], [`~/.claude/settings.json` (`hooks`)],
       [*MCP Config*], [`.mcp.json` (project root)], [`~/.claude.json` (user & local)],
-      [*Plugins*], [`.claude/plugins/<name>/`], [`~/.claude/plugins/`],
+      [*Plugins*], [`.claude-plugin/plugin.json` (`--plugin-dir`)], [`.claude/settings.json` (marketplaces)],
       [*JSON & Keys*], [`.claude/settings[.local].json`], [`~/.claude/settings.json`, `keybindings.json`]
     )
     #note[*Precedence*: CLI Flags $succ$ Local (`settings.local.json`) $succ$ Project (`.claude/`) $succ$ User (`~/.claude/`) $succ$ Managed Defaults. (`CLAUDE.md` concatenates root-to-CWD).]
@@ -170,7 +172,7 @@ Follow style guide...")
 
 
   #dense-card("Hooks")[
-    #text(4.6pt)[Deterministic lifecycle triggers (`command`, `http`, `prompt`, `agent`) via JSON stdin/stdout & exit codes.]
+    #text(4.6pt)[Deterministic lifecycle triggers (`command`, `http`, `mcp_tool`, `prompt`, `agent`, + JS `mods`) via JSON & exit codes.]
     #v(0.3pt)
     #ref-table(
       columns: (0.95fr, 0.85fr, 1.7fr),

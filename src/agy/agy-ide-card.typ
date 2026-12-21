@@ -92,7 +92,7 @@
       headers: ("Type", "Workspace / Plugin Path", "Global Path (Fallback)"),
       [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md`], [`~/.gemini/config/rules/`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
-      [*Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
+      [*Agents*], [`.agents/agents/<name>.md` (or `/agent.md`)], [`~/.gemini/config/agents/`],
       [*Sidecars*], [`plugins/<name>/sidecars/<id>/`], [`~/.gemini/config/sidecars/`],
       [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
       [*MCP*], [`plugins/<name>/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],

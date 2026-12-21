@@ -46,12 +46,12 @@ Cross-reference `antigravity-guide`, `agy-customizations`, and `changelog.md` to
 
 * **Slash Commands & Scopes**:
   * **All Surfaces (`all`)**: `/goal`, `/plan`, `/compact`, `/schedule`, `/automation`, `/browser`, `/grill-me`, `/teamwork`, `/swarm`, `/run-workflow`, `/learn`, `/boost`, `/plugin` (confirm retired commands like `/owl` are absent).
-  * **CLI TUI Specific (`cli`)**: `/add-dir`, `/agents`, `/artifact`, `/btw`, `/changelog`, `/clear` (`/new`), `/config` (`/settings`), `/context`, `/copy`, `/credits` (`/usage`, `/quota`), `/detach`, `/diff`, `/exit` (`/quit`), `/fast`, `/feedback`, `/fork` (`/branch`), `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model`, `/open`, `/permissions`, `/planning`, `/rename` (`/title`), `/resume` (`/switch`), `/rewind` (`/undo`), `/skills`, `/statusline`, `/tasks`, `/voice` (`/record`).
+  * **CLI TUI Specific (`cli`)**: `/add-dir`, `/agents`, `/artifact`, `/btw`, `/changelog`, `/clear` (`/new`), `/config` (`/settings`), `/context`, `/copy`, `/usage` (`/quota`, plus `/credits` for personal Google One AI credits), `/detach`, `/diff`, `/exit` (`/quit`), `/fast`, `/feedback`, `/fork` (`/branch`), `/help`, `/hooks`, `/keybindings`, `/logout`, `/mcp`, `/model` (Gemini 4 Neon/Carbon/Hydrogen, Gemini Helium, Orchestrator), `/open`, `/permissions`, `/planning`, `/rename` (`/title`), `/resume` (`/switch`), `/rewind` (`/undo`), `/skills`, `/statusline`, `/tasks`, `/voice` (`/record`).
 * **CLI Flags & IDE Shortcuts**: `agy`, `agy agentview` (`Alt+[`), `agy server <start|status|stop|restart|run>` (`--server`/`--no-server`), `agy --hub` (`--hub-port`, default `4400`), `agy -p`, `agy -c`/`--continue`, `agy --agent`, `agy --model`, `agy --sandbox`, `--dangerously-skip-permissions`, `!cmd`, `@path`, `Tab`/`Shift+Tab`, `Shift+Backspace`, `⌘+→`, `⌘+I`, `⌘+L`, `⌘+Shift+L`, `⌘+Shift+P`, `Esc`.
 * **Customization Discovery Paths & Precedence**:
   * Rules: `.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md` (CWD to repo root) vs `~/.gemini/config/rules/`.
   * Skills: `.agents/skills/<name>/SKILL.md` vs `~/.gemini/config/skills/`.
-  * Custom Agents: `.agents/agents/<name>/agent.md` vs `~/.gemini/config/agents/`.
+  * Custom Agents: `.agents/agents/<name>.md` (or `<name>/agent.md`, `.agents/agents.json`) vs `~/.gemini/config/agents/`.
   * Sidecars: `plugins/<name>/sidecars/<id>/` vs `~/.gemini/config/sidecars/`.
   * Hooks: `.agents/hooks.json` vs `~/.gemini/config/hooks.json` (and `<plugin_dir>/hooks.json`).
   * MCP: `plugins/<name>/mcp_config.json` vs `~/.gemini/config/mcp_config.json` (Stdio & Streamable HTTP).

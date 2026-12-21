@@ -68,6 +68,7 @@
       [`codex resume` / `fork`], [Resume or fork previous interactive session (`--last`, `--all`, `--cloud`).],
       [`codex exec --cloud`], [Run or resume scripted Codex Cloud task (`--env <id>`; replaces `cloud`/`apply`).],
       [`codex agents`], [Open the agent command center to browse and switch sessions.],
+      [`codex queue` / `remote-control`], [Queue message for an existing session or run `[experimental]` remote-control daemon.],
       [`codex mcp` / `plugin`], [Manage MCP servers (`mcp add`) and plugins (`plugin add`).],
       [`codex sandbox`], [Execute arbitrary commands inside a Codex OS-level sandbox.],
       [`codex execpolicy check`], [Validate Starlark `.rules` files against sample command vectors.],

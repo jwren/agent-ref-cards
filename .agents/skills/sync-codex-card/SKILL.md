@@ -41,7 +41,7 @@ Cross-check both live docs and local CLI output (when `codex` is installed):
 Use web search against the official URLs above and local `codex --help` output to verify:
 
 * **Slash Commands**: `/init`, `/new`, `/clear`, `/plan`, `/goal`, `/persistent`, `/review`, `/compact`, `/model` (`GPT-6.3 Astra` default), `/permissions`, `/agents`, `/subagents`, `/skills`, `/hooks`, `/plugins`, `/diff` (worktree-wide), `/fork`, `/ps`, `/stop`, `/btw`, `/copy`, `/status`, `/usage`, `/recap`, `/resume`, `/mcp` (`/mcp login` autocomplete), `/exit`.
-* **CLI Subcommands, Flags & Triggers**: `codex`, `codex exec` (`--json`, `--cloud`, `--env`), `codex review`, `codex resume` / `fork` (`--last`), `-p <profile>`, `-s <sandbox>`, `-a <approval>`, `--add-dir`, `--worktree`, `--oss`, `--approve-for-me`, `--yolo`, `!cmd`, `@path`, `$skill` (`-c`/`--config` deprecated to legacy keys only; `codex cloud` and `codex apply` removed in `v0.175.0`).
+* **CLI Subcommands, Flags & Triggers**: `codex`, `codex exec` (`--json`, `--cloud`, `--env`), `codex review`, `codex resume` / `fork` (`--last`), `codex queue`, `codex remote-control` (`[experimental]`), `-p <profile>`, `-s <sandbox>`, `-a <approval>`, `--add-dir`, `--worktree`, `--oss`, `--approve-for-me`, `--yolo`, `!cmd`, `@path`, `$skill` (`-c`/`--config` deprecated to legacy keys only; `codex cloud` and `codex apply` removed in `v0.175.0`).
 * **Keybindings**: `Tab` (autocomplete / steer turn while busy or sleeping), `Shift+Tab`, `Shift+Enter` / `Ctrl+J`, `Esc` / `Esc Esc`, `Ctrl+X O` (hide both sidebars), `Ctrl+C`, `Ctrl+D`, `Ctrl+G`, `Ctrl+O`, `Ctrl+L`, `Ctrl+R`, `↑` / `↓`.
 * **Sandbox & Approval Policies**:
   * Sandbox (`-s`): `read-only`, `workspace-write`, `danger-full-access`.

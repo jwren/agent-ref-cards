@@ -15,7 +15,7 @@
       [`/clear`, `/new`], tag-all, [Reset conversation history to start fresh (`/reset`).],
       [`/plan`], tag-all, [Enter read-only plan mode to design before editing.],
       [`/review`], tag-all, [Run automated code review on git diffs or PRs.],
-      [`/model`], tag-all, [Switch model (`sonnet`, `opus`, `haiku`, `opusplan`).],
+      [`/model`], tag-all, [Switch model (`opus`, `sonnet`, `haiku`, `fable`, `opusplan`).],
       [`/effort`], tag-all, [Adjust reasoning effort (`low`, `medium`, `high`, `max`).],
       [`/permissions`], tag-all, [Manage fine-grained tool rules (`allow`/`ask`/`deny`).],
       [`/mcp`], tag-all, [List, auth, & manage MCP servers (beta events).],
@@ -127,7 +127,7 @@ description: Systematic PR diff analysis and lint inspection workflow
       [`PostToolUse`], [`Edit|Write`], [Run auto-formatters (Prettier/Black) and lint feedback.],
       [`WorktreeCreate`], [Worktree], [Initialize isolated Git worktree environment (`claude -w`).]
     )
-    #note[*Config*: `.claude/settings.json` • *Types*: `command`, `http`, `prompt`, `agent`.]
+    #note[*Config*: `.claude/settings.json` • *Types*: `command`, `http`, `mcp_tool`, `prompt`, `agent`.]
   ]
 ]
 

@@ -33,7 +33,7 @@
       [`/config`, `/settings`], tag-cli, [Opens interactive settings overlay for workspace behavior, editor, permissions.],
       [`/context`], tag-cli, [Opens the context token usage and window visualization panel.],
       [`/copy`], tag-cli, [Copies the last agent response to the system clipboard.],
-      [`/credits`, `/usage`, `/quota`], tag-cli, [Displays model quotas and AI credit usage (manual refresh in `v2.41.1+`).],
+      [`/usage`, `/quota`, `/credits`], tag-cli, [Displays plan quotas (manual refresh `v2.41.1+`); `/credits` for personal Google One credits.],
       [`/detach`], tag-cli, [Detaches from active session while shared `agy server` continues running.],
       [`/diff`], tag-cli, [Opens interactive diff viewer to inspect turns, file changes, and commits.],
       [`/exit`, `/quit`], tag-cli, [Terminates the active CLI session.],
@@ -71,7 +71,7 @@
       [`agy -p "prompt"`], [Execute single headless print command and exit (pair with `--add-dir`).],
       [`agy -c / --continue`], [Resume target conversation from local workspace cache.],
       [`agy --agent <name>`], [Run specific customized agent or subagent workflow.],
-      [`agy --model <name>`], [Specify active Gemini model backend (e.g. Gemini Flash, Pro, Helium).],
+      [`agy --model <name>`], [Specify active model (Gemini 4 Neon, Carbon, Hydrogen, Helium, or Orchestrator).],
       [`agy --sandbox`], [Enforce isolated OS-level kernel sandbox mode for execution.],
       [`agy --dangerously-skip-permissions`], [Bypass interactive approval prompts for automated/trusted environments.],
       [`!cmd`], [Prefix with `!` to run standard shell commands directly in prompt.],
@@ -160,7 +160,7 @@
       headers: ("Customization", "Workspace / Plugin Path", "Global Path (Fallback)"),
       [*Rules*], [`.agents/rules/*.md`, `GEMINI.md`, `AGENTS.md`], [`~/.gemini/config/rules/`],
       [*Skills*], [`.agents/skills/<name>/SKILL.md`], [`~/.gemini/config/skills/`],
-      [*Custom Agents*], [`.agents/agents/<name>/agent.md`], [`~/.gemini/config/agents/`],
+      [*Custom Agents*], [`.agents/agents/<name>.md` (or `/agent.md`)], [`~/.gemini/config/agents/`],
       [*Sidecars*], [`plugins/<name>/sidecars/<id>/`], [`~/.gemini/config/sidecars/`],
       [*Hooks*], [`.agents/hooks.json`], [`~/.gemini/config/hooks.json`],
       [*MCP Config*], [`plugins/<name>/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
@@ -168,7 +168,7 @@
       [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`],
       [*CLI Themes*], [—], [`~/.gemini/antigravity-cli/themes/`]
     )
-    #note[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in Defaults.]
+    #note[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in $succ$ Global JSON.]
   ]
 
 

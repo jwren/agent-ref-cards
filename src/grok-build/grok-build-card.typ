@@ -88,7 +88,7 @@
       [*Hooks*], [`.grok/hooks/*.json`], [`~/.grok/hooks/*.json` (Cursor/Claude)],
       [*Config*], [Verified via `grok inspect`], [`~/.grok/config.toml`],
       [*MCP*], [`.cursor/mcp.json` (compat)], [`~/.grok/config.toml` (`grok mcp`)],
-      [*Plugins*], [`grok plugin install`], [`~/.grok/plugins/` (`grok plugin`)],
+      [*Plugins*], [`grok plugin install` (`agent --plugin-dir`)], [`~/.grok/plugins/` (`grok plugin`)],
       [*Leader*], [`--leader-socket <path>`], [`~/.grok/leader.sock`, `~/.grok/`]
     )
     #note[*Audit*: Run `grok inspect --json` to verify active rules, hooks, plugins, & MCP.]
