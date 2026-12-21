@@ -43,8 +43,9 @@
       [`jj squash`], [*Fold Backward*: Move edits from `@` into parent (`-i` interactive; `-f`/`-t`).],
       [`jj absorb`], [*Auto-Absorb Stack*: Route each hunk in `@` into the mutable ancestor that wrote it.],
       [`jj restore [<paths>]`], [*Restore File*: Reset path to `@-` (`-f <rev>` source, `-c <rev>` undo rev changes).],
-      [`jj split`], [*Partition Change*: Split revision into two commits (`-i` interactive or paths).],
-      [`jj rebase -o <dest>`], [*Move History*: Rebase branch (`-b @`), subtree (`-s`), or rev (`-r`) onto `<dest>` (`-A`/`-B`).],
+      [`jj split`], [*Partition Change*: Split revision into two (interactive default; paths or `-i`).],
+      [`jj rebase -o <dest>`], [*Move History*: Rebase branch (`-b @`), subtree (`-s`), or rev (`-r`) (`-A`/`-B`; `jj arrange` TUI).],
+      [`jj revert -r <r> -o @`], [*Revert Change*: Apply reverse of `<r>` onto `@` (`-A`/`-B` insert).],
       [`jj edit <rev>`], [*Edit Past Commit*: Set historical `<rev>` as active working copy `@`.],
       [`jj next` / `prev --edit`], [*Walk Stack*: Step forward or backward across a commit stack in-place.],
       [`jj abandon [<rev>]`], [*Discard Revision*: Delete commit from history; children auto-reparent.]
@@ -80,7 +81,7 @@
       [`x-` / `x+`], [`x^` / *(Child)*], [*Parent / Child*: Immediate parent/child (`@--` grandparent).],
       [`::x` / `..x`], [`x` *(ancestors)*], [*Ancestors*: All ancestors (`::x` includes `root()`).],
       [`x::` / `x..`], [*(Descendants)*], [*Descendants / Post*: `x` & descendants, or not ancestors.],
-      [`x::y` / `x..y`], [`--ancestry` / `x..y`], [*Ranges*: Lineage from `x` to `y` (`::`), or `::y ~ ::x` (`..`).],
+      [`x::y` / `x..y`], [`--ancestry-path`/`x..y`], [*Ranges*: Lineage from `x` to `y` (`::`), or `::y ~ ::x` (`..`).],
       [`x | y` / `x & y`], [*Union / Intersect*], [*Set Logic*: Revisions in either (`|`) or both (`&`) sets.],
       [`x ~ y` / `~x`], [`x ^y` / `--not x`], [*Diff / Negate*: `x` excluding `y`, or all except `x`.]
     )
@@ -93,7 +94,7 @@
       headers: ("Git Operation", "Jujutsu Equivalent", "Key Behavioral Difference"),
       [`git add <file>`], [*(None needed)*], [Working directory edits are auto-recorded.],
       [`git commit --amend`], [`jj squash`], [Folds `@` edits into parent without index steps.],
-      [`git checkout -b <b>`], [`jj new trunk(); jj b s <b>`], [Branch off trunk; name bookmark when ready.],
+      [`git checkout -b <b>`], [`jj new trunk(); jj b c <b>`], [Branch off trunk; create bookmark (`b c`).],
       [`git checkout <rev>`], [`jj new <r>` / `jj edit <r>`], [`new` branches off; `edit` edits in-place.],
       [`git merge <rev>`], [`jj new @ <rev>`], [Multi-parent `new` merges (or megamerges) branches.],
       [`git stash [pop]`], [`jj new` / `jj squash`], [Stash is obsolete; open change or squash.],
@@ -111,7 +112,7 @@
       [`jj bookmark set <n> [-r @-]`], [*Create / Move* (`b s`): Point `<n>` at `@` or `@-` after `ci`/`new` (`b a` advances).],
       [`jj bookmark track <n>@origin`], [*Track / Manage*: Track remote bookmark (`b l` list; `b delete`/`forget` remove).],
       [`jj git fetch`], [*Fetch Remote*: Pull updates without modifying active `@`.],
-      [`jj git push [-b | -c @]`], [*Push Remote*: Push tracked bookmarks, `-b <n>`, `-c @`, or `--named <n>=@`.]
+      [`jj git push [-b | -c @]`], [*Push Remote*: Push tracked bookmarks to `@` (`--tracked` all), `-b <n>`, `-c @`, `--named <n>=@`.]
     )
   ]
 
