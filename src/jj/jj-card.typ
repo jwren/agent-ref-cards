@@ -43,22 +43,19 @@
   ]
 
 
-  #card("Revset Functions & Built-in Selectors")[
+  #card("Git-to-JJ Mapping")[
     #ref-table(
-      columns: (1.35fr, 1.05fr, 2.10fr),
-      headers: ("Revset Function", "Git Equivalent", "Target Revision Set & Filtering"),
-      [`trunk()`], [`origin/main`], [*Integration Head*: Default branch head on `upstream`/`origin`.],
-      [`all()`], [`--all`], [*Full Graph*: All visible commits in the repository.],
-      [`mutable()` / `immutable()`], [*(Local / Locked)*], [*Rewrite Safety*: Editable commits vs locked trunk/tags.],
-      [`mine()` / `author(p)`], [`--author=p`], [*Authorship*: Commits by you or matching name/email `p`.],
-      [`empty()`], [*(No diff)*], [*Commit Shape*: No-op commits with empty diffs.],
-      [`conflicts()` / `divergent()`], [*(Unmerged)*], [*Anomalies*: Unresolved conflicts or divergent Change IDs.],
-      [`heads(x)` / `roots(x)`], [*(Tips / Bases)*], [*Boundaries*: Tip-most (`x ~ ::x-`) or base-most commits.],
-      [`fork_point(x)`], [`git merge-base`], [*Common Base*: Greatest common ancestor(s) of set `x`.],
-      [`bookmarks([p])` / `tags([p])`], [`--branches`/`--tags`], [*Ref Targets*: Local bookmarks or tags matching `p`.],
-      [`description(p)` / `files(p)`], [`--grep` / `-- <p>`], [*Content Filter*: Match message text, `diff_lines()`, or paths.]
+      columns: (1.44fr, 1.26fr, 1.80fr),
+      headers: ("Jujutsu Command", "Git Equivalent", "Key Behavioral Difference"),
+      [*(None needed)*], [`git add <file>`], [Working directory edits are auto-recorded.],
+      [`jj squash`], [`git commit --amend`], [Folds `@` edits into parent without index steps.],
+      [`jj new trunk(); jj b c <b>`], [`git checkout -b <b>`], [Branch off trunk; create bookmark (`b c`).],
+      [`jj new <r>` / `jj edit <r>`], [`git checkout <rev>`], [`new` branches off; `edit` edits in-place.],
+      [`jj new @ <rev>`], [`git merge <rev>`], [Multi-parent `new` merges (or megamerges) branches.],
+      [`jj new` / `jj squash`], [`git stash [pop]`], [Stash is obsolete; open change or squash.],
+      [`jj rebase` / `split` / `squash`], [`git rebase -i`], [Atomic CLI commands replace interactive TODOs.],
+      [`jj undo` / `jj abandon`], [`git reset --hard`], [Non-destructive recovery via operation log.]
     )
-    #note[*Idioms*: `trunk()..@` (branch) • `reachable(@, mutable())` (stack) • `mutable() & ~empty()`]
   ]
 ][
   #card("Revset Symbols & Operators")[
@@ -78,19 +75,22 @@
   ]
 
 
-  #card("Git-to-JJ Direct Translation Matrix")[
+  #card("Revset Functions & Built-in Selectors")[
     #ref-table(
-      columns: (1.26fr, 1.44fr, 1.80fr),
-      headers: ("Git Operation", "Jujutsu Equivalent", "Key Behavioral Difference"),
-      [`git add <file>`], [*(None needed)*], [Working directory edits are auto-recorded.],
-      [`git commit --amend`], [`jj squash`], [Folds `@` edits into parent without index steps.],
-      [`git checkout -b <b>`], [`jj new trunk(); jj b c <b>`], [Branch off trunk; create bookmark (`b c`).],
-      [`git checkout <rev>`], [`jj new <r>` / `jj edit <r>`], [`new` branches off; `edit` edits in-place.],
-      [`git merge <rev>`], [`jj new @ <rev>`], [Multi-parent `new` merges (or megamerges) branches.],
-      [`git stash [pop]`], [`jj new` / `jj squash`], [Stash is obsolete; open change or squash.],
-      [`git rebase -i`], [`jj rebase` / `split` / `squash`], [Atomic CLI commands replace interactive TODOs.],
-      [`git reset --hard`], [`jj undo` / `jj abandon`], [Non-destructive recovery via operation log.]
+      columns: (1.35fr, 1.05fr, 2.10fr),
+      headers: ("Revset Function", "Git Equivalent", "Target Revision Set & Filtering"),
+      [`trunk()`], [`origin/main`], [*Integration Head*: Default branch head on `upstream`/`origin`.],
+      [`all()`], [`--all`], [*Full Graph*: All visible commits in the repository.],
+      [`mutable()` / `immutable()`], [*(Local / Locked)*], [*Rewrite Safety*: Editable commits vs locked trunk/tags.],
+      [`mine()` / `author(p)`], [`--author=p`], [*Authorship*: Commits by you or matching name/email `p`.],
+      [`empty()`], [*(No diff)*], [*Commit Shape*: No-op commits with empty diffs.],
+      [`conflicts()` / `divergent()`], [*(Unmerged)*], [*Anomalies*: Unresolved conflicts or divergent Change IDs.],
+      [`heads(x)` / `roots(x)`], [*(Tips / Bases)*], [*Boundaries*: Tip-most (`x ~ ::x-`) or base-most commits.],
+      [`fork_point(x)`], [`git merge-base`], [*Common Base*: Greatest common ancestor(s) of set `x`.],
+      [`bookmarks([p])` / `tags([p])`], [`--branches`/`--tags`], [*Ref Targets*: Local bookmarks or tags matching `p`.],
+      [`description(p)` / `files(p)`], [`--grep` / `-- <p>`], [*Content Filter*: Match message text, `diff_lines()`, or paths.]
     )
+    #note[*Idioms*: `trunk()..@` (branch) • `reachable(@, mutable())` (stack) • `mutable() & ~empty()`]
   ]
 
 
