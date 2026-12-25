@@ -45,16 +45,16 @@
 
   #card("Git-to-JJ Mapping")[
     #ref-table(
-      columns: (1.44fr, 1.26fr, 1.80fr),
-      headers: ("Jujutsu Command", "Git Equivalent", "Key Behavioral Difference"),
-      [*(None needed)*], [`git add <file>`], [Working directory edits are auto-recorded.],
-      [`jj squash`], [`git commit --amend`], [Folds `@` edits into parent without index steps.],
-      [`jj new trunk(); jj b c <b>`], [`git checkout -b <b>`], [Branch off trunk; create bookmark (`b c`).],
-      [`jj new <r>` / `jj edit <r>`], [`git checkout <rev>`], [`new` branches off; `edit` edits in-place.],
-      [`jj new @ <rev>`], [`git merge <rev>`], [Multi-parent `new` merges (or megamerges) branches.],
-      [`jj new` / `jj squash`], [`git stash [pop]`], [Stash is obsolete; open change or squash.],
-      [`jj rebase` / `split` / `squash`], [`git rebase -i`], [Atomic CLI commands replace interactive TODOs.],
-      [`jj undo` / `jj abandon`], [`git reset --hard`], [Non-destructive recovery via operation log.]
+      columns: (1.26fr, 1.44fr, 1.80fr),
+      headers: ("Git Operation", "Jujutsu Equivalent", "Key Behavioral Difference"),
+      [`git add <file>`], [*(None needed)*], [Working directory edits are auto-recorded.],
+      [`git commit --amend`], [`jj squash`], [Folds `@` edits into parent without index steps.],
+      [`git checkout -b <b>`], [`jj new trunk(); jj b c <b>`], [Branch off trunk; create bookmark (`b c`).],
+      [`git checkout <rev>`], [`jj new <r>` / `jj edit <r>`], [`new` branches off; `edit` edits in-place.],
+      [`git merge <rev>`], [`jj new @ <rev>`], [Multi-parent `new` merges (or megamerges) branches.],
+      [`git stash [pop]`], [`jj new` / `jj squash`], [Stash is obsolete; open change or squash.],
+      [`git rebase -i`], [`jj rebase` / `split` / `squash`], [Atomic CLI commands replace interactive TODOs.],
+      [`git reset --hard`], [`jj undo` / `jj abandon`], [Non-destructive recovery via operation log.]
     )
   ]
 ][
