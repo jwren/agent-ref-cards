@@ -16,20 +16,7 @@
 )
 
 #two-col[
-  #card("Architectural Mental Model (The Paradigm Shifts)")[
-    #ref-table(
-      columns: (1.18fr, 3.32fr),
-      headers: ("Concept / Model", "Paradigm Shift & Core Mental Model"),
-      [*`[@]` Working Copy*], [*Auto-Committed*: Working edits record instantly in `@`. Staging (`git add`) and stash (`git stash`) are obsolete.],
-      [*Change vs Commit ID*], [*Decoupled IDs*: Stable Change ID (`kkmpptxz`) survives rebases/amends; Commit hash updates on every mutation.],
-      [*Operation Log*], [*Reversible History*: Every command appends to `jj op log`, enabling fearless deterministic `jj undo` & `jj redo`.],
-      [*First-Class Conflicts*], [*Async Conflicts*: Conflicts never halt rebases; they record inside commits for later resolution.]
-    )
-    #note[*Core Workflows*: *Squash* (`desc` $arrow.r$ `new` $arrow.r$ `squash`) • *Edit* (`new` $arrow.r$ `edit` $arrow.r$ `next --edit`)]
-  ]
-
-
-  #card("Daily Driver Command Reference")[
+  #card("Core Commands")[
     #ref-table(
       columns: (1.55fr, 2.95fr),
       headers: ("Command / Action", "Workflow Phase & Execution Contract"),
@@ -39,7 +26,7 @@
       [`jj show <rev>`], [*Show Revision*: Display metadata, description, and file diff for `<rev>`.],
       [`jj describe -m "..."`], [*Label Change* (`desc`): Set or update `@` description in-place without advancing.],
       [`jj new [<rev>...] [-m]`], [*Advance / Merge*: New empty change on `@`, `trunk()`, or `<r1> <r2>` (megamerge; `-A`/`-B` insert).],
-      [`jj commit -m "..."`], [*Describe & Advance* (`ci`): Label `@` and open a new empty change on top.],
+      [`jj commit -m "..."`], [*Describe & Advance* (`ci`): Label `@` and open a new empty change on top. Shorthand for `jj describe` followed by `jj new`.],
       [`jj squash`], [*Fold Backward*: Move edits from `@` into parent (`-i` interactive; `-f`/`-t`).],
       [`jj absorb`], [*Auto-Absorb Stack*: Route each hunk in `@` into the mutable ancestor that wrote it.],
       [`jj restore [<paths>]`], [*Restore File*: Reset path to `@-` (`-f <rev>` source, `-c <rev>` undo rev changes).],
@@ -48,8 +35,11 @@
       [`jj revert -r <r> -o @`], [*Revert Change*: Apply reverse of `<r>` onto `@` (`-A`/`-B` insert).],
       [`jj edit <rev>`], [*Edit Past Commit*: Set historical `<rev>` as active working copy `@`.],
       [`jj next` / `prev --edit`], [*Walk Stack*: Step forward or backward across a commit stack in-place.],
-      [`jj abandon [<rev>]`], [*Discard Revision*: Delete commit from history; children auto-reparent.]
+      [`jj abandon [<rev>]`], [*Discard Revision*: Delete commit from history; children auto-reparent.],
+      [`jj bookmark` (`b`)], [*Manage Bookmarks*: Create, move, list, or track named branch refs (see Bookmarks).],
+      [`jj workspace <cmd>`], [*Workspaces*: Manage parallel working copies (`add`, `list`, `forget`, `root`).]
     )
+    #note[*Help*: `jj help <cmd>` (subcommand usage) • `jj help -k` (topics: `revsets`, `filesets`, `templates`)]
   ]
 
 
