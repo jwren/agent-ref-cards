@@ -57,6 +57,22 @@
       [`git reset --hard`], [`jj undo` / `jj abandon`], [Non-destructive recovery via operation log.]
     )
   ]
+
+
+  #card([Common `jj log` Queries])[
+    #ref-table(
+      columns: (2.40fr, 2.10fr),
+      headers: ("Command", "Target Revisions"),
+      [`jj log -r '@ | root() | bookmarks()'`], [Compact view of `@`, root, and local bookmarks.],
+      [`jj log -r 'trunk()..@'`], [Commits on your current feature branch/stack.],
+      [`jj log -r 'remote_bookmarks()..'`], [Local commits not yet on any remote.],
+      [`jj log -r 'reachable(@, mutable())'`], [Full local mutable stack/tree connected to `@`.],
+      [`jj log -r 'mine() & trunk()..'`], [Your unmerged commits across every branch.],
+      [`jj log -r 'files(src/) & ~empty()'`], [Non-empty commits touching `src/`.],
+      [`jj log -r 'diff_lines("TODO")'`], [Commits adding/removing `"TODO"` (`git log -S`).],
+      [`jj log -r 'conflicts() | divergent()'`], [All conflicted or divergent commits in repo.]
+    )
+  ]
 ][
   #card("Revset Symbols & Operators")[
     #ref-table(
