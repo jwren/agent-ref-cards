@@ -85,7 +85,7 @@ This repository publishes high-density, print-ready quick reference handout card
   - [`src/jj`](./src/jj/README.md): Jujutsu (jj) distributed version control reference card definitions (handout).
 - `assets/fonts`: Bundled typography assets (Google Sans, Inter, Open Sans, Plus Jakarta Sans, Roboto, Roboto Mono, Source Serif 4) utilized by the Typst compiler.
 - `pdfs`: Destination directory for compiled PDF artifacts (excluded from version control to keep repository size small).
-- `.agents/skills`: Local agent workflows and synchronization skills (`sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `sync-egm-card`, `sync-grok-build-card`, `sync-jj-card`, `typst`, `usability-of-cards`).
+- `.agents/skills`: Local agent workflows and synchronization skills (`greenfield-ref-card`, `sync-antigravity-card`, `sync-card-versions`, `sync-claude-code-card`, `sync-codex-card`, `sync-egm-card`, `sync-grok-build-card`, `sync-jj-card`, `typst`, `usability-of-cards`).
 
 ## Global Invariants
 - **Two-Tier Card Architecture**:
