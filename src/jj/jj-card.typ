@@ -19,14 +19,14 @@
   #card("Core Commands")[
     #ref-table(
       columns: (1.55fr, 2.95fr),
-      headers: ("Command / Action", "Workflow Phase & Execution Contract"),
+      headers: ("Command", "Description"),
       [`jj status` (`st`)], [*Inspect Status*: View working edits, `@` Change ID, parent, and conflicts.],
       [`jj log [-r <r>] [-n <N>]`], [*Commit Graph*: Topological graph; filter by revset `-r` or limit count `-n`.],
       [`jj diff [-r <rev>]`], [*Inspect Diffs*: Compare `@` against parent, or inspect any `<rev>`.],
       [`jj show <rev>`], [*Show Revision*: Display metadata, description, and file diff for `<rev>`.],
       [`jj describe -m "..."`], [*Label Change* (`desc`): Set or update `@` description in-place without advancing.],
       [`jj new [<rev>...] [-m]`], [*Advance / Merge*: New empty change on `@`, `trunk()`, or `<r1> <r2>` (megamerge; `-A`/`-B` insert).],
-      [`jj commit -m "..."`], [*Describe & Advance* (`ci`): Label `@` and open a new empty change on top. Shorthand for `jj describe` followed by `jj new`.],
+      [`jj commit -m "..."`], [*Describe & Advance* (`ci`): Label `@` & open new empty change (`jj describe` + `jj new`).],
       [`jj squash`], [*Fold Backward*: Move edits from `@` into parent (`-i` interactive; `-f`/`-t`).],
       [`jj absorb`], [*Auto-Absorb Stack*: Route each hunk in `@` into the mutable ancestor that wrote it.],
       [`jj restore [<paths>]`], [*Restore File*: Reset path to `@-` (`-f <rev>` source, `-c <rev>` undo rev changes).],
@@ -39,7 +39,7 @@
       [`jj bookmark` (`b`)], [*Manage Bookmarks*: Create, move, list, or track named branch refs (see Bookmarks).],
       [`jj workspace <cmd>`], [*Workspaces*: Manage parallel working copies (`add`, `list`, `forget`, `root`).]
     )
-    #note[*Help*: `jj help <cmd>` (subcommand usage) • `jj help -k` (topics: `revsets`, `filesets`, `templates`)]
+    #note[*Help*: `jj help <cmd>` (usage) • `jj help -k` (`revsets`, `filesets`, `templates`)]
   ]
 
 
@@ -77,7 +77,7 @@
   #card("Revset Symbols & Operators")[
     #ref-table(
       columns: (1.22fr, 1.08fr, 2.20fr),
-      headers: ("Symbol / Op", "Git / Set Equiv.", "Resolution, DAG Traversal & Semantics"),
+      headers: ("Symbol / Op", "Git / Set Equiv.", "Semantics"),
       [`@` / `@-`], [`HEAD` / `HEAD^`], [*Working Copy*: Active commit (`@`) and its parent (`@-`).],
       [`<change>` / `<id>`], [`<sha>` prefix], [*Identifier*: Stable Change ID prefix or commit hash.],
       [`<name>@<remote>`], [`<remote>/<ref>`], [*Remote Ref*: Remote-tracking bookmark or tag (`main@origin`).],
@@ -94,7 +94,7 @@
   #card("Revset Functions & Built-in Selectors")[
     #ref-table(
       columns: (1.35fr, 1.05fr, 2.10fr),
-      headers: ("Revset Function", "Git Equivalent", "Target Revision Set & Filtering"),
+      headers: ("Revset Function", "Git Equivalent", "Target Revision Set"),
       [`trunk()`], [`origin/main`], [*Integration Head*: Default branch head on `upstream`/`origin`.],
       [`all()`], [`--all`], [*Full Graph*: All visible commits in the repository.],
       [`mutable()` / `immutable()`], [*(Local / Locked)*], [*Rewrite Safety*: Editable commits vs locked trunk/tags.],
@@ -106,7 +106,7 @@
       [`bookmarks([p])` / `tags([p])`], [`--branches`/`--tags`], [*Ref Targets*: Local bookmarks or tags matching `p`.],
       [`description(p)` / `files(p)`], [`--grep` / `-- <p>`], [*Content Filter*: Match message text, `diff_lines()`, or paths.]
     )
-    #note[*Idioms*: `trunk()..@` (branch) • `reachable(@, mutable())` (stack) • `mutable() & ~empty()`]
+    #note[*Action Recipes*: `jj rebase -s 'roots(trunk()..@)' -o 'trunk()'` \ `jj edit 'roots(conflicts())'` • `jj abandon 'mutable() & empty() & ~@'`]
   ]
 
 
@@ -132,6 +132,6 @@
       [`jj op restore` / `revert`], [*Restore / Revert Op*: Rewind repo to an op snapshot or revert one op.],
       [`jj resolve` / `converge`], [*Resolve / Converge*: Run 3-way merge tool or converge divergent changes.]
     )
-    #note(size: 6.4pt)[*Core Principle*: *Changes are first-class • Operations are reversible • Branches are bookmarks.*]
+    #note[*Principles*: Changes are first-class • Ops are reversible • Branches are bookmarks.]
   ]
 ]
