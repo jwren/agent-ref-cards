@@ -1,0 +1,49 @@
+# Copyright (c) 2026 Jaime Wren
+# SPDX-License-Identifier: MIT
+
+name: Verify Reference Cards
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cards:
+    name: Verify & Audit Cards
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: "0.15.1"
+
+      - name: Compile and verify all cards
+        run: make verify
+
+      - name: Publish audit report to job summary
+        if: always()
+        run: |
+          {
+            echo "### Reference Card Audit (\`make audit\`)"
+            echo '```text'
+            # `make verify` above is the pass/fail gate; `|| true` ensures the
+            # verbose audit report still publishes cleanly when `verify` fails.
+            make audit || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload compiled PDFs (7-day retention)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-pdfs
+          path: pdfs/*.pdf
+          retention-days: 7
+          if-no-files-found: ignore
