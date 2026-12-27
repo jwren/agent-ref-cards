@@ -1,0 +1,37 @@
+# Copyright (c) 2026 Jaime Wren
+# SPDX-License-Identifier: MIT
+#
+# Allowlist of compiled 1-page handout PDFs published to GitHub Releases.
+# Both scripts/generate_release_notes.py and .github/workflows/release.yml
+# read this file as the single source of truth.
+# Master catalog cards (*-master-card.pdf) are intentionally excluded.
+
+[[cards]]
+pdf = "pdfs/agy-ide-card.pdf"
+tool_key = "agy"
+label = "Google Antigravity"
+
+[[cards]]
+pdf = "pdfs/claude-code-card.pdf"
+tool_key = "claude"
+label = "Claude Code"
+
+[[cards]]
+pdf = "pdfs/codex-card.pdf"
+tool_key = "codex"
+label = "OpenAI Codex"
+
+[[cards]]
+pdf = "pdfs/grok-build-card.pdf"
+tool_key = "grok-build"
+label = "Grok Build"
+
+[[cards]]
+pdf = "pdfs/jj-card.pdf"
+tool_key = "jj"
+label = "Jujutsu (jj)"
+
+# Held back from public releases until ready:
+# [[cards]]
+# pdf = "pdfs/egm-card.pdf"
+# label = "Elephant-Goldfish Model (EGM)"

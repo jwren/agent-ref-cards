@@ -80,3 +80,8 @@ This skill manages the calendar-versioned date tag (`vYYYY.MM.DD`) stored in the
    git tag -v vYYYY.MM.DD
    jj tag list
    ```
+4. **Push the signed tag to trigger the automated Draft GitHub Release**:
+   ```bash
+   git push origin vYYYY.MM.DD
+   ```
+   Pushing a `vYYYY.MM.DD` tag automatically triggers `.github/workflows/release.yml`, which validates tag/`VERSION` parity and GitHub cryptographic tag verification, runs `make test-scripts` + `make verify`, builds release notes from `release-cards.toml` and `tool-versions.toml`, and stages (or updates) a **Draft GitHub Release** with only the allowlisted 1-page handout PDFs from [`release-cards.toml`](../../../release-cards.toml) (it refuses to mutate an already-published release). Review the draft under **GitHub → Releases** and click **Publish release**.

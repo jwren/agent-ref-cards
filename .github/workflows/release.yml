@@ -1,0 +1,189 @@
+# Copyright (c) 2026 Jaime Wren
+# SPDX-License-Identifier: MIT
+
+name: Release Reference Cards
+
+on:
+  push:
+    tags:
+      - "v[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9]"
+  # Manual runs always execute as a dry-run preview without creating a Release.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, Verify & Release PDFs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository (full history for tags & changelog)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Validate tag parity with VERSION and verified tag signature
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          TAG_REF="refs/tags/${TAG}"
+          FILE_VER="$(tr -d '[:space:]' < VERSION)"
+          if [ "$TAG" != "$FILE_VER" ]; then
+            echo "::error::Tag '$TAG' does not match VERSION file ('$FILE_VER')."
+            exit 1
+          fi
+          OBJ_TYPE="$(git cat-file -t "$TAG_REF")"
+          if [ "$OBJ_TYPE" != "tag" ]; then
+            echo "::error::Tag '$TAG' is lightweight ($OBJ_TYPE). Create a signed annotated tag with 'git tag -s'."
+            exit 1
+          fi
+          TAG_CONTENT="$(git cat-file -p "$TAG_REF")"
+          if ! {
+            grep -qE '^-----BEGIN (PGP|SSH) SIGNATURE-----$' <<< "$TAG_CONTENT" &&
+            grep -qE '^-----END (PGP|SSH) SIGNATURE-----$' <<< "$TAG_CONTENT"
+          }; then
+            echo "::error::Tag '$TAG' is missing an anchored PGP/SSH signature block. Use 'git tag -s'."
+            exit 1
+          fi
+          TAG_SHA="$(git rev-parse "$TAG_REF")"
+          TAG_VERIFY_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/git/tags/${TAG_SHA}")"
+          VERIFIED="$(jq -r '.verification.verified' <<< "$TAG_VERIFY_JSON")"
+          REASON="$(jq -r '.verification.reason' <<< "$TAG_VERIFY_JSON")"
+          if [ "$VERIFIED" != "true" ]; then
+            echo "::error::GitHub could not cryptographically verify tag '$TAG' (reason: $REASON)."
+            exit 1
+          fi
+          echo "✓ Tag $TAG matches VERSION and passed GitHub cryptographic signature verification ($REASON)."
+
+      - name: Run script unit tests
+        run: make test-scripts
+
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: "0.15.1"
+
+      - name: Compile and verify all cards
+        run: make verify
+
+      - name: Stage and verify allowlisted release PDFs
+        run: |
+          ASSETS_OUT="$(python3 scripts/generate_release_notes.py --print-assets)"
+          mapfile -t ASSETS <<< "$ASSETS_OUT"
+          if [ "${#ASSETS[@]}" -eq 0 ] || [ -z "${ASSETS[0]}" ]; then
+            echo "::error::release-cards.toml allowlist produced zero PDF assets."
+            exit 1
+          fi
+          STAGE_DIR="${RUNNER_TEMP}/release-assets"
+          rm -rf "$STAGE_DIR"
+          mkdir -p "$STAGE_DIR"
+          for pdf in "${ASSETS[@]}"; do
+            if [ ! -f "$pdf" ]; then
+              echo "::error::Allowlisted release PDF missing after make verify: $pdf"
+              exit 1
+            fi
+            cp "$pdf" "$STAGE_DIR/"
+            echo "✓ Staged allowlisted release asset: $pdf"
+          done
+
+      - name: Generate release notes
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          REF="refs/tags/${GITHUB_REF_NAME}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="$(tr -d '[:space:]' < VERSION)"
+            REF="HEAD"
+          fi
+          python3 scripts/generate_release_notes.py \
+            --tag "$TAG" \
+            --ref "$REF" \
+            --output /tmp/release-notes.md
+
+      - name: Publish release notes & audit to job summary
+        if: always()
+        run: |
+          {
+            if [ -f /tmp/release-notes.md ]; then
+              echo "### Release Notes Preview"
+              cat /tmp/release-notes.md
+              echo ""
+            fi
+            echo "### Reference Card Audit (\`make audit\`)"
+            echo '```text'
+            # `make verify` above is the pass/fail gate; `|| true` ensures summary renders on failure.
+            make audit || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create or update Draft GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ASSETS_OUT="$(python3 scripts/generate_release_notes.py --print-assets)"
+          mapfile -t ASSETS <<< "$ASSETS_OUT"
+          if [ "${#ASSETS[@]}" -eq 0 ] || [ -z "${ASSETS[0]}" ]; then
+            echo "::error::release-cards.toml allowlist produced zero PDF assets."
+            exit 1
+          fi
+
+          # Query releases via JSON list so API/auth failures abort instead of falling through.
+          RELEASES_JSON="$(gh release list --limit 1000 --json tagName,isDraft)"
+          RELEASE_STATE="$(jq -r --arg tag "$TAG" \
+            'map(select(.tagName == $tag)) | if length == 0 then "none" elif .[0].isDraft then "draft" else "published" end' \
+            <<< "$RELEASES_JSON")"
+
+          if [ "$RELEASE_STATE" = "published" ]; then
+            echo "::error::Release '$TAG' is already published; refusing to mutate a live release in place."
+            exit 1
+          elif [ "$RELEASE_STATE" = "draft" ]; then
+            # Upload new assets first so notes never advertise missing PDFs on upload failure.
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+
+            # Prune stale draft assets that were removed from release-cards.toml.
+            EXISTING_OUT="$(gh release view "$TAG" --json assets | jq -r '.assets[].name')"
+            if [ -n "$EXISTING_OUT" ]; then
+              mapfile -t EXISTING_LIST <<< "$EXISTING_OUT"
+              for existing in "${EXISTING_LIST[@]}"; do
+                [ -n "$existing" ] || continue
+                keep=false
+                for pdf in "${ASSETS[@]}"; do
+                  if [ "$(basename "$pdf")" = "$existing" ]; then
+                    keep=true
+                    break
+                  fi
+                done
+                if [ "$keep" = "false" ]; then
+                  gh release delete-asset "$TAG" "$existing" --yes
+                  echo "Removed stale draft asset: $existing"
+                fi
+              done
+            fi
+
+            gh release edit "$TAG" \
+              --title "Release $TAG" \
+              --notes-file /tmp/release-notes.md
+          else
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --draft \
+              --title "Release $TAG" \
+              --notes-file /tmp/release-notes.md
+          fi
+
+      - name: Upload dry-run allowlisted PDFs (7-day retention)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-dry-run-pdfs
+          path: ${{ runner.temp }}/release-assets/*.pdf
+          retention-days: 7
+          if-no-files-found: error
