@@ -1,0 +1,71 @@
+# Copyright (c) 2026 Jaime Wren
+# SPDX-License-Identifier: MIT
+
+name: Check Upstream Tool Versions
+
+on:
+  schedule:
+    # 1st of every month at 15:00 UTC (7:00 AM PST / 8:00 AM PDT)
+    - cron: "0 15 1 * *"
+  workflow_dispatch:
+    inputs:
+      force_issue:
+        description: "Create/update issue even if all tools are up to date (for testing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-versions:
+    name: Check Tool Versions
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check upstream versions against tool-versions.toml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/check_tool_versions.py \
+            --output-md /tmp/version-report.md \
+            --output-json /tmp/version-report.json
+
+      - name: Publish report to job summary
+        if: always()
+        run: |
+          if [ -f /tmp/version-report.md ]; then
+            cat /tmp/version-report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Create, update, or close tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_ISSUE: ${{ inputs.force_issue || false }}
+        run: |
+          # Ensure label exists (idempotent)
+          gh label create "tool-versions" \
+            --description "Upstream tool version updates for reference cards" \
+            --color "0E8A16" --force
+
+          HAS_UPDATES=$(python3 -c 'import json; print("true" if json.load(open("/tmp/version-report.json"))["has_updates"] else "false")')
+          ISSUE_TITLE=$(python3 -c 'import json; print(json.load(open("/tmp/version-report.json"))["issue_title"])')
+          EXISTING=$(gh issue list --label "tool-versions" --state open --json number --jq '.[0].number // empty')
+
+          if [ "$HAS_UPDATES" = "true" ] || [ "$FORCE_ISSUE" = "true" ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue edit "$EXISTING" --title "$ISSUE_TITLE" --add-assignee "jwren" --body-file /tmp/version-report.md
+              echo "Updated tracking issue #$EXISTING"
+            else
+              gh issue create --label "tool-versions" --assignee "jwren" --title "$ISSUE_TITLE" --body-file /tmp/version-report.md
+            fi
+          elif [ -n "$EXISTING" ]; then
+            gh issue close "$EXISTING" --comment "All tools in \`tool-versions.toml\` are now up to date."
+            echo "Closed resolved tracking issue #$EXISTING"
+          else
+            echo "All tools up to date; no issue created."
+          fi

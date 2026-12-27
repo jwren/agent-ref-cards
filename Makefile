@@ -42,7 +42,7 @@ ONE_PAGE_PDFS    := $(foreach s,$(HANDOUT_SPECS),$(call _spec_pdf,$(s)))
 HANDOUT_PREVIEWS := $(foreach s,$(HANDOUT_SPECS),$(call _spec_png,$(s)))
 PDFS             := $(foreach s,$(ALL_SPECS),$(call _spec_pdf,$(s)))
 
-.PHONY: all clean verify audit previews help \
+.PHONY: all clean verify audit previews check-versions test-scripts help \
         agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
@@ -124,6 +124,12 @@ audit: all
 previews: $(HANDOUT_PREVIEWS)
 	@echo "✓ All README previews up to date in $(PREVIEWS_DIR)/"
 
+check-versions:
+	@$(PYTHON) scripts/check_tool_versions.py
+
+test-scripts:
+	@$(PYTHON) -m unittest discover -s tests -v
+
 clean:
 	rm -f $(OUT_DIR)/*.pdf $(OUT_DIR)/*.png
 	@echo "Cleaned $(OUT_DIR)/"
@@ -134,6 +140,8 @@ help:
 	@echo "  make verify              - Verify 1-page, >=6.0pt font floor, and 4-edge printer margins"
 	@echo "  make audit               - Run verbose font & 4-edge margin audit across all 1-pagers"
 	@echo "  make previews            - Regenerate 100 PPI README preview PNGs for all 6 handouts"
+	@echo "  make check-versions      - Compare tool-versions.toml against upstream stable & beta releases"
+	@echo "  make test-scripts        - Run unit tests for repository automation scripts"
 	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
 	@echo "  make agy-quick           - Compile Antigravity IDE 1-page handout card"
 	@echo "  make agy-ide             - Compile Antigravity IDE 1-page handout card"
