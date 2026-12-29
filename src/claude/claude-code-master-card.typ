@@ -12,11 +12,11 @@
       headers: ("Command", "Scope", "Official Description & Workflow"),
       [`/init`], tag-all, [Analyzes project and creates starter `CLAUDE.md` context file.],
       [`/clear`, `/reset`, `/new`], tag-all, [Clears conversation history and resets active context memory.],
-      [`/compact`], tag-all, [Summarizes conversation history (optional focus prompt) to free context.],
+      [`/compact`], tag-all, [Summarizes history (optional focus) to free context (auto window via `/autocompact`).],
       [`/plan`], tag-all, [Enables read-only plan mode to design and review changes before editing.],
       [`/review`], tag-all, [Initiates automated code review on diffs or PRs (`/code-review --stack`).],
-      [`/model`], tag-all, [Switches active model (`opus`, `sonnet`, `haiku`, `fable`, `opusplan`, `[1m]`, or ID).],
-      [`/effort`], tag-all, [Adjusts reasoning effort depth (`low`, `medium`, `high`, `max`).],
+      [`/model`], tag-all, [Switches model (`opus`/`sonnet` 5.6 1M default, `haiku`, `fable`, `opusplan`, `[1m]`).],
+      [`/effort`], tag-all, [Adjusts reasoning effort (`low`, `medium` default on 5.6, `high`, `max`; `Shift+Up`/`Down`).],
       [`/permissions`], tag-all, [Manages fine-grained tool authorization rules (`allow`, `ask`, `deny`).],
       [`/hooks`], tag-all, [Inspects and configures deterministic lifecycle hooks interactively.],
       [`/agents`], tag-all, [Lists and configures custom subagents and active subagent workflows.],
@@ -41,7 +41,7 @@
       [`/keybindings`], tag-cli, [Opens or creates `~/.claude/keybindings.json` to customize shortcuts.],
       [`/rename`], tag-cli, [Assigns a custom name to the active session for easy resumption.],
       [`/tasks`], tag-cli, [Displays active background processes, subagents, and command logs.],
-      [`/status`], tag-cli, [Displays current CLI version, active model, account, and connectivity.],
+      [`/status`], tag-cli, [Displays CLI version, active model, account, `MEMORY.md` 200-line/25KB warnings, & health.],
       [`/vim`], tag-cli, [Toggles Vim-style modal navigation and editing inside prompt box.],
       [`/login`], tag-cli, [Authenticates CLI with Anthropic API or Claude subscription account.],
       [`/logout`], tag-cli, [Signs out of current active account and clears cached auth credentials.],
@@ -57,7 +57,7 @@
       [`claude`], tag-cli, [Launch interactive TUI session in current working directory.],
       [`claude -p "prompt"`], tag-cli, [Execute single headless command with tools and exit (`--print`).],
       [`claude -c / --continue`], tag-cli, [Resume most recent conversation session from workspace cache.],
-      [`claude --model <id>`], tag-cli, [Set model alias (`opus`, `sonnet`, `haiku`, `fable`, `opusplan`, `[1m]`) or ID.],
+      [`claude --model <id>`], tag-cli, [Set model alias (`opus`/`sonnet` 5.6 1M default, `haiku`, `fable`, `opusplan`) or ID.],
       [`claude --effort <lvl>`], tag-cli, [Set reasoning effort depth (`low`, `medium`, `high`, `max`).],
       [`claude -w / --worktree`], tag-cli, [Start session in an isolated Git worktree (`.claude/worktrees/<name>`; `--tmux`).],
       [`claude --bg` / `--cloud`], tag-cli, [Run background (`attach`/`logs`/`stop`/`rm`) or cloud session (`--bare`, `--chrome`).],
@@ -80,7 +80,8 @@
       [#keys("Ctrl+O", "Ctrl+C")], tag-cli, [Toggle verbose logs (`Ctrl+O`) or interrupt/clear prompt (`Ctrl+C`).],
       [#kbd("Ctrl+D")], tag-cli, [Exit interactive session (`Ctrl+D` ×2 from empty prompt).],
       [#keys("Ctrl+X Y", "O", "D")], tag-cli, [Auto-mode blocked action: allow always (`Y`), once (`O`), or deny & continue (`D`).],
-      [#keys("Shift+Left", "Ctrl+]")], tag-cli, [Fullscreen: select text at empty prompt (`Shift+Left`); open link (`Ctrl+]`).],
+      [#keys("Shift+Up", "Down")], tag-cli, [Adjust reasoning effort level (Apple Terminal: `Ctrl+X =`/`-`).],
+      [#keys("Shift+Left", "Ctrl+]")], tag-cli, [Fullscreen: select (`Shift+Left`), open link (`Ctrl+]`), mouse horiz scroll.],
       [#keys("⌘+Esc", "Ctrl+Esc")], tag-ide, [Jump between active code editor and Claude Code sidebar panel.],
       [#keys("⌥+K", "Alt+K")], tag-ide, [Insert `@file#L1-L2` mention for active editor selection.]
     )
@@ -98,7 +99,7 @@
       [`dontAsk`], [Auto-denies any tool requiring confirmation (locked-down CI scripts).],
       [`bypassPermissions`], [Skips all approval prompts (`--dangerously-skip-permissions`; containers only).]
     )
-    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)` (no `xargs`), `Read`, `Edit`, `Write`, `WebFetch`, `mcp__<srv>__<tool>` (per-param rules) • Managed `lockedEffortLevel`.]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)` (no `xargs`), `Read`, `Edit`, `Write`, `mcp__<srv>__<tool>` (per-param) • `sandbox.filesystem.ask` prompts on paths • `lockedEffortLevel`.]
   ]
 ][
   #dense-card([Context Mentions (`@` Mentions)])[
@@ -186,7 +187,7 @@ Follow style guide...")
       [`Stop` / `SubagentStop`], [Loop / subagent], [Audit completion or block exit if checks/tasks remain unfinished.],
       [`WorktreeCreate`], [Git worktree], [Initialize isolated worktree environment on `claude --worktree`.]
     )
-    #note[*Precedence*: Local (`settings.local.json`) $succ$ Project (`.claude/settings.json`) $succ$ User (`~/.claude/settings.json`) • Supports enterprise hook extensions.]
+    #note[*Precedence*: Local (`settings.local.json`) $succ$ Project $succ$ User • `mcp_tool` `"onFailure": "block"` • Enterprise hook extensions.]
   ]
 
 
@@ -204,12 +205,12 @@ Follow style guide...")
     columns: (0.9fr, 1.5fr, 2.2fr),
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo instructions read on session launch.],
-    [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned patterns & `MEMORY.md` written automatically by Claude.],
+    [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Persistent cross-session learned patterns & `MEMORY.md` (warns >200 lines / 25 KB load limit).],
     [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across subagent runs (or `~/.claude/agent-memory/`).],
     [*User / Local Rules*], [`~/.claude/CLAUDE.md`, `CLAUDE.local.md`], [Global cross-project instructions and gitignored personal project overrides.],
     [*Compacted History*], [`/compact` command], [Summarizes conversational transcript into dense context when context window fills up.],
     [*Session Transcripts*], [`~/.claude/projects/<id>/*.jsonl`], [Full chronological JSONL record of turns, tool calls, and `~/.claude/history.jsonl` index.],
     [*Local Settings*], [`.claude/settings.local.json`], [Uncommitted machine-specific tool permissions, model overrides, and local paths.]
   )
-  #note(fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.claude/` • Project Config: `<project>/.claude/` • Transcripts: `~/.claude/projects/`]
+  #note(fill: luma(80))[*Storage & Cache Paths*: Global Config: `~/.claude/` • Project: `<project>/.claude/` • Transcripts & `connector-downloads`: `~/.claude/projects/`]
 ]

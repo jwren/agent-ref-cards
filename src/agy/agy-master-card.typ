@@ -22,7 +22,8 @@
       [`/run-workflow`], tag-all, [Runs a Python workflow script orchestrating parallel or staged agents.],
       [`/learn`], tag-all, [Analyzes user corrections or workflows and persists them as reusable skills.],
       [`/boost`], tag-all, [Multi-agent deep reasoning, strategic planning, and rigorous verification.],
-      [`/plugin`], tag-all, [Installs, enables, disables, or creates namespaced plugin bundles.],
+      [`/plugin`], tag-all, [Installs, enables, disables, or creates plugins (hooks review `y`/`Y`; App/Web sync).],
+      [`/theme`], tag-all, [Creates, imports, or switches custom themes & wallpapers (`themes/*.json`).],
       [`/<skill-name>`], tag-all, [Invokes a specialized project, global, or plugin agent skill on demand.],
       [`/add-dir`], tag-cli, [Adds an external directory path to the active workspace context.],
       [`/agents`], tag-cli, [Opens the Agent Manager to monitor or switch background subagents.],
@@ -30,12 +31,12 @@
       [`/btw <q>`], tag-cli, [Asks a side question in the background without interrupting conversation.],
       [`/changelog`], tag-cli, [Displays cached rolling release notes and version history.],
       [`/clear`, `/new`], tag-cli, [Clears the terminal screen and resets active conversation contexts.],
-      [`/config`, `/settings`], tag-cli, [Opens interactive settings overlay for workspace behavior, editor, permissions.],
+      [`/config`, `/settings`], tag-cli, [Opens settings overlay (`Terminal Title`, `Show Headless Sessions`, editor, permissions).],
       [`/context`], tag-cli, [Opens the context token usage and window visualization panel.],
       [`/copy`], tag-cli, [Copies the last agent response to the system clipboard.],
       [`/usage`, `/quota`, `/credits`], tag-cli, [Displays plan quotas (manual refresh `v2.41.1+`); `/credits` for personal Google One credits.],
       [`/detach`], tag-cli, [Detaches from active session while shared `agy server` continues running.],
-      [`/diff`], tag-cli, [Opens interactive diff viewer to inspect turns, file changes, and commits.],
+      [`/diff`], tag-cli, [Opens interactive diff viewer for turns, file changes, and commits (local & `--remote-agent`).],
       [`/exit`, `/quit`], tag-cli, [Terminates the active CLI session.],
       [`/fast`], tag-cli, [Executes tasks directly (bypasses planning); ideal for simple, quick requests.],
       [`/feedback`], tag-cli, [Submits product feedback or bug diagnostics from the CLI session.],
@@ -45,17 +46,19 @@
       [`/keybindings`], tag-cli, [Opens interactive keyboard shortcut editor.],
       [`/logout`], tag-cli, [Signs out of the active Antigravity account and clears session auth.],
       [`/mcp`], tag-cli, [Opens the Model Context Protocol (MCP) server manager.],
-      [`/model`], tag-cli, [Selects active reasoning model backend (persists across sessions).],
+      [`/model`], tag-cli, [Selects Gemini model (Neon/Helium/Carbon/Hydrogen/Argon, Orchestrator) & subagent models.],
       [`/open`], tag-cli, [Opens target file, artifact, or workspace path in your editor.],
       [`/permissions`], tag-cli, [Manages fine-grained read/write authorization rules for tools and paths.],
       [`/planning`], tag-cli, [Enables multi-turn plan generation mode for complex tasks.],
+      [`/projects`], tag-cli, [Lists & switches up to 10 recent/frequent projects (local & `--remote-agent`).],
       [`/rename`, `/title`], tag-cli, [Assigns a custom title to the active conversation thread.],
       [`/resume`, `/switch`], tag-cli, [Opens conversation picker overlay to select and load previous threads.],
-      [`/rewind`, `/undo`], tag-cli, [Rolls back conversation history to a previous message.],
+      [`/rewind`, `/undo`], tag-cli, [Rolls back conversation history to a previous message (local & `--remote-agent`).],
       [`/skills`], tag-cli, [Lists all available project-scoped and global agent skills.],
-      [`/statusline`], tag-cli, [Toggles or configures the real-time CLI diagnostic status line.],
+      [`/statusline`], tag-cli, [Toggles/configures CLI status line JSON (`model.id`, `model.quota_bucket`, `vcs`).],
       [`/tasks`], tag-cli, [Displays currently running background shell tasks and logs.],
-      [`/voice`, `/record`], tag-cli, [Dictates a prompt using your microphone.]
+      [`/upgrade`], tag-cli, [Opens consumer plan upgrade options for locked models or quota limits.],
+      [`/voice`, `/record`], tag-cli, [Dictates a prompt using your microphone (`F5`; `agy mic-serve` over SSH).]
     )
   ]
 
@@ -68,16 +71,19 @@
       [`agy agentview`], [Open full-screen split view of conversations (`Alt+[`; `--needs-you`).],
       [`agy server <cmd>`], [Manage shared local CLI server (`start|status|stop|restart|run`; `--server`/`--no-server`).],
       [`agy --hub`], [Serve embedded Web UI on local port (`--hub-port`, default `4400`).],
+      [`agy remote-control`], [Host Remote Control daemon (`--remote-agent`; paired hosts in App sidebar).],
+      [`agy mic-serve`], [Forward local workstation microphone over SSH for voice dictation (`F5`).],
       [`agy -p "prompt"`], [Execute single headless print command and exit (pair with `--add-dir`).],
       [`agy -c / --continue`], [Resume target conversation from local workspace cache.],
       [`agy --agent <name>`], [Run specific customized agent or subagent workflow.],
-      [`agy --model <name>`], [Specify active model (Gemini 4 Neon, Carbon, Hydrogen, Helium, or Orchestrator).],
+      [`agy --model <name>`], [Specify active model (Gemini Neon, Helium, Carbon, Hydrogen, Argon, or Orchestrator).],
       [`agy --sandbox`], [Enforce isolated OS-level kernel sandbox mode for execution.],
       [`agy --dangerously-skip-permissions`], [Bypass interactive approval prompts for automated/trusted environments.],
       [`!cmd`], [Prefix with `!` to run standard shell commands directly in prompt.],
       [`@path`], [Type `@` to trigger file path autocomplete suggestions.],
       [#keys("Tab", "Shift+Tab")], [*Autocomplete / Focus*: Accept suggestion or cycle focus.],
       [#keys("Shift+Enter", "Ctrl+J")], [*Newline*: Insert multiline line break without submitting prompt.],
+      [#keys("Ctrl+G", "F5")], [*External Editor / Voice*: Edit draft in `$EDITOR` (`Ctrl+G`); dictate (`F5`).],
       [#kbd("Ctrl+D Ctrl+D")], [*Exit CLI*: Terminate the active interactive CLI session.],
       [#keys("⌘+→", "Ctrl+→")], [Accept code prediction word-by-word.],
       [#keys("⌘+I", "Ctrl+I")], [*Inline Command*: Refactor or generate code in-place.],
@@ -135,7 +141,7 @@
       [`strict`], [Requires explicit user confirmation for every file read/write, bash command, and tool call.],
       [`proceed-in-sandbox`], [Auto-executes commands within a restricted OS kernel sandbox container.]
     )
-    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Scopes*: Workspace root, Non-workspace files (`ask`), Network (`allow`/`deny`).]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` (strict `ask`) • *Trust*: Restricted Mode blocks untrusted repo MCP/hooks • *Auto*: Read-only MCP auto-approved.]
   ]
 ][
   #card([Context Mentions (`@` Mentions)])[
@@ -166,7 +172,7 @@
       [*MCP Config*], [`plugins/<name>/mcp_config.json`], [`~/.gemini/config/mcp_config.json`],
       [*Plugins*], [`.agents/plugins/<name>/`], [`~/.gemini/config/plugins/`],
       [*JSON Configs*], [`.agents/skills.json`, `plugins.json`], [`~/.gemini/config/skills.json`],
-      [*CLI Themes*], [—], [`~/.gemini/antigravity-cli/themes/`]
+      [*Themes*], [`plugins/<name>/themes/*.json`], [`~/.gemini/antigravity-cli/themes/`]
     )
     #note[*Precedence*: Workspace (CWD $succ$ Repo Root) $succ$ Workspace JSON $succ$ Global `~/.gemini/config/` $succ$ Built-in $succ$ Global JSON.]
   ]

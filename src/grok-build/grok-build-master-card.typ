@@ -10,31 +10,37 @@
     #ref-table(
       columns: (1.08fr, 0.34fr, 2.98fr),
       headers: ("Command", "Scope", "Official Description & Workflow"),
-      [`/help`], tag-all, [Opens the fuzzy-matching command menu with built-ins and skills.],
-      [`/new`, `/clear`], tag-all, [Starts a fresh session and clears active conversation history.],
-      [`/plan`], tag-all, [Switches into Plan Mode to research and draft a step-by-step plan.],
-      [`/view-plan`], tag-all, [Inspects the active implementation plan for review or approval.],
+      [`/help`], tag-all, [Opens the fuzzy-matching command menu with built-ins, shortcuts, and skills.],
+      [`/new`, `/clear`], tag-all, [Starts a fresh session and clears active conversation history (`/home` welcome).],
+      [`/plan [desc]`], tag-all, [Enters Plan Mode (edits Markdown only until approved); reopen via `/view-plan`.],
+      [`/goal <obj>`], tag-all, [Runs autonomous multi-round goal loop with self-audit (`status`, `pause`, `resume`).],
+      [`/workflow`], tag-all, [Starts JS workflow (`.grok/workflows/*.js`; `runs`/`stop`/`resume`; `/workflows`, `/create-workflow`).],
+      [`/deep-research`], tag-all, [Launches the built-in background multi-agent research workflow.],
+      [`/remote`, `/rc`], tag-all, [Enables Remote Control (`/remote-control`) to steer this session from iOS/another device.],
       [`/compact [ctx]`], tag-all, [Compresses history to reclaim tokens (auto-compacts at 85%).],
       [`/context`], tag-all, [Shows context window breakdown (system, messages, tools, free).],
-      [`/usage`], tag-all, [Displays current plan usage limits and session token/cost metrics.],
-      [`/resume`], tag-all, [Opens session picker modal to reload a saved conversation.],
-      [`/models`], tag-all, [Lists and switches available frontier or third-party models.],
-      [`/auto-review`], tag-all, [Toggles the auto-review classifier layer for safe tool execution.],
-      [`/always-approve`], tag-all, [Skips routine tool prompts (respects deny rules and hooks).],
-      [`/mcp`, `/mcps`], tag-all, [Inspects MCP server status, schemas, tools, and auth state.],
-      [`/hooks`], tag-all, [Views and manages configured lifecycle hooks and matchers.],
-      [`/plugins`], tag-all, [Lists, enables, disables, or trusts plugins (`/plugins trust`).],
-      [`/settings`], tag-all, [Opens interactive preferences and workspace configuration modal.],
-      [`/import-claude`], tag-all, [Imports settings, guidelines, and context from Claude Code.],
-      [`/resume-claude`], tag-all, [Continues directly from a recent Claude Code session.],
-      [`/resume-codex`], tag-all, [Resumes a prior Codex CLI session (also `/resume-cursor`).],
-      [`/<skill-name>`], tag-all, [Invokes any installed user-invocable skill or plugin command.],
-      [`/dashboard`], tag-cli, [Opens live Agent Dashboard (`/agents-dashboard`, `/sessions`).],
-      [`/session-info`], tag-cli, [Displays auth method, active model, turn count, and context stats.],
-      [`/edit-prompt`], tag-cli, [Opens active prompt draft in external `$EDITOR` (avoids tmux clash).],
-      [`/doctor`], tag-cli, [Checks terminal, clipboard, color, and input support diagnostics.],
-      [`/tutorial`], tag-cli, [Launches interactive Grok Build TUI walkthrough tutorial.],
-      [`/exit`, `/quit`], tag-cli, [Exits and terminates the active interactive Grok Build TUI.]
+      [`/usage`], tag-all, [Displays credit usage, plan limits, and billing management.],
+      [`/resume`, `/sessions`], tag-all, [Opens session picker modal to switch, rename, close, or reload saved chats.],
+      [`/rewind`, `/fork`], tag-all, [Rewinds to an earlier turn (`/rewind`) or branches into a peer agent (`/fork`).],
+      [`/model`, `/m`], tag-all, [Lists and switches Grok, third-party, or open models seamlessly mid-session.],
+      [`/effort`], tag-all, [Sets reasoning effort and model mode together (e.g. `/effort high cost`).],
+      [`/btw`, `/loop`], tag-all, [Asks a side question without interrupting (`/btw`) or runs a recurring `/loop` prompt.],
+      [`/auto-review`], tag-all, [Toggles auto-review classifier mode for safe tool execution.],
+      [`/always-approve`], tag-all, [Skips routine tool prompts (still enforces `deny` rules and hooks).],
+      [`/memory`, `/mem`], tag-all, [Manages cross-session memories (`/remember`, `/flush` to disk, `/dream` consolidate).],
+      [`/mcps`, `/skills`], tag-all, [Opens unified extensions modal (`Ctrl+L`) at MCP (`/connectors`) or Skills tab.],
+      [`/hooks`, `/plugins`], tag-all, [Opens unified extensions modal at Hooks, Plugins (`/plugins trust`), or `/marketplace`.],
+      [`/settings`, `/config`], tag-all, [Opens interactive settings modal (`F2`/`Ctrl+,`); switch teams via `/team`.],
+      [`/import-claude`], tag-all, [Imports settings & rules from Claude Code (`/resume-claude`, `/resume-codex`).],
+      [`/<skill-name>`], tag-all, [Invokes any user-invocable skill or saved workflow (qualify collisions `/local:name`).],
+      [`/dashboard`], tag-cli, [Opens live Agent Dashboard (`Ctrl+\`) grouping sessions with inline approvals.],
+      [`/tasks`, `/queue`], tag-cli, [Lists background tasks/subagents (`/tasks`) or queued follow-up prompts (`/queue`).],
+      [`/copy`, `/export`], tag-cli, [Copies Nth response (`/copy [N]`), exports Markdown, `/share`, `/rename` (`/title`), `/find`.],
+      [`/theme`, `/vim-mode`], tag-cli, [Switches color theme (`/t`), toggles Vim mode (`off|nav|all`), `/density`, `/multiline` (`/ml`).],
+      [`/agents`, `/personas`], tag-cli, [Manages custom agent definitions (`/config-agents`) and reusable personas.],
+      [`/session-info`], tag-cli, [Displays login method, active team, sandbox network access, model, & context stats.],
+      [`/doctor`, `/release-notes`], tag-cli, [Checks terminal/clipboard (`/terminal-setup`) or views `/changelog`; `/privacy`, `/login`.],
+      [`/exit`, `/quit`], tag-cli, [Exits and terminates the active interactive Grok Build TUI (`Ctrl+Q`/`Ctrl+D` ×2).]
     )
   ]
 
@@ -43,58 +49,58 @@
     #ref-table(
       columns: (1.18fr, 1.97fr),
       headers: ("Command / Flag / Key", "Operation & Modality"),
-      [`grok`], [Launch interactive fullscreen Grok Build TUI in current directory.],
-      [`grok -p "..."`], [Headless single-turn run (`--single`, `--output-format json|stream-json`).],
-      [`grok -c` / `-r` / `--fork`], [Continue latest CWD, resume, or fork by ID (`--fork-session`, `--restore-code`).],
-      [`grok -w [name]`], [Start session in new Git worktree (`--worktree-ref <ref>`; `grok worktree`).],
-      [`grok dashboard`], [Open the live Agent Dashboard view directly at startup.],
-      [`grok inspect`], [Show discovered rules, hooks, plugins, and MCP servers (`--json`).],
-      [`grok mcp <cmd>`], [Manage MCP servers (`list`, `add`, `remove`, `list-tools`, `login`, `doctor`).],
-      [`grok plugin <cmd>`], [Manage plugins (`list`, `install`, `uninstall`, `update`, `validate`, `marketplace`).],
-      [`grok sessions`], [List, search, or delete saved sessions (`list`, `search`, `delete`; `grok export`).],
-      [`grok memory` / `du`], [Manage cross-session memory or inspect `~/.grok` disk usage (`grok usage`).],
-      [`grok agent <cmd>`], [Run headless agent (`stdio` ACP, `headless`, `serve`, `leader`; `--plugin-dir`).],
-      [`grok login` / `update`], [Authenticate (`--oauth`, `--device-auth`), `grok doctor`, `update`, `setup`, or `leader`.],
-      [`grok clone` / `worker`], [Lazy-clone repo via grove (NFS/FUSE) or run Cursor private worker.],
-      [`-m <id>` / `--effort`], [Select model ID (`grok models`) and `--reasoning-effort` level.],
-      [`--permission-mode`], [Set `default`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions`, or `plan`.],
-      [`--allow` / `--deny`], [Configure tool permission rules (`--tools`, `--disallowed-tools`, `--always-approve`).],
-      [`--sandbox <prof>`], [Set filesystem/network sandbox profile or `enabled`/`disabled` (`GROK_SANDBOX`).],
-      [`--add-dir` / `--cwd`], [Grant extra folders (repeatable) or override working directory.],
-      [`--agent` / `--rules`], [Load agent profile/JSON (`--agents`), append `--rules`, or `--json-schema`.],
-      [`--no-alt-screen`], [Run inline preserving scrollback (`--minimal`, `--no-memory`, `--no-subagents`).],
-      [#kbd("Shift+Tab")], [Cycle execution/permission modes (`default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`).],
-      [#keys("Ctrl+.", "Ctrl+X")], [Open live, context-aware keyboard shortcuts reference overlay.],
-      [#keys("Ctrl+P", "?")], [Open TUI command palette; toggle Simple vs. Vim input modes.],
-      [#kbd("Ctrl+C")], [Cancel active agent turn or interrupt running command.],
+      [`grok`], [Launch interactive unified Grok Build TUI (v2.x) in current directory.],
+      [`grok -p "..."`], [Headless single-turn run (`--output-format plain|json|streaming-json`, `--json-schema`).],
+      [`grok -c` / `-r` / `--fork`], [Continue CWD, resume by ID, or fork without stopping original (`--fork-session`).],
+      [`grok -w [name]`], [Start session in new Git worktree (`--ref <ref>`; `grok worktree <list|show|rm|gc>`).],
+      [`grok cloud send -m`], [Push local branch & hand task to a cloud agent (`&` on empty prompt in TUI).],
+      [`grok dashboard`], [Open live Agent Dashboard directly at startup (`grok sessions <list|search|delete>`).],
+      [`grok inspect`], [Show discovered rules, skills, hooks, plugins, and MCP servers (`--json`).],
+      [`grok mcp <cmd>`], [Manage MCP servers (`list`, `add`, `remove`, `doctor`; OAuth step-up auto-supported).],
+      [`grok plugin <cmd>`], [Manage plugins (`list|install|uninstall|update|enable|disable|details|validate|marketplace`).],
+      [`grok import` / `export`], [Import sessions from Claude Code (`grok import`) or export transcript Markdown.],
+      [`grok memory` / `du`], [Clear memories (`clear --workspace|--global|--all`), check `~/.grok` size (`du`), or `models`.],
+      [`grok agent stdio`], [Run as an ACP agent over stdio (`--plugin-dir`); forward OSC 52 clipboard via `grok wrap`.],
+      [`grok login` / `update`], [Sign in (`--oauth`, `--device-auth`), `team switch`, `whoami`, `update --channel unified`, `setup`.],
+      [`-m <id>` / `--effort`], [Select model ID & reasoning effort / model modes (e.g. `--effort high cost`).],
+      [`--always-approve`], [Auto-approve all tool calls (`--yolo`; Claude alias `--dangerously-skip-permissions`).],
+      [`--allow` / `--deny`], [Permission rules (`--tools`, `--disallowed-tools`, `--max-turns <N>`, `--sandbox <prof>`).],
+      [`--rules` / `--cwd`], [Append `--rules`, override `--system-prompt-override`, set `--cwd`, or `--no-plan`/`--no-memory`.],
+      [#kbd("Shift+Tab")], [Cycle modes: `Agent` $arrow.r$ `Plan` $arrow.r$ `Ask` $arrow.r$ `Auto` $arrow.r$ `Always-approve`.],
+      [#keys("Esc Esc", "Ctrl+C")], [Clear prompt or open rewind (`Esc Esc`); cancel running turn or clear draft (`Ctrl+C`).],
+      [#keys("Ctrl+Enter", "Ctrl+I")], [Send now mid-turn (cancels current turn); `Enter` queues or steers (`follow_up_behavior`).],
+      [#keys("Ctrl+B", "Ctrl+G", "Ctrl+T")], [Background running cmd (`Ctrl+B`), toggle tasks pane (`Ctrl+G`), or todo pane (`Ctrl+T`).],
+      [#keys("Ctrl+\\", "Ctrl+L", "Ctrl+R")], [Open Agent Dashboard (`Ctrl+\`), extensions modal (`Ctrl+L`), or sessions (`Ctrl+R`).],
+      [#keys("Ctrl+S", "Ctrl+;", "F2")], [Stash/restore prompt (`Ctrl+S`), toggle prompt queue (`Ctrl+;`), or settings (`F2`/`Ctrl+,`).],
+      [#keys("Ctrl+.", "Ctrl+P", "?")], [Context-aware shortcuts (`Ctrl+.`/`Ctrl+X`); command palette (`Ctrl+P`/`?`); `Tab` focus.],
       [#keys("⌘+Shift+P", "Ctrl+Shift+P")], [Desktop IDE command palette; toggle *Agents Window* vs. *IDE* editor.]
     )
   ]
 
 
-  #dense-card("Permission Modes, Sandbox & Trust Model")[
+  #dense-card("Session Modes, Permissions & Trust Model")[
     #ref-table(
       columns: (1.15fr, 2.25fr),
       headers: ("Mode / Policy", "Enforcement Boundary & Approval Gate"),
-      [`default`], [Prompts for confirmation before edits, shell commands, or external tools.],
-      [`acceptEdits`], [Auto-approves workspace file edits while prompting for shell/tools.],
-      [`auto` / `dontAsk`], [Reduces interactive prompts according to configured `--allow`/`--deny` rules.],
-      [`plan`], [Read-only research and step-by-step planning before applying edits.],
-      [`bypassPermissions`], [Skips all confirmation prompts (`--always-approve`; sandboxed envs only).],
+      [`Agent` (`default`)], [Full coding mode; prompts before edits, shell commands, or sensitive tools.],
+      [`Plan` (`/plan`)], [Edits Markdown files only until you approve the plan (`/view-plan`).],
+      [`Ask` (`Shift+Tab`)], [Read/search/MCP/subagents only; refuses file edits, deletes, & shell (even in Auto).],
+      [`Auto` (`/auto-review`)], [Classifier auto-approves safe tools while prompting on dangerous operations.],
+      [`Always-approve`], [Skips tool prompts (`--always-approve`/`--yolo`); `deny` rules & hooks still apply.],
       [`--sandbox <prof>`], [Applies OS filesystem/network sandbox profile (`GROK_SANDBOX=enabled`).]
     )
-    #note[*Trust Model*: Skills/metadata load globally; executable hooks & MCP servers require explicit trust via `/plugins` or `/plugins trust <path>`.]
+    #note[*Trust & Compat*: Executable hooks & MCP require `/plugins trust <path>` • Accepts Claude CLI aliases (`--allowedTools`, `--dangerously-skip-permissions`).]
   ]
 ][
-  #dense-card([Context Mentions & Triggers (`@`, `/`)])[
+  #dense-card([Context Mentions & Triggers (`@`, `&`, `!`, `/`)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
       headers: ("Trigger", "Injected Context or Execution Modality"),
       [`@file` / `@path`], [Searches and attaches workspace files, folders, or code symbols to prompt.],
-      [`@Build`], [Invokes Grok Build workspace context and integrated build/agent tooling.],
-      [`!cmd`], [Executes a direct shell command without agent interpretation.],
-      [`/<command>`], [Opens fuzzy-matched built-in slash command palette (`/help`, `/plan`, `/mcp`).],
-      [`/<skill-name>`], [Invokes any installed user-invocable skill or plugin command on demand.]
+      [`& [message]`], [*Cloud Send* (on empty prompt): pushes local branch and hands session to cloud agent.],
+      [`!cmd`], [Executes a direct shell command from an empty prompt without agent interpretation.],
+      [`/<command>`], [Opens fuzzy-matched built-in slash command palette (`/help`, `/goal`, `/workflow`, `/remote`).],
+      [`/<skill-name>`], [Invokes any installed user-invocable skill or saved workflow (`.grok/workflows/*.js`).]
     )
   ]
 
@@ -105,13 +111,13 @@
       headers: ("Customization", "Workspace Path (High Pri)", "Global / Compat Path"),
       [*Rules*], [`.grok/rules/*.md`, `AGENTS.md`], [`CLAUDE.md`, `.cursor/rules/*.mdc`],
       [*Skills*], [`.grok/skills/<name>/SKILL.md`], [`~/.grok/skills/`, `~/.agents/skills/`],
+      [*Workflows*], [`.grok/workflows/<name>.js`], [`~/.grok/workflows/*.js` (auto-converts `.rhai`)],
       [*Hooks*], [`.grok/hooks/*.json`], [`~/.grok/hooks/*.json` (Cursor/Claude compat)],
-      [*Config*], [Discovered via `grok inspect`], [`~/.grok/config.toml`],
+      [*Config & Keys*], [`.grok/config.toml` (trusted plugins)], [`~/.grok/config.toml`, `keybindings.toml`],
       [*MCP Servers*], [`.cursor/mcp.json` (compat)], [`~/.grok/config.toml` (`grok mcp`)],
-      [*Plugins*], [`grok plugin install`], [`~/.grok/plugins/` (`grok plugin`)],
-      [*Leader / Home*], [`--leader-socket <path>`], [`~/.grok/leader.sock`, `~/.grok/`]
+      [*Plugins*], [`grok plugin install`], [`~/.grok/plugins/` (`grok plugin`)]
     )
-    #note[*Diagnostics*: Run `grok inspect` (or `grok inspect --json`) in any directory to inspect effective rules, hooks, plugins, and MCP servers.]
+    #note[*Diagnostics*: Run `grok inspect --json` to verify active rules, skills, hooks, plugins, & MCP • Custom keys via `~/.grok/keybindings.toml` (`2.0.15+`).]
   ]
 
 
@@ -178,7 +184,7 @@ Check tests & edge cases...")
       [`PostToolUseFailure`], [Tool err], [Log diagnostics or trigger fallback notifications on tool error.],
       [`Stop` / `StopFailure`], [Turn end], [Run completion checks or notify when agent turn finishes/fails.]
     )
-    #note[*Blocking Response*: Print `{"decision": "deny", "reason": "..."}` to `stdout` and exit `2` in `PreToolUse` • Supports Cursor & Claude hook patterns.]
+    #note[*Blocking*: Print `{"decision": "deny", "reason": "..."}` & exit `2` in `PreToolUse` • Subagent start hooks inject context non-blocking (`2.0.25+`).]
   ]
 
 
@@ -211,11 +217,11 @@ grok inspect --json")
     columns: (0.95fr, 1.52fr, 2.13fr),
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
     [*Rules & Guides*], [`.grok/rules/*.md`, `AGENTS.md`], [Directory-scoped project rules with native `CLAUDE.md` and `.cursor/rules/*.mdc` compatibility.],
-    [*Config & Home*], [`~/.grok/config.toml`, `~/.grok/`], [Global preferences, model defaults, MCP definitions, and disk state (`grok du`).],
-    [*Hooks & Trust*], [`.grok/hooks/*.json`, `~/.grok/hooks/`], [Lifecycle shell/HTTP hooks (`PreToolUse` exit-2 gate) requiring explicit `/plugins trust`.],
-    [*Skills & Plugins*], [`.grok/skills/`, `~/.agents/skills/`], [Portable `SKILL.md` workflows registered as `/<skill-name>` plus git/marketplace plugins.],
-    [*Leader & Sessions*], [`~/.grok/leader.sock`, `~/.grok/`], [Shared background leader daemon and persistent history backing `/resume`, `/dashboard`, & `grok export`.],
-    [*Memory & Worktrees*], [`grok memory`, `grok worktree`], [Cross-session memory (`--no-memory`, `--memory-flush`) and isolated Git worktree runs (`-w`).]
+    [*Config & Keys*], [`~/.grok/config.toml`, `keybindings.toml`], [Global preferences, model defaults, custom keybindings (`2.0.15+`), & trusted `.grok/config.toml`.],
+    [*Hooks & Trust*], [`.grok/hooks/*.json`, `~/.grok/hooks/`], [Lifecycle shell/HTTP hooks (`PreToolUse` exit-2 gate; subagent start hooks) requiring `/plugins trust`.],
+    [*Skills & Workflows*], [`.grok/skills/`, `.grok/workflows/*.js`], [Portable `SKILL.md` commands, JS multi-agent workflows (`/workflow`), & marketplace plugins.],
+    [*Remote & Cloud*], [`/remote` (`/rc`), `&` / `grok cloud send`], [Pair iOS/devices via Remote Control or hand local branch sessions to cloud agents.],
+    [*Memory & Worktrees*], [`/memory` (`/dream`, `/flush`), `-w`], [Cross-session memory consolidation, live agent messaging, and isolated Git worktree runs.]
   )
-  #note(fill: luma(80))[*Diagnostics & Paths*: `grok inspect --json` • Global Home: `~/.grok/` • Shared Skills: `~/.agents/skills/` • Desktop App + `grok` TUI share unified config.]
+  #note(fill: luma(80))[*Diagnostics & Paths*: `grok inspect --json` • Global Home: `~/.grok/` • Shared Skills: `~/.agents/skills/` • Unified CLI v2.x (`grok update --channel unified`).]
 ]

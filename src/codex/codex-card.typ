@@ -18,7 +18,7 @@
       [`/model`], tag-all, [Switch model (GPT-6.3 Astra default, Sol, Luna).],
       [`/approve`], tag-all, [Approve retry of recent `AutoReview` denial.],
       [`/memories`], tag-all, [Configure persistent cross-session memories.],
-      [`/mcp`], tag-all, [Inspect/login to MCP servers (`/mcp login`).],
+      [`/mcp`], tag-all, [Inspect/login MCP servers (`/mcp login`); live task progress.],
       [`/fork`], tag-all, [Branch session into a new local chat thread.],
       [`/btw`, `/side`], tag-all, [Ask side question or open temporary side chat.],
       [`/new`, `/clear`], tag-cli, [Start fresh session or clear terminal view.],
@@ -61,7 +61,7 @@
       columns: (1.30fr, 2.70fr),
       headers: ("Policy / Sandbox", "Enforcement Boundary & Approval Gate"),
       [`read-only` (`-s`)], [Inspect files only; block workspace writes and network.],
-      [`workspace-write`], [Default `-s`: allow writes inside workspace & `/tmp`; no net.],
+      [`workspace-write`], [Default `-s`: workspace/`/tmp` writes; `AutoReview` default.],
       [`danger-full-access`], [Disable OS sandbox; run commands with full host access.],
       [`on-request` (`-a`)], [Prompt for approval before escalated or sensitive actions.],
       [`never` (`-a`)], [Suppress prompts while staying inside active OS sandbox.]
@@ -73,8 +73,8 @@
     #ref-table(
       columns: (1.28fr, 2.72fr),
       headers: ("Flag / Trigger", "Execution Modality or Injected Context"),
-      [`codex exec "..."`], [Run headless (`--json`, `--cloud`, `--trust`, `--ephemeral`).],
-      [`codex review`], [Run non-interactive code review on local diff or PR.],
+      [`codex exec "..."`], [Headless (`--effort`, `--verbosity`, `--json`, `--cloud`).],
+      [`codex review`], [Non-interactive diff/PR review (`--effort`, `--verbosity`).],
       [`codex resume` / `fork`], [Resume or fork session (`--last`, `--cloud`).],
       [`codex -p` / `-c k=v`], [Load `<name>.config.toml` profile (`-c` legacy-only).],
       [`--add-dir` / `--worktree`], [Grant extra write dirs or run in isolated Git worktree.],

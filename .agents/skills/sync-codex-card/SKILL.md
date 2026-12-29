@@ -40,11 +40,11 @@ Cross-check both live docs and local CLI output (when `codex` is installed):
 ### Step 1: Research Current Release Specifications
 Use web search against the official URLs above and local `codex --help` output to verify:
 
-* **Slash Commands**: `/init`, `/new`, `/clear`, `/plan`, `/goal`, `/persistent`, `/review`, `/compact`, `/model` (`GPT-6.3 Astra` default), `/permissions`, `/agents`, `/subagents`, `/skills`, `/hooks`, `/plugins`, `/diff` (worktree-wide), `/fork`, `/ps`, `/stop`, `/btw`, `/copy`, `/status`, `/usage`, `/recap`, `/resume`, `/mcp` (`/mcp login` autocomplete), `/exit`.
-* **CLI Subcommands, Flags & Triggers**: `codex`, `codex exec` (`--json`, `--cloud`, `--env`), `codex review`, `codex resume` / `fork` (`--last`), `codex queue`, `codex remote-control` (`[experimental]`), `-p <profile>`, `-s <sandbox>`, `-a <approval>`, `--add-dir`, `--worktree`, `--oss`, `--approve-for-me`, `--yolo`, `!cmd`, `@path`, `$skill` (`-c`/`--config` deprecated to legacy keys only; `codex cloud` and `codex apply` removed in `v0.175.0`).
+* **Slash Commands**: `/init`, `/new` (also mid-turn), `/clear`, `/plan`, `/goal`, `/persistent`, `/review`, `/compact`, `/model` (`GPT-6.3 Astra` default), `/permissions`, `/agents`, `/subagents`, `/skills`, `/hooks`, `/plugins`, `/diff` (worktree-wide), `/fork`, `/ps`, `/stop`, `/btw`, `/copy`, `/status`, `/usage`, `/recap`, `/resume` (also mid-turn), `/config` (also mid-turn), `/mcp` (`/mcp login` autocomplete; live long-running MCP task progress), `/exit`.
+* **CLI Subcommands, Flags & Triggers**: `codex`, `codex exec` (`--effort`, `--verbosity`, `--reasoning-summary`, `--json`, `--cloud`, `--env`, service tier/reviewer/web search/memory controls), `codex review` (`--effort`, `--verbosity`, `--reasoning-summary`), `codex resume` / `fork` (`--last`), `codex queue`, `codex remote-control` (`[experimental]`), `-p <profile>`, `-s <sandbox>`, `-a <approval>`, `--add-dir`, `--worktree`, `--oss`, `--approve-for-me`, `--yolo`, `!cmd`, `@path`, `$skill` (`-c`/`--config` deprecated to legacy keys only; `codex cloud` and `codex apply` removed in `v0.175.0`).
 * **Keybindings**: `Tab` (autocomplete / steer turn while busy or sleeping), `Shift+Tab`, `Shift+Enter` / `Ctrl+J`, `Esc` / `Esc Esc`, `Ctrl+X O` (hide both sidebars), `Ctrl+C`, `Ctrl+D`, `Ctrl+G`, `Ctrl+O`, `Ctrl+L`, `Ctrl+R`, `↑` / `↓`.
 * **Sandbox & Approval Policies**:
-  * Sandbox (`-s`): `read-only`, `workspace-write`, `danger-full-access`.
+  * Sandbox (`-s`): `read-only`, `workspace-write` (eligible sessions default to automatic approval review `AutoReview` in `v0.180.0+`), `danger-full-access`.
   * Approval (`-a`): `on-request`, `never` (verify retired `untrusted` / `--full-auto` status).
   * OS sandboxing: Landlock/seccomp (Linux), `sandbox-exec` (macOS), AppContainer (Windows).
 * **Customization Discovery & Precedence**:

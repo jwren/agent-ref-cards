@@ -11,12 +11,12 @@
       columns: scope-cmd-cols,
       headers: ("Command", "Scope", "Workflow & Action"),
       [`/init`], tag-all, [Analyze repo and generate starter `CLAUDE.md` guide.],
-      [`/compact`], tag-all, [Summarize history (optional focus) to free tokens.],
+      [`/compact`], tag-all, [Summarize history to free tokens (`/autocompact`).],
       [`/clear`, `/new`], tag-all, [Reset conversation history to start fresh (`/reset`).],
       [`/plan`], tag-all, [Enter read-only plan mode to design before editing.],
       [`/review`], tag-all, [Run automated code review on git diffs or PRs.],
-      [`/model`], tag-all, [Switch model (`opus`, `sonnet`, `haiku`, `fable`, `opusplan`).],
-      [`/effort`], tag-all, [Adjust reasoning effort (`low`, `medium`, `high`, `max`).],
+      [`/model`], tag-all, [Switch model (`opus`/`sonnet` 5.6 1M, `haiku`, `fable`).],
+      [`/effort`], tag-all, [Set effort (`low`/`medium`/`high`/`max`; `Shift+Up`/`Down`).],
       [`/permissions`], tag-all, [Manage fine-grained tool rules (`allow`/`ask`/`deny`).],
       [`/mcp`], tag-all, [List, auth, & manage MCP servers (beta events).],
       [`/rewind`], tag-all, [Roll back conversation and code to checkpoint (`/undo`).],
@@ -34,6 +34,7 @@
       headers: ("Shortcut", "Scope", "Action & Surface View"),
       [#kbd("Tab")], tag-all, [*Autocomplete*: Complete paths, commands, or mentions.],
       [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`.],
+      [#keys("Shift+Up", "Down")], tag-cli, [*Effort*: Adjust reasoning effort (`Ctrl+X =`/`-` macOS).],
       [#keys("Shift+Enter", "Ctrl+J")], tag-all, [*Newline*: Insert line break without submitting.],
       [#keys("Esc", "Esc Esc")], tag-all, [*Stop / Rewind*: Cancel (`Esc`) or rewind (`Esc Esc`).],
       [#kbd("Ctrl+V")], tag-all, [*Paste Image*: Paste screenshot/image from clipboard.],
@@ -61,7 +62,7 @@
       [`plan` / `deny`], [Read-only planning (`plan`) or hard-block matching tools (`deny`).],
       [`bypassPermissions`], [Skip all prompts (`--dangerously-skip-permissions`; containers).]
     )
-    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)`, `Read`, `Edit`, `Write`, `mcp__*`.]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Sandbox*: `sandbox.filesystem.ask` • *Matchers*: `Bash(cmd)`, `Read`, `Edit`, `mcp__*`.]
   ]
 ][
   #card([Context Mentions (`@`) & CLI Flags])[
@@ -136,9 +137,9 @@ description: Systematic PR diff analysis and lint inspection workflow
   "Memory & Workspace Architecture",
   columns: (0.95fr, 1.55fr, 2.35fr),
   headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
-  footer-note: [*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • Transcripts `~/.claude/projects/`],
+  footer-note: [*Storage & Cache Paths*: Global `~/.claude/` • Project `<project>/.claude/` • Transcripts & `connector-downloads`: `~/.claude/projects/`],
   [*`CLAUDE.md`*], [`<project-root>/CLAUDE.md`], [Project guide: build/test commands, code styles, and repo rules loaded on launch.],
-  [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Cross-session learned patterns and `MEMORY.md` saved automatically by Claude.],
+  [*Auto Memory*], [`~/.claude/projects/<id>/memory/`], [Cross-session learned patterns & `MEMORY.md` (warns >200 lines / 25 KB).],
   [*Subagent Memory*], [`.claude/agent-memory/<name>/`], [Isolated persistent memory across subagent runs (also `~/.claude/agent-memory/`).],
   [*User / Local Rules*], [`~/.claude/CLAUDE.md`, `CLAUDE.local.md`], [Global cross-repo instructions and gitignored personal project overrides.],
   [*Compacted History*], [`/compact` command], [Summarizes conversation transcript into dense context to free tokens.],
