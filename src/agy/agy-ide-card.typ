@@ -13,8 +13,7 @@
       [`/goal`], tag-all, [Run autonomously until objective is fully achieved.],
       [`/plan`], tag-all, [Explore codebase and draft reviewable plan.],
       [`/compact`], tag-all, [Summarize history to free context window.],
-      [`/schedule`], tag-all, [Schedule recurring cron job or one-shot timer.],
-      [`/automation`], tag-all, [Design and create scheduled background automations.],
+      [`/schedule`, `/automation`], tag-all, [Schedule crons, timers, & background automations.],
       [`/browser`], tag-all, [Delegate web browsing and visual UI checks.],
       [`/grill-me`], tag-all, [Interactive interview to align on specs and plan.],
       [`/teamwork`], tag-all, [Coordinate autonomous agents on multi-part work.],
@@ -22,7 +21,8 @@
       [`/run-workflow`], tag-all, [Run Python workflow script orchestrating agents.],
       [`/learn`], tag-all, [Persist corrections and workflows as reusable skills.],
       [`/boost`], tag-all, [Deep reasoning, planning, and rigorous verification.],
-      [`/plugin`], tag-all, [Install, toggle, or create namespaced plugins.],
+      [`/plugin`], tag-all, [Install, toggle, or create plugins (hooks review `y`/`Y`).],
+      [`/theme`], tag-all, [Create, import, or switch custom themes & wallpapers.],
       [`/<skill-name>`], tag-all, [Invoke project, global, or plugin agent skill.],
       [`/clear`, `/new`], tag-cli, [Clear screen and reset active conversation context.],
       [`/resume`], tag-cli, [Open conversation picker to load prior threads.],
@@ -30,7 +30,7 @@
       [`/rewind`, `/undo`], tag-cli, [Roll back conversation history to prior message.],
       [`/diff`], tag-cli, [Open interactive diff viewer for turns and commits.],
       [`/detach`], tag-cli, [Detach while shared `agy server` keeps running.],
-      [`/model`], tag-cli, [Select active Gemini reasoning model backend.],
+      [`/model`], tag-cli, [Select Gemini model (Neon, Helium, Carbon, Orchestrator).],
       [`/permissions`], tag-cli, [Manage read/write tool and path permissions.]
     )
   ]
@@ -67,7 +67,7 @@
       [`strict`], [Require confirmation for every file read/write and tool.],
       [`proceed-in-sandbox`], [Auto-run commands inside restricted OS kernel sandbox.]
     )
-    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *External & Network*: Prompts review.]
+    #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Trust*: Restricted Mode blocks untrusted repo MCP/hooks • *Auto*: Read-only MCP.]
   ]
 ][
   #card([Context Mentions (`@` Mentions)])[

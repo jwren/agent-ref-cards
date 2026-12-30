@@ -22,11 +22,15 @@ This skill guides agents in auditing, validating, and updating the **Grok Build*
 
 Cross-check both live docs and local CLI output (when `grok` is installed):
 
-* **Grok Build Official Docs & Overview**:
+* **Grok Build Official Docs & Changelog**:
   `https://docs.x.ai/build/overview`
-  `https://grok.com/build`
+  `https://docs.x.ai/build/whats-new`
+  `https://docs.x.ai/build/modes-and-commands`
+  `https://docs.x.ai/build/keyboard-shortcuts`
+  `https://docs.x.ai/build/cli/reference`
+  `https://grok.com/product/build/changelog`
 * **Local CLI Verification** *(if installed)*:
-  `grok --version`, `grok --help`, `grok inspect --help`, `grok mcp --help`, `grok plugin --help`, `grok sessions --help`
+  `grok --version` (v2.x is the unified Grok Build CLI), `grok --help`, `grok inspect --help`, `grok mcp --help`, `grok plugin --help`, `grok sessions --help`
 
 ---
 
@@ -36,16 +40,16 @@ Cross-check both live docs and local CLI output (when `grok` is installed):
 Use web search against the official URLs above and local `grok --help` output to verify:
 
 * **Slash Commands & Scope Tags (`tag-all`, `tag-cli`, `tag-ide`)**:
-  `/help`, `/new`, `/clear`, `/plan`, `/view-plan`, `/compact`, `/context`, `/resume`, `/dashboard` (`/agents-dashboard`, `/sessions`), `/models`, `/mcp` (`/mcps`), `/hooks`, `/plugins`, `/settings`, `/import-claude`, `/resume-claude`, `/resume-codex`, `/resume-cursor`, `/edit-prompt`, `/doctor`, `/tutorial`, `/exit`, `/<skill-name>`.
+  `/help`, `/home`, `/new`, `/clear`, `/plan`, `/view-plan`, `/goal`, `/workflow` (`runs`/`stop`/`resume`), `/workflows`, `/create-workflow`, `/deep-research`, `/remote` (`/rc`, `/remote-control`), `/compact`, `/context`, `/usage`, `/resume`, `/sessions`, `/rewind`, `/fork`, `/model` (`/m`, incl. third-party & open models), `/effort` (supports model modes e.g. `/effort high cost`), `/btw`, `/loop`, `/auto-review`, `/always-approve`, `/memory` (`/mem`, `/remember`, `/flush`, `/dream`), `/mcps` (`/connectors`), `/skills`, `/hooks`, `/plugins` (`/plugins trust`), `/marketplace`, `/settings` (`/config`), `/team`, `/import-claude`, `/resume-claude`, `/resume-codex`, `/dashboard`, `/tasks`, `/queue`, `/copy`, `/export`, `/share`, `/rename` (`/title`), `/find`, `/transcript`, `/theme` (`/t`), `/vim-mode` (`off|nav|all`), `/density`, `/timestamps`, `/multiline` (`/ml`), `/agents` (`/config-agents`), `/personas`, `/session-info`, `/doctor`, `/terminal-setup`, `/release-notes` (`/changelog`), `/privacy`, `/login`, `/logout`, `/exit` (`/quit`), `/<skill-name>`.
 * **CLI Subcommands, Flags & Mentions**:
-  `grok`, `grok -p` / `--single` (`--output-format plain|json|streaming-json|streaming-messages-json|stream-json`, `--json-schema`), `grok -c` / `-r` / `--fork` (`--fork-session`, `--restore-code`), `grok -w` / `--worktree`, `grok inspect` (`--json`), `grok dashboard`, `grok mcp <list|add|remove|enable|disable|list-tools|login|doctor>`, `grok plugin <list|install|uninstall|update|enable|disable|details|validate|tag|marketplace>`, `grok sessions <list|search|delete>`, `grok leader`, `grok memory`, `grok export`, `grok usage`, `grok models`, `grok agent <stdio|headless|serve|leader>` (`--plugin-dir <DIR>`), `grok login` (`--oauth`, `--device-auth`) / `logout`, `grok doctor`, `grok update`, `--permission-mode <default|acceptEdits|auto|dontAsk|bypassPermissions|plan>`, `--sandbox <PROFILE>`, `--allow` / `--deny`, `@file`/`@path`, `@Build`.
+  `grok`, `grok -p` (`--output-format plain|json|streaming-json`, `--json-schema`), `grok -c` / `-r` / `--fork` (`--fork-session`), `grok -w` / `--worktree` (`--ref <ref>`, `grok worktree <list|show|rm|gc>`), `grok cloud send -m "<task>"`, `grok inspect` (`--json`), `grok dashboard`, `grok mcp <list|add|remove|doctor>`, `grok plugin <list|install|uninstall|update|enable|disable|details|validate|marketplace>`, `grok sessions <list|search|delete>`, `grok import` / `export`, `grok memory clear`, `grok du`, `grok models`, `grok agent stdio` (`--plugin-dir <DIR>`), `grok wrap <cmd>` (OSC 52 clipboard PTY), `grok team switch`, `grok whoami` / `about`, `grok login` (`--oauth`, `--device-auth`) / `logout`, `grok doctor`, `grok update` (`--channel unified`, `--legacy-stable`, `--alpha`, `--stable`), `grok completions`, `grok setup`, `--always-approve` (`--yolo`), `--sandbox <PROFILE>`, `--allow` / `--deny`, `--effort`, `--max-turns`, `--no-plan`, `--no-subagents`, `--no-memory`, `--disable-web-search`, `--experimental-memory`, Claude compat aliases (`--allowedTools`, `--disallowedTools`, `--dangerously-skip-permissions`), `@file`/`@path`, `&` (Cloud Send), `!cmd`.
 * **Keybindings & Input Modes**:
-  Simple mode vs. Vim mode, `Shift+Tab` (cycle permission/execution modes), `Ctrl+.` / `Ctrl+X` (shortcuts), `Ctrl+P` / `?` (command palette), `Ctrl+C` (cancel turn), `Cmd+Shift+P` / `Ctrl+Shift+P` (Desktop IDE command palette / Agents Window toggle).
+  `Shift+Tab` (cycle `Agent` -> `Plan` -> `Ask` -> `Auto` -> `Always-approve`), `Tab` (prompt/scrollback focus), `Esc Esc` (clear/rewind), `Ctrl+C` (cancel/clear), `Ctrl+Q`/`Ctrl+D` (quit ×2), `Ctrl+Enter`/`Ctrl+I` (send now mid-turn), `Ctrl+B` (bg command), `Ctrl+G` (tasks pane), `Ctrl+T` (todo pane), `Ctrl+\` (Agent Dashboard), `Ctrl+L` (extensions modal), `Ctrl+R` (sessions), `Ctrl+S` (stash prompt), `Ctrl+;` (prompt queue), `F2`/`Ctrl+,` (settings), `Ctrl+.`/`Ctrl+X` (shortcuts), `Ctrl+P`/`?` (command palette), custom `~/.grok/keybindings.toml` (default `2.0.15+`), `Cmd+Shift+P` / `Ctrl+Shift+P` (Desktop IDE command palette / Agents Window toggle).
 * **Customization Discovery & Precedence**:
   * Rules: `.grok/rules/*.md`, `AGENTS.md`, `CLAUDE.md` (compat), legacy `.cursor/rules/*.mdc`.
-  * Skills: `.grok/skills/<name>/SKILL.md`, `~/.grok/skills/`, `~/.agents/skills/`.
-  * Hooks: `.grok/hooks/*.json`, `~/.grok/hooks/*.json` (`SessionStart`/`End`, `UserPromptSubmit`, `PreToolUse` [blocking, exit 2], `PostToolUse`/`Failure`, `Stop`/`Failure`).
-  * Config & MCP: `~/.grok/config.toml`, `.cursor/mcp.json` (compat), `grok mcp`, `/plugins trust <path>`.
+  * Skills & Workflows: `.grok/skills/<name>/SKILL.md`, `~/.grok/skills/`, `~/.agents/skills/`; `.grok/workflows/<name>.js`, `~/.grok/workflows/*.js` (auto-converts `.rhai`).
+  * Hooks: `.grok/hooks/*.json`, `~/.grok/hooks/*.json` (`SessionStart`/`End`, `UserPromptSubmit`, `PreToolUse` [blocking, exit 2], `PostToolUse`/`Failure`, `Stop`/`Failure`, Subagent start hooks non-blocking in `2.0.25+`).
+  * Config, Keys & MCP: `.grok/config.toml` (trusted bundled plugins `2.0.21+`), `~/.grok/config.toml`, `~/.grok/keybindings.toml`, `.cursor/mcp.json` (compat), `grok mcp`, `/plugins trust <path>`.
 
 ### Step 2: Content Synchronization Rules
 * **Master-First Cataloging**: Add new commands/flags to `grok-build-master-card.typ` first (tagged with `tag-all`, `tag-cli`, or `tag-ide`), then curate high-frequency updates into `grok-build-card.typ`.
