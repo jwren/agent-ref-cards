@@ -50,6 +50,18 @@ Print-ready, 1-page reference sheets built with [Typst](https://typst.app) — p
       <sub>1-page handout &middot; <a href="src/grok-build/grok-build-card.typ">Source</a></sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/jj-card.pdf">
+        <img src="assets/previews/jj-card.png" alt="Jujutsu (jj) Reference Card" width="380" />
+      </a>
+      <br />
+      <a href="https://github.com/jwren/agent-ref-cards/releases/latest/download/jj-card.pdf"><strong>Jujutsu (jj)</strong></a>
+      <br />
+      <sub>1-page handout &middot; <a href="src/jj/jj-card.typ">Source</a></sub>
+    </td>
+    <td align="center" width="50%"></td>
+  </tr>
 </table>
 
 ---
