@@ -66,7 +66,7 @@
       [`--always-approve`], [Auto-approve all tool calls (`--yolo`; Claude alias `--dangerously-skip-permissions`).],
       [`--allow` / `--deny`], [Permission rules (`--tools`, `--disallowed-tools`, `--max-turns <N>`, `--sandbox <prof>`).],
       [`--rules` / `--cwd`], [Append `--rules`, override `--system-prompt-override`, set `--cwd`, or `--no-plan`/`--no-memory`.],
-      [#kbd("Shift+Tab")], [Cycle modes: `Agent` $arrow.r$ `Plan` $arrow.r$ `Ask` $arrow.r$ `Auto` $arrow.r$ `Always-approve`.],
+      [#kbd("Shift+Tab")], [Cycle modes: `Agent` → `Plan` → `Ask` → `Auto` → `Always-approve`.],
       [#keys("Esc Esc", "Ctrl+C")], [Clear prompt or open rewind (`Esc Esc`); cancel running turn or clear draft (`Ctrl+C`).],
       [#keys("Ctrl+Enter", "Ctrl+I")], [Send now mid-turn (cancels current turn); `Enter` queues or steers (`follow_up_behavior`).],
       [#keys("Ctrl+B", "Ctrl+G", "Ctrl+T")], [Background running cmd (`Ctrl+B`), toggle tasks pane (`Ctrl+G`), or todo pane (`Ctrl+T`).],

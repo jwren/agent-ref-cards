@@ -39,7 +39,7 @@
     #ref-table(
       columns: scope-kbd-cols,
       headers: ("Shortcut", "Scope", "Action & Surface View"),
-      [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `Agent` $arrow.r$ `Plan` $arrow.r$ `Ask` $arrow.r$ `Auto`/`Always`.],
+      [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `Agent` → `Plan` → `Ask` → `Auto`/`Always`.],
       [#keys("Esc Esc", "Ctrl+C")], tag-all, [*Rewind / Cancel*: Clear/rewind (`Esc Esc`); stop (`Ctrl+C`).],
       [#keys("@file", "&")], tag-all, [*Attach / Cloud*: Mention files (`@`) or Cloud Send (`&`).],
       [#keys("Ctrl+Enter", "Ctrl+I")], tag-cli, [*Send Now*: Cancel turn & send (`Enter` queues/steers).],

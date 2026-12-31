@@ -33,7 +33,7 @@
       columns: scope-kbd-cols,
       headers: ("Shortcut", "Scope", "Action & Surface View"),
       [#kbd("Tab")], tag-all, [*Autocomplete*: Complete paths, commands, or mentions.],
-      [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan`.],
+      [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: `default` → `acceptEdits` → `plan`.],
       [#keys("Shift+Up", "Down")], tag-cli, [*Effort*: Adjust reasoning effort (`Ctrl+X =`/`-` macOS).],
       [#keys("Shift+Enter", "Ctrl+J")], tag-all, [*Newline*: Insert line break without submitting.],
       [#keys("Esc", "Esc Esc")], tag-all, [*Stop / Rewind*: Cancel (`Esc`) or rewind (`Esc Esc`).],

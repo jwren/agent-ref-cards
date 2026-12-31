@@ -35,7 +35,7 @@
       [`/egm`], [*Entry Router*: Select or resume workflows from context; accepts action args (e.g. `/egm draft`, `/egm review`, `/egm lite`).],
       [`/egm-brainstorm`], [*Ideation*: Drill into concepts via open questions; run 7-lens Goldfish swarm into `concepts_brief.md`.],
       [`/egm-draft`], [*Spec Construction*: Transform concept brief into structured design spec (`docs/designs/`) with consensus gates.],
-      [`/egm-review`], [*5-Stage Audit (stages 5–9)*: Input preflight, then Zoom Out $arrow.r$ Comprehension (direct) $arrow.r$ Critic $arrow.r$ Intermediate $arrow.r$ Readiness; 4 presets (`interactive`, `uninterrupted`, `feature_spec`, `implementation`).],
+      [`/egm-review`], [*5-Stage Audit (stages 5–9)*: Input preflight, then Zoom Out → Comprehension (direct) → Critic → Intermediate → Readiness; 4 presets (`interactive`, `uninterrupted`, `feature_spec`, `implementation`).],
       [`/egm-review-loop`], [*Custom Review & Driver*: Run custom reviewers/standards on any doc; converges on 2 consecutive clean rounds (cap: 5; stops on churn).],
       [`/egm-resolve`], [*Elephant Resolution*: Classify findings (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`), apply edits, and write report.],
       [`/egm-lite`], [*Lightweight Flow*: Triggers `checklist`, `exec`/`Proceed`, `goldfish`/`review`, `exit-egm-lite`; optional Spec Review (2B), standalone diff review, & `[UNVERIFIED]`/`[ACK]` tags.],
