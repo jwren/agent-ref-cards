@@ -21,13 +21,13 @@
 #two-col(columns: (1.02fr, 0.98fr), gutter: 9.0pt)[
   #card("EGM Philosophy & Architectural Metaphors")[
     #ref-table(
-      columns: (1.12fr, 3.38fr),
+      columns: (0.95fr, 3.55fr),
       headers: ("Entity / Role", "Context Boundary, Lifecycle & Responsibility"),
-      [*🐘 The Elephant*], [*Deep Context & Memory*: Maintains system history, user journeys, and component boundaries; ideates, drafts specs, negotiates fixes, and resolves findings in primary session.],
-      [*🐠 The Goldfish*], [*Stateless Zero-Context Auditor*: Subagents spawned in fresh isolated sessions with zero chat history; immune to developer bias and stress-test specs against code and standards.],
-      [*🧑‍💻 The Human*], [*Owns the Outcomes*: Ultimate decider; AI serves as exploration partner and auditor while human engineers own architecture, trade-offs, and final approvals.],
-      [*🥜 Peanuts*], [*Leaf Component Contracts*: Modular component `README.md` files defining public interfaces, invariants, side effects, and verification commands.],
-      [*🌾 Hay*], [*Parent Blueprint Rollups*: High-altitude repository blueprints indexing child boundaries, global invariants, and macro architecture across subtrees.]
+      [*The Elephant*], [*Deep Context & Memory*: Maintains system history, user journeys, and component boundaries; ideates, drafts specs, negotiates fixes, and resolves findings in primary session.],
+      [*The Goldfish*], [*Stateless Zero-Context Auditor*: Subagents spawned in fresh isolated sessions with zero chat history; immune to developer bias and stress-test specs against code and standards.],
+      [*The Human*], [*Owns the Outcomes*: Ultimate decider; AI serves as exploration partner and auditor while human engineers own architecture, trade-offs, and final approvals.],
+      [*Peanuts*], [*Leaf Component Contracts*: Modular component `README.md` files defining public interfaces, invariants, side effects, and verification commands.],
+      [*Hay*], [*Parent Blueprint Rollups*: High-altitude repository blueprints indexing child boundaries, global invariants, and macro architecture across subtrees.]
     )
   ]
 
