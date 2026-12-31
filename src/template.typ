@@ -30,6 +30,10 @@
 #let default-brand-color = black
 #let default-header-fill = luma(240)
 #let default-border-color = luma(165)
+#let default-body-font = ("Roboto", "Inter", "Open Sans")
+#let default-handout-font = ("Inter", "Open Sans", "Roboto")
+#let default-title-font = ("Google Sans", "Plus Jakarta Sans", "Roboto")
+#let default-raw-font = ("Roboto Mono", "DejaVu Sans Mono")
 #let default-card-inset = (x: 3.4pt, top: 2.8pt, bottom: 2.8pt)
 #let default-table-inset = (x: 2.8pt, top: 2.6pt, bottom: 2.2pt)
 #let scope-cmd-cols = (1.02fr, 0.44fr, 3.04fr)
@@ -99,7 +103,7 @@
 #let badge-killed = badge("killed", fill: luma(238), stroke: luma(160), text-fill: luma(50))
 
 // Monospace Code Snippet Box
-#let codeblock(c, size: auto, font: ("Roboto Mono", "DejaVu Sans Mono")) = context {
+#let codeblock(c, size: auto, font: default-raw-font) = context {
   let floor = theme-state.get().min-font-floor
   let resolved = if size == auto { 6.2pt } else { size.to-absolute() }
   let eff = calc.max(resolved, floor)
@@ -274,7 +278,7 @@
   inset: (x: 2.6pt, y: 2.0pt),
   width: auto,
   spacing: 1.4pt,
-  font: ("Roboto Mono", "DejaVu Sans Mono"),
+  font: default-raw-font,
 ) = context {
   let eff = calc.max(6.0pt, theme-state.get().min-font-floor)
   box(
@@ -334,11 +338,11 @@
   footer-descent: 0.14cm,
   footer-size: 6.0pt,
   footer-content: none,
-  font-family: ("Roboto", "Inter", "Open Sans"),
-  title-font: ("Google Sans", "Plus Jakarta Sans", "Roboto"),
+  font-family: default-body-font,
+  title-font: default-title-font,
   font-size: 7.4pt,
   min-font-size: auto,
-  raw-font: ("Roboto Mono", "DejaVu Sans Mono"),
+  raw-font: default-raw-font,
   raw-size: 6.6pt,
   title-size: 13.0pt,
   subtitle-size: 7.2pt,
@@ -430,7 +434,7 @@
 // Preset: 1-Page Printable Desk Handout Card
 // Bakes in Inter typography, printer-safe 0.65cm margins, zebra tables, and a hard 6.0pt legibility floor.
 #let handout-doc = ref-doc.with(
-  font-family: ("Inter", "Open Sans", "Roboto"),
+  font-family: default-handout-font,
   font-size: 7.0pt,
   raw-size: 6.4pt,
   title-size: 13.0pt,
@@ -450,7 +454,7 @@
 // Preset: Dense Comprehensive Master Catalog Card
 // Unconstrained by 1-page / 6.0pt handout floors (min-font-size: none).
 #let master-doc = ref-doc.with(
-  font-family: ("Roboto", "Inter", "Open Sans"),
+  font-family: default-body-font,
   font-size: 5.15pt,
   title-size: 9.2pt,
   subtitle-size: 4.9pt,
