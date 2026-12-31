@@ -5,6 +5,7 @@
 
 #show: handout-doc.with(
   title: "Elephant-Goldfish Model (EGM) Reference Card",
+  tool-key: "egm",
   font-size: 7.4pt,
   raw-size: 6.6pt,
   leading: 0.36em,

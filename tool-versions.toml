@@ -27,3 +27,8 @@ version = "2.0.30"
 [jj]
 label = "jj"
 version = "0.48.0"
+
+# Elephant-Goldfish Model (EGM): https://github.com/google/elephant-goldfish-model/releases
+[egm]
+label = "EGM"
+version = "0.2.0"

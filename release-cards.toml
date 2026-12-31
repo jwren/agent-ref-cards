@@ -31,7 +31,7 @@ pdf = "pdfs/jj-card.pdf"
 tool_key = "jj"
 label = "Jujutsu (jj)"
 
-# Held back from public releases until ready:
-# [[cards]]
-# pdf = "pdfs/egm-card.pdf"
-# label = "Elephant-Goldfish Model (EGM)"
+[[cards]]
+pdf = "pdfs/egm-card.pdf"
+tool_key = "egm"
+label = "Elephant-Goldfish Model (EGM)"

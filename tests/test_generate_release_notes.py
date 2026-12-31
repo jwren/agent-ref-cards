@@ -37,11 +37,11 @@ class AllowlistValidationTests(unittest.TestCase):
                 "pdfs/codex-card.pdf",
                 "pdfs/grok-build-card.pdf",
                 "pdfs/jj-card.pdf",
+                "pdfs/egm-card.pdf",
             ],
         )
         for pdf in pdfs:
             self.assertNotIn("master", pdf)
-            self.assertNotIn("egm", pdf)
 
         # Verify every allowlisted PDF matches a HANDOUT_SPECS target in Makefile
         makefile_text = (REPO_ROOT / "Makefile").read_text(encoding="utf-8")
@@ -242,6 +242,7 @@ class ReleaseNotesRenderingTests(unittest.TestCase):
                 "pdfs/codex-card.pdf",
                 "pdfs/grok-build-card.pdf",
                 "pdfs/jj-card.pdf",
+                "pdfs/egm-card.pdf",
             ],
         )
 
@@ -285,8 +286,8 @@ class ReleaseNotesRenderingTests(unittest.TestCase):
             )
             text = out_path.read_text(encoding="utf-8")
             self.assertIn("- **Jujutsu (jj)** (`v0.48.0`) — `jj-card.pdf`", text)
+            self.assertIn("- **Elephant-Goldfish Model (EGM)** (`v0.2.0`) — `egm-card.pdf`", text)
             self.assertIn("- jj: Polish card", text)
-            self.assertNotIn("egm-card.pdf", text)
             self.assertIn("compare/v2026.12.07...v2026.12.27", text)
 
         # Stdout output + GITHUB_REPOSITORY env override
