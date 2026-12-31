@@ -30,6 +30,7 @@
     #ref-table(
       columns: (1.35fr, 3.15fr),
       headers: ("Skill / Command", "Workflow Phase & Execution Contract"),
+      [`/egm`], [*Entry Router*: Select or resume workflows from context; accepts action args (e.g. `/egm draft`, `/egm review`, `/egm lite`).],
       [`/egm-brainstorm`], [*Ideation*: Drill into concepts via open questions; run 7-lens Goldfish swarm into `concepts_brief.md`.],
       [`/egm-draft`], [*Spec Construction*: Transform concept brief into structured design spec (`docs/designs/`) with consensus gates.],
       [`/egm-review`], [*Adversarial Review*: Execute 5-stage zero-context audit (Zoom Out $arrow.r$ Comprehension $arrow.r$ Design $arrow.r$ Intermediate $arrow.r$ Readiness).],
@@ -39,6 +40,7 @@
       [`/egm-bootstrap`], [*Codebase Docs*: Bottom-up discovery (`egm-bootstrap-orchestrator`) generating Peanuts & Hay.],
       [`/egm-drift-report`], [*Drift Detection*: Compare design specs and README contracts against codebase implementation to flag divergence.]
     )
+    #note(top-spacing: 2.2pt, size: 6.4pt)[*Namespaced Hosts*: Use `/egm:` prefix in Antigravity CLI & Claude Code (`/egm:egm`).]
   ]
 
 
@@ -54,9 +56,9 @@
     )
   ]
 ][
-  #card([Goldfish Reviewer Personas (`agents/*.md`)])[
+  #card([Goldfish Personas & Orchestrators (`agents/*.md`)])[
     #ref-table(
-      columns: (1.66fr, 2.34fr),
+      columns: (1.72fr, 2.28fr),
       headers: ("Persona Agent", "Audit Mandate & Focus Vector"),
       [`egm-zoom-out`], [*Skeptical Architect*: Challenge feature necessity; cut scope and enforce reuse.],
       [`egm-comprehension`], [*Naive Reader*: Zero assumed knowledge; flag undefined acronyms and clarity gaps.],
@@ -66,7 +68,8 @@
       [`egm-inventive-catalyst`], [*TRIZ Catalyst*: Apply TRIZ principles to eliminate system contradictions.],
       [`egm-structural`], [*Document Architect*: Audit symmetry, heading hierarchy, and template compliance.],
       [`egm-style`], [*Copy Editor*: Enforce plain English, brevity, active voice; strip buzzwords.],
-      [`egm-synthesizer`], [*Swarm Aggregator*: Deduplicate findings, resolve conflicts, and compile report.]
+      [`egm-synthesizer`], [*Swarm Aggregator*: Deduplicate findings, resolve conflicts, and compile report.],
+      [`egm-bootstrap-orchestrator`], [*Docs Orchestrator*: Partition subtrees and coordinate worker scouts for `README.md` contracts.]
     )
   ]
 
@@ -90,8 +93,11 @@
       columns: (1.58fr, 2.42fr),
       headers: ("Artifact Document", "Purpose, Storage Location & Lifecycle Contract"),
       [`concepts_brief.md`], [Upstream ideation brief with working hypothesis and 7-lens Goldfish stress-test findings.],
-      [`docs/designs/*.md`], [Living technical spec capturing problem, invariants, architecture, and task plan.],
-      [`goldfish_review_report.md`], [Annotated resolution report listing findings classified by Elephant (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`).],
+      [`design_draft.md` / `docs/designs/*.md`], [Scratch draft finalized to `classic` spec or optional OpenSpec bundle (`openspec/changes/<slug>/`, `lite`/`full`).],
+      [`*_report.md`], [`/egm-review` per-stage reports (`zoom_out`, `comprehension`, `critic`, `intermediate_zoom_out`, `implementation_readiness`) or `consolidated_review_report.md`.],
+      [`goldfish_review_report.md`], [Annotated `/egm-resolve` report (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`); stamped `Status: resolved` when clean.],
+      [`YYYY-MM-DD_DRIFT_REPORT.md`], [`/egm-drift-report` divergence audit comparing specs/READMEs to live code (written outside `openspec/`).],
+      [`egm_lite_checklist.md`], [`/egm-lite` execution checklist, assumption tags, and review status (plus optional `egm_lite_alternatives.md`).],
       [`README.md` (Contracts)], [Component contracts and blueprints defining public symbols, invariants, and test commands.]
     )
     #note(top-spacing: 2.5pt, size: 6.6pt)[*Core Principle*: *Code that does what you want • Documentation that explains why it exists.*]
