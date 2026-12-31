@@ -6,7 +6,7 @@
 #show: master-doc.with(title: "Grok Build Reference Card", tool-key: "grok-build")
 
 #two-col[
-  #dense-card("Slash Commands")[
+  #card("Slash Commands")[
     #ref-table(
       columns: (1.08fr, 0.34fr, 2.98fr),
       headers: ("Command", "Scope", "Official Description & Workflow"),
@@ -45,7 +45,7 @@
   ]
 
 
-  #dense-card("CLI Subcommands, Flags & Keybindings")[
+  #card("CLI Subcommands, Flags & Keybindings")[
     #ref-table(
       columns: (1.18fr, 1.97fr),
       headers: ("Command / Flag / Key", "Operation & Modality"),
@@ -78,7 +78,7 @@
   ]
 
 
-  #dense-card("Session Modes, Permissions & Trust Model")[
+  #card("Session Modes, Permissions & Trust Model")[
     #ref-table(
       columns: (1.15fr, 2.25fr),
       headers: ("Mode / Policy", "Enforcement Boundary & Approval Gate"),
@@ -92,7 +92,7 @@
     #note[*Trust & Compat*: Executable hooks & MCP require `/plugins trust <path>` • Accepts Claude CLI aliases (`--allowedTools`, `--dangerously-skip-permissions`).]
   ]
 ][
-  #dense-card([Context Mentions & Triggers (`@`, `&`, `!`, `/`)])[
+  #card([Context Mentions & Triggers (`@`, `&`, `!`, `/`)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
       headers: ("Trigger", "Injected Context or Execution Modality"),
@@ -105,7 +105,7 @@
   ]
 
 
-  #dense-card("Customization Discovery Paths & Precedence")[
+  #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.85fr, 1.42fr, 1.33fr),
       headers: ("Customization", "Workspace Path (High Pri)", "Global / Compat Path"),
@@ -121,7 +121,7 @@
   ]
 
 
-  #dense-card([Rules (`.grok/rules/*.md`, `AGENTS.md`, `.mdc`)])[
+  #card([Rules (`.grok/rules/*.md`, `AGENTS.md`, `.mdc`)])[
     #text(4.6pt)[Directory-scoped Markdown rules (`AGENTS.md`, `CLAUDE.md` compat, `.grok/rules/*.md`, and legacy `.cursor/rules/*.mdc` with frontmatter).]
     #v(0.3pt)
     #grid(
@@ -146,7 +146,7 @@ Validate all request payloads.")
   ]
 
 
-  #dense-card([Skills (`SKILL.md`) & Plugins])[
+  #card([Skills (`SKILL.md`) & Plugins])[
     #text(4.6pt)[Portable Agent Skills discovered across `.grok/skills/`, `~/.grok/skills/`, and `~/.agents/skills/`; user-invocable skills register as `/<name>`.]
     #v(0.3pt)
     #grid(
@@ -171,7 +171,7 @@ Check tests & edge cases...")
   ]
 
 
-  #dense-card([Hooks (`.grok/hooks/*.json`)])[
+  #card([Hooks (`.grok/hooks/*.json`)])[
     #text(4.6pt)[JSON-configured shell commands or HTTP endpoints receiving JSON on `stdin`. `PreToolUse` is the blocking gate (exit code `2` + JSON deny).]
     #v(0.3pt)
     #ref-table(
@@ -188,7 +188,7 @@ Check tests & edge cases...")
   ]
 
 
-  #dense-card("MCP (Model Context Protocol) & ACP Integration")[
+  #card("MCP (Model Context Protocol) & ACP Integration")[
     #text(4.6pt)[Configure external MCP servers via `grok mcp` / `~/.grok/config.toml` or expose Grok Build as an ACP agent via `grok agent stdio`.]
     #v(0.3pt)
     #grid(
@@ -212,7 +212,7 @@ grok inspect --json")
 ]
 
 
-#dense-card("Configuration & Workspace Architecture", inset: 2.6pt)[
+#card("Configuration & Workspace Architecture", inset: 2.6pt)[
   #ref-table(
     columns: (0.95fr, 1.52fr, 2.13fr),
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),

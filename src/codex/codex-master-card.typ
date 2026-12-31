@@ -6,7 +6,7 @@
 #show: master-doc.with(title: "OpenAI Codex Reference Card", tool-key: "codex")
 
 #two-col[
-  #dense-card("Slash Commands")[
+  #card("Slash Commands")[
     #ref-table(
       columns: (1.05fr, 0.34fr, 3.01fr),
       headers: ("Command", "Scope", "Official Description & Workflow"),
@@ -58,7 +58,7 @@
   ]
 
 
-  #dense-card("CLI Subcommands, Flags & Keybindings")[
+  #card("CLI Subcommands, Flags & Keybindings")[
     #ref-table(
       columns: (1.18fr, 1.97fr),
       headers: ("Command / Flag / Key", "Operation & Modality"),
@@ -93,7 +93,7 @@
   ]
 
 
-  #dense-card("Sandbox, Approval & ExecPolicy Engine")[
+  #card("Sandbox, Approval & ExecPolicy Engine")[
     #ref-table(
       columns: (1.10fr, 2.30fr),
       headers: ("Policy / Sandbox", "Enforcement Boundary & Approval Gate"),
@@ -107,7 +107,7 @@
     #note[*Deprecated*: `--full-auto` & `untrusted` retired • Rerun outside sandbox prompts separately • *Bypass*: `--yolo` (containers only) • *OS*: Landlock, sandbox-exec, AppContainer.]
   ]
 ][
-  #dense-card([Composer Triggers (`@`, `$`, `!`, `/`)])[
+  #card([Composer Triggers (`@`, `$`, `!`, `/`)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
       headers: ("Trigger", "Injected Context or Execution Modality"),
@@ -119,7 +119,7 @@
   ]
 
 
-  #dense-card("Customization Discovery Paths & Precedence")[
+  #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.85fr, 1.38fr, 1.37fr),
       headers: ("Customization", "Workspace Path (High Pri)", "Global / System Path"),
@@ -137,7 +137,7 @@
   ]
 
 
-  #dense-card([Instructions (`AGENTS.md`) & Subagents (`.codex/agents/`)])[
+  #card([Instructions (`AGENTS.md`) & Subagents (`.codex/agents/`)])[
     #text(4.6pt)[Persistent repo instructions aggregated from Git root to CWD; custom subagents defined as `.toml` files in `.codex/agents/`.]
     #v(0.3pt)
     #grid(
@@ -162,7 +162,7 @@ instructions = \"Audit PR code.\"")
   ]
 
 
-  #dense-card([Skills (`$skill` & `SKILL.md`)])[
+  #card([Skills (`$skill` & `SKILL.md`)])[
     #text(4.6pt)[Modular workflows using progressive disclosure: metadata loads first; full body loads when matched or `$skill` is invoked.]
     #v(0.3pt)
     #grid(
@@ -188,7 +188,7 @@ Follow style guide...")
   ]
 
 
-  #dense-card([Hooks (`hooks.json` / `[hooks]`)])[
+  #card([Hooks (`hooks.json` / `[hooks]`)])[
     #text(4.6pt)[Event-driven shell/MCP handlers; local hooks require `trusted_hash` verification in `config.toml` (hash drift skips execution).]
     #v(0.3pt)
     #ref-table(
@@ -208,7 +208,7 @@ Follow style guide...")
   ]
 
 
-  #dense-card("MCP (Model Context Protocol) & ExecPolicy Rules")[
+  #card("MCP (Model Context Protocol) & ExecPolicy Rules")[
     #text(4.6pt)[Connect stdio/HTTP MCP servers (`[mcp_servers.<name>]`) and govern external commands via Starlark `.rules`.]
     #v(0.3pt)
     #grid(
@@ -234,7 +234,7 @@ prefix_rule(
 ]
 
 
-#dense-card("Configuration & Workspace Architecture", inset: 2.6pt)[
+#card("Configuration & Workspace Architecture", inset: 2.6pt)[
   #ref-table(
     columns: (0.95fr, 1.52fr, 2.13fr),
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),

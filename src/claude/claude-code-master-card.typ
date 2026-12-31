@@ -6,7 +6,7 @@
 #show: master-doc.with(title: "Anthropic Claude Code Reference Card", tool-key: "claude")
 
 #two-col[
-  #dense-card("Slash Commands")[
+  #card("Slash Commands")[
     #ref-table(
       columns: (1.06fr, 0.34fr, 3.00fr),
       headers: ("Command", "Scope", "Official Description & Workflow"),
@@ -50,7 +50,7 @@
   ]
 
 
-  #dense-card("CLI Flags & Keybindings")[
+  #card("CLI Flags & Keybindings")[
     #ref-table(
       columns: (1.12fr, 0.34fr, 1.84fr),
       headers: ("Flag / Key", "Scope", "Operation & Modality"),
@@ -88,7 +88,7 @@
   ]
 
 
-  #dense-card("Permissions & Security Engine")[
+  #card("Permissions & Security Engine")[
     #ref-table(
       columns: (1.05fr, 2.35fr),
       headers: ("Permission Mode", "Behavior & Approval Gates"),
@@ -102,7 +102,7 @@
     #note[*Precedence*: `Deny` $succ$ `Ask` $succ$ `Allow` • *Matchers*: `Bash(cmd)` (no `xargs`), `Read`, `Edit`, `Write`, `mcp__<srv>__<tool>` (per-param) • `sandbox.filesystem.ask` prompts on paths • `lockedEffortLevel`.]
   ]
 ][
-  #dense-card([Context Mentions (`@` Mentions)])[
+  #card([Context Mentions (`@` Mentions)])[
     #ref-table(
       columns: (1.15fr, 2.75fr),
       headers: ("Mention", "Injected Context & Modality"),
@@ -114,7 +114,7 @@
   ]
 
 
-  #dense-card("Customization Discovery Paths & Precedence")[
+  #card("Customization Discovery Paths & Precedence")[
     #ref-table(
       columns: (0.9fr, 1.35fr, 1.35fr),
       headers: ("Customization", "Workspace Path (High Pri)", "Global Path (Fallback)"),
@@ -132,7 +132,7 @@
   ]
 
 
-  #dense-card([Rules (`CLAUDE.md`)])[
+  #card([Rules (`CLAUDE.md`)])[
     #text(4.6pt)[Persistent architecture context, style conventions, and build instructions loaded automatically on startup.]
     #v(0.3pt)
     #codeblock("# Build & Test Commands
@@ -145,7 +145,7 @@
   ]
 
 
-  #dense-card("Skills")[
+  #card("Skills")[
     #text(4.6pt)[On-demand specialized procedural workflows; auto-discovered or triggered via `/<skill-name>`.]
     #v(0.3pt)
     #grid(
@@ -172,7 +172,7 @@ Follow style guide...")
   ]
 
 
-  #dense-card("Hooks")[
+  #card("Hooks")[
     #text(4.6pt)[Deterministic lifecycle triggers (`command`, `http`, `mcp_tool`, `prompt`, `agent`, + JS `mods`) via JSON & exit codes.]
     #v(0.3pt)
     #ref-table(
@@ -191,7 +191,7 @@ Follow style guide...")
   ]
 
 
-  #dense-card("MCP (Model Context Protocol)")[
+  #card("MCP (Model Context Protocol)")[
     #text(4.6pt)[Connects external tool servers, enterprise APIs, and live resources via JSON-RPC.]
     #v(0.3pt)
     #codeblock("{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"]\n    }\n  }\n}")
@@ -200,7 +200,7 @@ Follow style guide...")
 ]
 
 
-#dense-card("Memory & Workspace Architecture", inset: 2.8pt)[
+#card("Memory & Workspace Architecture", inset: 2.8pt)[
   #ref-table(
     columns: (0.9fr, 1.5fr, 2.2fr),
     headers: ("Architecture Item", "Storage Location", "Purpose & Lifecycle Role"),
