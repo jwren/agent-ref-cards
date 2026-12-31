@@ -193,6 +193,13 @@ version = "0.48.0"
             self.assertTrue(data["has_updates"])
             self.assertEqual(data["outdated_count"], 1)
 
+    def test_egm_spec_is_registered_for_github_releases(self) -> None:
+        spec = ctv.TOOL_SPECS["egm"]
+        self.assertEqual(spec.sync_skill, "/sync-egm-card")
+        self.assertEqual(spec.strategy, "github_releases")
+        self.assertEqual(spec.repo, "google/elephant-goldfish-model")
+        self.assertEqual(spec.card_files, ("src/egm/egm-card.typ",))
+
 
 if __name__ == "__main__":
     unittest.main()

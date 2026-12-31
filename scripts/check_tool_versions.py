@@ -202,6 +202,15 @@ TOOL_SPECS: dict[str, ToolSpec] = {
         source_url="https://github.com/jj-vcs/jj/releases",
         tag_prefixes=("v",),
     ),
+    "egm": ToolSpec(
+        key="egm",
+        sync_skill="/sync-egm-card",
+        card_files=("src/egm/egm-card.typ",),
+        strategy="github_releases",
+        repo="google/elephant-goldfish-model",
+        source_url="https://github.com/google/elephant-goldfish-model/releases",
+        tag_prefixes=("v",),
+    ),
 }
 
 
