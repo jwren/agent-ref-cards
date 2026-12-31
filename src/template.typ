@@ -262,6 +262,7 @@
   margin: (x: 0.60cm, top: 0.60cm, bottom: 1.05cm),
   footer-descent: 0.14cm,
   footer-size: 6.0pt,
+  footer-content: none,
   font-family: ("Roboto", "Helvetica Neue", "Arial"),
   title-font: ("Google Sans", "Plus Jakarta Sans", "Roboto", "Helvetica Neue", "Arial"),
   font-size: 7.4pt,
@@ -331,7 +332,11 @@
     footer-descent: footer-descent,
     footer: align(center)[
       #text(eff-footer-size, fill: luma(65))[
-        #link(license-url)[#license] • #link(project-url)[#project-url]
+        #if footer-content != none {
+          footer-content
+        } else {
+          [#link(license-url)[#license] • #link(project-url)[#project-url]]
+        }
       ]
     ],
   )
