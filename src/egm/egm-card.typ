@@ -42,7 +42,7 @@
       [`/egm-bootstrap`], [*Codebase Docs*: Bottom-up discovery (`egm-bootstrap-orchestrator`) generating Peanuts & Hay.],
       [`/egm-drift-report`], [*Drift Detection*: Compare design specs and README contracts against codebase implementation to flag divergence.]
     )
-    #note(top-spacing: 2.2pt, size: 6.4pt)[*Namespaced Hosts*: Use `/egm:` prefix in Antigravity CLI & Claude Code (`/egm:egm`).]
+    #note(top-spacing: 2.2pt)[*Namespaced Hosts*: Use `/egm:` prefix in Antigravity CLI & Claude Code (`/egm:egm`).]
   ]
 
 
