@@ -8,9 +8,25 @@
 #let tool-versions = toml("/tool-versions.toml")
 #let default-author = "Jaime Wren"
 #let default-copyright = "Copyright (c) 2026 Jaime Wren"
+#let default-short-copyright = "© 2026 Jaime Wren"
 #let default-license = "MIT License"
 #let default-license-url = "https://opensource.org/license/mit"
 #let default-project-url = "https://github.com/jwren/agent-ref-cards"
+#let default-project-label = "github.com/jwren/agent-ref-cards"
+#let default-apache-url = "https://www.apache.org/licenses/LICENSE-2.0"
+
+// Compact attribution footer for cards adapting an upstream open-source project
+#let upstream-footer(
+  site-label,
+  site-url,
+  upstream-holder: "Google LLC",
+  upstream-license: "Apache-2.0",
+  upstream-license-url: default-apache-url,
+) = [
+  #default-short-copyright (#link(default-license-url)[MIT]) •
+  #link(site-url)[#site-label] (© #upstream-holder, #link(upstream-license-url)[#upstream-license]) •
+  #link(default-project-url)[#default-project-label]
+]
 #let default-brand-color = black
 #let default-header-fill = luma(240)
 #let default-border-color = luma(165)
