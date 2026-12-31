@@ -30,11 +30,11 @@
     #ref-table(
       columns: (1.35fr, 3.15fr),
       headers: ("Skill / Command", "Workflow Phase & Execution Contract"),
-      [`/egm-brainstorm`], [*Ideation*: Drill into concepts via open questions; run 6-lens Goldfish swarm into `concepts_brief.md`.],
+      [`/egm-brainstorm`], [*Ideation*: Drill into concepts via open questions; run 7-lens Goldfish swarm into `concepts_brief.md`.],
       [`/egm-draft`], [*Spec Construction*: Transform concept brief into structured design spec (`docs/designs/`) with consensus gates.],
       [`/egm-review`], [*Adversarial Review*: Execute 5-stage zero-context audit (Zoom Out $arrow.r$ Comprehension $arrow.r$ Design $arrow.r$ Intermediate $arrow.r$ Readiness).],
       [`/egm-review-loop`], [*Review Driver*: Orchestrate repeated review cycles between Goldfish auditors and Elephant resolver until clean.],
-      [`/egm-resolve`], [*Elephant Resolution*: Classify findings (`CONTEST` vs `PROPOSE FIX`), apply textual repairs, and write report.],
+      [`/egm-resolve`], [*Elephant Resolution*: Classify findings (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`), apply edits, and write report.],
       [`/egm-lite`], [*Lightweight Protocol*: Rapid 5-step flow (critique, checklist, edit, Goldfish diff review, resolve) for small tasks.],
       [`/egm-bootstrap`], [*Codebase Docs*: Bottom-up discovery (`egm-bootstrap-orchestrator`) generating Peanuts & Hay.],
       [`/egm-drift-report`], [*Drift Detection*: Compare design specs and README contracts against codebase implementation to flag divergence.]
@@ -44,13 +44,13 @@
 
   #card([Evaluation Standards (`resources/document_standards/`)])[
     #ref-table(
-      columns: (1.55fr, 2.95fr),
+      columns: (1.72fr, 2.78fr),
       headers: ("Standard File", "Evaluation Criteria & Quality Gate"),
-      [`feature-spec`], [Evaluate problem framing, goals, non-goals, architecture, API contracts, security, and observability.],
-      [`implementation-readiness`], [Validate task lists, file targets, unambiguous edits, and exact test commands with zero deferred choices.],
-      [`zoom-out`], [Enforce radical simplicity, YAGNI, reuse of existing libraries, infrastructure economy, and sunset plans.],
-      [`heilmeier`], [Apply DARPA Heilmeier Catechism: objectives, limits, novelty, impact, risks, costs, timelines, and midterms.],
-      [`re-implementation`], [Verify spec completeness so an isolated developer can reimplement the subsystem without tribal knowledge.]
+      [`feature-spec-standard.md`], [Enforce The Alternatives Rule (rejected options + rationale), problem framing, goals/non-goals, architecture, and risks/mitigations.],
+      [`implementation-readiness-standard.md`], [Enforce The Zero-Decision Rule: exact file boundaries, actionable steps, incremental phases, and concrete test plans.],
+      [`zoom-out-standard.md`], [Enforce root-problem focus, simplicity/YAGNI, Anti-Weeds altitude control, and reuse of existing codebase utilities.],
+      [`heilmeier-standard.md`], [Apply DARPA Heilmeier Catechism: objectives, state of the art, new approach, impact, risks, cost, timeline, and exams.],
+      [`re-implementation-standard.md`], [Enforce The Zero-Assumption Rule: document codebase state so an isolated engineer can reimplement it on first attempt.]
     )
   ]
 ][
@@ -89,9 +89,9 @@
     #ref-table(
       columns: (1.58fr, 2.42fr),
       headers: ("Artifact Document", "Purpose, Storage Location & Lifecycle Contract"),
-      [`concepts_brief.md`], [Upstream ideation brief with working hypothesis and 6-lens Goldfish stress-test findings.],
+      [`concepts_brief.md`], [Upstream ideation brief with working hypothesis and 7-lens Goldfish stress-test findings.],
       [`docs/designs/*.md`], [Living technical spec capturing problem, invariants, architecture, and task plan.],
-      [`goldfish_review_report.md`], [Consolidated review audit listing findings classified by Elephant (`CONTEST` vs `PROPOSE FIX`).],
+      [`goldfish_review_report.md`], [Annotated resolution report listing findings classified by Elephant (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`).],
       [`README.md` (Contracts)], [Component contracts and blueprints defining public symbols, invariants, and test commands.]
     )
     #note(top-spacing: 2.5pt, size: 6.6pt)[*Core Principle*: *Code that does what you want • Documentation that explains why it exists.*]
