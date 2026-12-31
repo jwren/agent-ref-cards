@@ -12,13 +12,25 @@ sandboxes, in CI, and with `python3` or `uv run`.
 Verifies:
 1. Font Size Legibility Floor: Ensures no text drops below the minimum legible
    floor (default: 6.0 pt).
-2. Printer Hardware Margin Clearance: Ensures no text falls inside office/laser
+2. Font Embedding & Glyph Integrity: Ensures zero `unknown` font runs (e.g.,
+   unembedded/Type 3 bitmap emoji) and zero `.notdef` (`CID 0` / tofu) glyphs.
+3. Printer Hardware Margin Clearance: Ensures no text falls inside office/laser
    printer unprintable hardware gripper margins on all four edges (Top, Bottom,
    Left, Right; Brother/HP/Canon minimum: 0.25 in / 18.0 pt).
-3. Page Count: Confirms each 1-page handout strictly fits on exactly 1 page.
-4. Text Overlap / Collision Detection: Detects 2D text-run bounding-box
+4. Page Count: Confirms each 1-page handout strictly fits on exactly 1 page.
+5. Text Overlap / Collision Detection: Detects 2D text-run bounding-box
    collisions (both horizontal column spillover and vertical descender/ascender
    collisions such as title-to-subtitle overlap).
+6. Clip-Box Overflow Detection: Tracks PDF clipping paths (`W`/`W*` + `n`)
+   across `q`/`Q` graphics state to catch silent text truncation inside
+   `card(..., clip: true)` containers.
+7. Embedded PDF Metadata & Version Parity: Verifies non-empty `/Title` and
+   `/Author`, and (when configured) that `/Subject` embeds the root `VERSION`
+   and matching `tool-versions.toml` version string.
+8. Hyperlink (`/URI`) Hygiene: Validates every `/URI` link annotation is a
+   well-formed `https://` URL with a valid host and no placeholders.
+9. Informational Page-Fill & Column Balance: Reports vertical clearance above
+   the footer and left/right column bottom balance.
 
 Usage:
     python3 audit_card_fonts.py <pdf_path> [<pdf_path> ...] [--floor FLOAT] [--min-margin FLOAT] [--max-overlap FLOAT]
@@ -28,9 +40,16 @@ import argparse
 import math
 import re
 import sys
+import urllib.parse
 import zlib
 from collections import Counter
-from typing import Dict, List, Optional, Tuple
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence, Tuple
+
+try:
+    import tomllib  # Python 3.11+
+except ImportError:  # pragma: no cover - Python <3.11 fallback
+    tomllib = None  # type: ignore[assignment]
 
 
 # ---------------------------------------------------------------------------
@@ -421,23 +440,152 @@ def _tokenize_content_stream(stream: bytes) -> List[Tuple[str, object]]:
     return tokens
 
 
-def _decode_and_measure(raw_bytes: bytes, font: Optional[FontInfo], tfs: float) -> Tuple[str, float]:
-    """Decode glyph bytes to Unicode and return (text, advance_width_in_text_space)."""
+def _decode_pdf_bytes_text(raw: bytes) -> str:
+    """Decode a PDF text string (UTF-16BE with BOM, UTF-8, or PDFDocEncoding/latin1)."""
+    if raw.startswith(b"\xfe\xff"):
+        return raw[2:].decode("utf-16-be", "replace")
+    if raw.startswith(b"\xff\xfe"):
+        return raw[2:].decode("utf-16-le", "replace")
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("latin1", "replace")
+
+
+def _extract_pdf_dict_string(body: bytes, key: bytes) -> Optional[str]:
+    """Extract a PDF string value (literal `(...)` or hex `<...>`) for `key` in a dict."""
+    m = re.search(re.escape(key) + rb"\s*(?=[\(<])", body)
+    if not m:
+        return None
+    pos = m.end()
+    n = len(body)
+    if pos >= n:
+        return None
+
+    if body[pos : pos + 1] == b"(":
+        depth = 1
+        pos += 1
+        start = pos
+        while pos < n and depth > 0:
+            ch = body[pos]
+            if ch == 0x5C:  # backslash escape
+                pos += 2
+                continue
+            if ch == ord("("):
+                depth += 1
+            elif ch == ord(")"):
+                depth -= 1
+            pos += 1
+        return _decode_pdf_bytes_text(_unescape_pdf_string(body[start : pos - 1]))
+
+    if body[pos : pos + 1] == b"<" and body[pos : pos + 2] != b"<<":
+        pos += 1
+        start = pos
+        while pos < n and body[pos : pos + 1] != b">":
+            pos += 1
+        hex_str = re.sub(rb"\s+", b"", body[start:pos])
+        if len(hex_str) % 2 == 1:
+            hex_str += b"0"
+        try:
+            raw = bytes.fromhex(hex_str.decode("ascii"))
+        except ValueError:
+            return None
+        return _decode_pdf_bytes_text(raw)
+
+    return None
+
+
+def _extract_pdf_metadata(data: bytes, objs: Dict[int, bytes]) -> Dict[str, str]:
+    """Extract /Title, /Author, and /Subject from the PDF /Info dictionary."""
+    info_body: Optional[bytes] = None
+    m_info = re.search(rb"/Info\s+(\d+)\s+\d+\s+R", data)
+    if m_info:
+        info_body = objs.get(int(m_info.group(1)))
+
+    if info_body is None:
+        for body in objs.values():
+            if b"/StructTreeRoot" in body or b"/RoleMap" in body:
+                continue
+            if b"/Title" in body and (b"/Author" in body or b"/Subject" in body or b"/Creator" in body):
+                info_body = body
+                break
+
+    meta: Dict[str, str] = {}
+    if info_body is None:
+        return meta
+
+    for key_bytes, key_name in ((b"/Title", "title"), (b"/Author", "author"), (b"/Subject", "subject")):
+        val = _extract_pdf_dict_string(info_body, key_bytes)
+        if val is not None:
+            meta[key_name] = val.strip()
+    return meta
+
+
+def _extract_pdf_uris(objs: Dict[int, bytes]) -> List[str]:
+    """Extract all /URI action target strings from PDF link annotations/actions."""
+    uris: List[str] = []
+    for body in objs.values():
+        if b"/URI" not in body:
+            continue
+        if not (
+            b"/S/URI" in body
+            or b"/S /URI" in body
+            or b"/Subtype/Link" in body
+            or b"/Subtype /Link" in body
+        ):
+            continue
+        uri = _extract_pdf_dict_string(body, b"/URI")
+        if uri is not None:
+            uris.append(uri)
+    return uris
+
+
+_URI_PLACEHOLDER_RE = re.compile(r"(?:\bTODO\b|\bTBD\b|\bFIXME\b|\bexample\.com\b|\.\.\.)", re.IGNORECASE)
+
+
+def _validate_uri(uri: str) -> Optional[str]:
+    """Return an error reason if `uri` is not a well-formed https:// URL, else None."""
+    if not uri or uri != uri.strip():
+        return "empty or has leading/trailing whitespace"
+    if any(ch.isspace() or ch in "<>{}\"'`" for ch in uri):
+        return "contains whitespace or illegal URL characters"
+    if _URI_PLACEHOLDER_RE.search(uri):
+        return "contains placeholder text"
+    parsed = urllib.parse.urlsplit(uri)
+    if parsed.scheme != "https":
+        return f"scheme must be 'https' (got {parsed.scheme!r})"
+    host = parsed.hostname or ""
+    if not host or "." not in host or host.startswith(".") or host.endswith("."):
+        return f"invalid host {host!r}"
+    return None
+
+
+def _decode_and_measure(raw_bytes: bytes, font: Optional[FontInfo], tfs: float) -> Tuple[str, float, bool]:
+    """Decode glyph bytes to Unicode and return (text, advance_width_in_text_space, has_notdef)."""
     if font is None:
-        return raw_bytes.decode("latin1", "replace"), len(raw_bytes) * 0.5 * tfs
+        return raw_bytes.decode("latin1", "replace"), len(raw_bytes) * 0.5 * tfs, False
 
     chars: List[str] = []
     width_units = 0.0
+    has_notdef = False
     if font.is_cid:
         for i in range(0, len(raw_bytes) - 1, 2):
             cid = (raw_bytes[i] << 8) | raw_bytes[i + 1]
-            chars.append(font.tounicode.get(cid, ""))
+            if cid == 0:
+                has_notdef = True
+            mapped = font.tounicode.get(cid, "")
+            if "\ufffd" in mapped:
+                has_notdef = True
+            chars.append(mapped)
             width_units += font.widths.get(cid, font.dw)
     else:
         for b in raw_bytes:
-            chars.append(font.tounicode.get(b, chr(b)))
+            mapped = font.tounicode.get(b, chr(b))
+            if "\ufffd" in mapped:
+                has_notdef = True
+            chars.append(mapped)
             width_units += font.widths.get(b, font.dw)
-    return "".join(chars), (width_units / 1000.0) * tfs
+    return "".join(chars), (width_units / 1000.0) * tfs, has_notdef
 
 
 def _iter_pages(objs: Dict[int, bytes]) -> List[Tuple[Tuple[float, float, float, float], Dict[str, FontInfo], List[bytes]]]:
@@ -506,6 +654,81 @@ def _iter_pages(objs: Dict[int, bytes]) -> List[Tuple[Tuple[float, float, float,
     return pages
 
 
+def _load_tool_expected_substrings(
+    tool_versions_path: Optional[Path],
+    release_cards_path: Optional[Path],
+) -> Dict[str, List[str]]:
+    """Map PDF basename -> expected tool-version substrings from release-cards.toml + tool-versions.toml."""
+    if not tool_versions_path or not release_cards_path or tomllib is None:
+        return {}
+    with tool_versions_path.open("rb") as fh:
+        tv_data = tomllib.load(fh)
+    with release_cards_path.open("rb") as fh:
+        rc_data = tomllib.load(fh)
+
+    mapping: Dict[str, List[str]] = {}
+    for card in rc_data.get("cards", []):
+        if not isinstance(card, dict):
+            continue
+        pdf_val = card.get("pdf")
+        tool_key = card.get("tool_key")
+        if not isinstance(pdf_val, str) or not isinstance(tool_key, str):
+            continue
+        entry = tv_data.get(tool_key)
+        if not isinstance(entry, dict):
+            continue
+        expected: List[str] = []
+        ver = str(entry.get("version") or "").strip()
+        if ver:
+            expected.append(f"v{ver}")
+        cli_ver = str(entry.get("cli_version") or "").strip()
+        if cli_ver:
+            expected.append(f"CLI v{cli_ver}")
+        if expected:
+            mapping[Path(pdf_val).name] = expected
+    return mapping
+
+
+def _compute_page_fill(
+    text_boxes: List[Tuple[int, str, float, float, float, float]],
+    clip_rects: List[Tuple[int, float, float, float, float]],
+    mediabox: Tuple[float, float, float, float],
+) -> Optional[Dict[str, float]]:
+    """Compute informational bottom-clearance and left/right column balance on page 1."""
+    p1_boxes = [b for b in text_boxes if b[0] == 1]
+    if not p1_boxes:
+        return None
+
+    px0, py0, px1, _py1 = mediabox
+    p1_clips = [c for c in clip_rects if c[0] == 1]
+    # Identify footer band: text runs strictly below all card clip containers (or within 32pt of page bottom)
+    footer_cutoff = min((c[2] for c in p1_clips), default=py0 + 32.0)
+    footer_boxes = [b for b in p1_boxes if b[5] <= footer_cutoff + 0.5 and b[3] < py0 + 40.0]
+    body_boxes = [b for b in p1_boxes if b not in footer_boxes]
+    if not body_boxes:
+        return None
+
+    footer_top = max((b[5] for b in footer_boxes), default=py0)
+    body_bottom = min(b[3] for b in body_boxes)
+    spare_bottom = body_bottom - footer_top
+
+    mid_x = (px0 + px1) / 2.0
+    left_bottoms = [b[3] for b in body_boxes if b[4] <= mid_x + 10.0]
+    right_bottoms = [b[3] for b in body_boxes if b[2] >= mid_x - 10.0]
+    left_bot = min(left_bottoms) if left_bottoms else body_bottom
+    right_bot = min(right_bottoms) if right_bottoms else body_bottom
+    col_delta = abs(left_bot - right_bot)
+
+    return {
+        "footer_top": footer_top,
+        "body_bottom": body_bottom,
+        "spare_bottom": spare_bottom,
+        "left_bottom": left_bot,
+        "right_bottom": right_bot,
+        "col_delta": col_delta,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Audit runner
 # ---------------------------------------------------------------------------
@@ -516,6 +739,11 @@ def audit_pdf(
     min_margin: float = 18.0,
     max_pages: int = 1,
     max_overlap: float = 0.4,
+    max_clip_overflow: float = 0.5,
+    allow_unknown_fonts: bool = False,
+    require_metadata: bool = False,
+    expected_version: Optional[str] = None,
+    expected_substrings: Optional[Sequence[str]] = None,
     quiet: bool = False,
 ) -> bool:
     with open(pdf_path, "rb") as fh:
@@ -540,13 +768,24 @@ def audit_pdf(
     margin_records: List[Tuple[str, float, float, float, float, int]] = []
     # (page_num, text, x_left, y_bottom, x_right, y_top)
     text_boxes: List[Tuple[int, str, float, float, float, float]] = []
+    # (page_num, cx0, cy0, cx1, cy1)
+    all_clip_rects: List[Tuple[int, float, float, float, float]] = []
+    # (page_num, edge, overflow_pt, sample)
+    clip_overflows: List[Tuple[int, str, float, str]] = []
+    # (page_num, sample, font_name)
+    unknown_font_runs: List[Tuple[int, str, str]] = []
+    # (page_num, sample, font_name)
+    notdef_runs: List[Tuple[int, str, str]] = []
 
     identity = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 
     for page_idx, (mediabox, fonts, streams) in enumerate(pages):
         px0, py0, px1, py1 = mediabox
         ctm = identity
-        ctm_stack: List[Tuple[float, ...]] = []
+        clip_rect: Optional[Tuple[float, float, float, float]] = None
+        gstate_stack: List[Tuple[Tuple[float, ...], Optional[Tuple[float, float, float, float]]]] = []
+        path_pts: List[Tuple[float, float]] = []
+        pending_clip = False
         tm = identity
         tlm = identity
         leading = 0.0
@@ -590,13 +829,53 @@ def audit_pdf(
 
                 op = str(val)
                 if op == "q":
-                    ctm_stack.append(ctm)
+                    gstate_stack.append((ctm, clip_rect))
                 elif op == "Q":
-                    if ctm_stack:
-                        ctm = ctm_stack.pop()
+                    if gstate_stack:
+                        ctm, clip_rect = gstate_stack.pop()
                 elif op == "cm" and len(operands) >= 6:
                     nums = tuple(float(operands[-6 + k][1]) for k in range(6))  # type: ignore[arg-type]
                     ctm = _mat_mul(nums, ctm)
+                elif op in ("m", "l") and len(operands) >= 2:
+                    px = float(operands[-2][1])  # type: ignore[arg-type]
+                    py = float(operands[-1][1])  # type: ignore[arg-type]
+                    path_pts.append(_mat_apply(ctm, px, py))
+                elif op == "c" and len(operands) >= 6:
+                    for k in (0, 2, 4):
+                        px = float(operands[-6 + k][1])  # type: ignore[arg-type]
+                        py = float(operands[-5 + k][1])  # type: ignore[arg-type]
+                        path_pts.append(_mat_apply(ctm, px, py))
+                elif op in ("v", "y") and len(operands) >= 4:
+                    for k in (0, 2):
+                        px = float(operands[-4 + k][1])  # type: ignore[arg-type]
+                        py = float(operands[-3 + k][1])  # type: ignore[arg-type]
+                        path_pts.append(_mat_apply(ctm, px, py))
+                elif op == "re" and len(operands) >= 4:
+                    rx = float(operands[-4][1])  # type: ignore[arg-type]
+                    ry = float(operands[-3][1])  # type: ignore[arg-type]
+                    rw = float(operands[-2][1])  # type: ignore[arg-type]
+                    rh = float(operands[-1][1])  # type: ignore[arg-type]
+                    for cx, cy in ((rx, ry), (rx + rw, ry), (rx, ry + rh), (rx + rw, ry + rh)):
+                        path_pts.append(_mat_apply(ctm, cx, cy))
+                elif op in ("W", "W*"):
+                    pending_clip = True
+                elif op in ("n", "S", "s", "f", "F", "f*", "B", "B*", "b", "b*"):
+                    if pending_clip and path_pts:
+                        xs = [p[0] for p in path_pts]
+                        ys = [p[1] for p in path_pts]
+                        new_rect = (min(xs), min(ys), max(xs), max(ys))
+                        if clip_rect is None:
+                            clip_rect = new_rect
+                        else:
+                            clip_rect = (
+                                max(clip_rect[0], new_rect[0]),
+                                max(clip_rect[1], new_rect[1]),
+                                min(clip_rect[2], new_rect[2]),
+                                min(clip_rect[3], new_rect[3]),
+                            )
+                        all_clip_rects.append((page_idx + 1, *clip_rect))
+                    pending_clip = False
+                    path_pts = []
                 elif op == "BT":
                     tm = identity
                     tlm = identity
@@ -635,19 +914,29 @@ def audit_pdf(
 
                     run_text_parts: List[str] = []
                     tx_advance = 0.0
+                    has_glyph_bytes = False
+                    run_has_notdef = False
 
                     if op == "TJ" and operands[-1][0] == "array":
                         for akind, aval in operands[-1][1]:  # type: ignore[union-attr]
                             if akind == "str":
-                                decoded, adv = _decode_and_measure(aval, cur_font, tfs)  # type: ignore[arg-type]
+                                if aval:
+                                    has_glyph_bytes = True
+                                decoded, adv, nd = _decode_and_measure(aval, cur_font, tfs)  # type: ignore[arg-type]
                                 run_text_parts.append(decoded)
                                 tx_advance += adv * horiz_scale
+                                if nd:
+                                    run_has_notdef = True
                             elif akind == "num":
                                 tx_advance -= (float(aval) / 1000.0) * tfs * horiz_scale  # type: ignore[arg-type]
                     elif operands[-1][0] == "str":
-                        decoded, adv = _decode_and_measure(operands[-1][1], cur_font, tfs)  # type: ignore[arg-type]
+                        if operands[-1][1]:
+                            has_glyph_bytes = True
+                        decoded, adv, nd = _decode_and_measure(operands[-1][1], cur_font, tfs)  # type: ignore[arg-type]
                         run_text_parts.append(decoded)
                         tx_advance += adv * horiz_scale
+                        if nd:
+                            run_has_notdef = True
 
                     run_text = "".join(run_text_parts).strip()
                     x0, y0 = _mat_apply(trm, 0.0, 0.0)
@@ -656,8 +945,14 @@ def audit_pdf(
                     # Advance text matrix for any subsequent Tj/TJ in the same BT block
                     tm = _mat_mul((1.0, 0.0, 0.0, 1.0, tx_advance, 0.0), tm)
 
+                    font_name = cur_font.name if cur_font else "unknown"
+                    if has_glyph_bytes and eff_pt > 0:
+                        if cur_font is None or font_name == "unknown":
+                            unknown_font_runs.append((page_idx + 1, run_text[:32] or "<unmapped>", font_name))
+                        if run_has_notdef:
+                            notdef_runs.append((page_idx + 1, run_text[:32] or "<.notdef>", font_name))
+
                     if run_text and eff_pt > 0:
-                        font_name = cur_font.name if cur_font else "unknown"
                         results.append((run_text, eff_pt, font_name))
 
                         x_left = min(x0, x1)
@@ -676,24 +971,48 @@ def audit_pdf(
                         )
                         text_boxes.append((page_idx + 1, run_text[:32], x_left, y_bottom, x_right, y_top))
 
+                        if clip_rect is not None:
+                            cx0, cy0, cx1, cy1 = clip_rect
+                            edge_overs = (
+                                ("left", cx0 - x_left),
+                                ("right", x_right - cx1),
+                                ("bottom", cy0 - y_bottom),
+                                ("top", y_top - cy1),
+                            )
+                            worst_edge, worst_over = max(edge_overs, key=lambda item: item[1])
+                            if worst_over > max_clip_overflow:
+                                clip_overflows.append((page_idx + 1, worst_edge, worst_over, run_text[:32]))
+
                 operands.clear()
 
-    # --- 1. Font Size Audit ---
+    # --- 1. Font Size & Embedding Audit ---
     c = Counter((pt, fname) for _, pt, fname in results)
     has_font_violations = False
 
     if not quiet:
-        print("--- 1. Typographic Sizing Hierarchy ---")
+        print("--- 1. Typographic Sizing & Font Embedding ---")
     for (pt, fname), count in sorted(c.items(), key=lambda x: -x[0][0]):
         samples = [text for text, p, f in results if p == pt and f == fname][:2]
         if pt < floor:
             has_font_violations = True
             status = f"⚠️ VIOLATION (< {floor} pt floor)"
+        elif not allow_unknown_fonts and fname == "unknown":
+            status = "⚠️ VIOLATION (unknown/unembedded font)"
         else:
             status = "✅ OK"
         if not quiet:
             print(f"{pt:5.2f} pt | {fname:28s} | {count:4d} runs | {status}")
             print(f"         Samples: {samples}")
+
+    has_unknown_font_violations = (not allow_unknown_fonts) and len(unknown_font_runs) > 0
+    has_notdef_violations = len(notdef_runs) > 0
+    if not quiet:
+        if has_unknown_font_violations:
+            print(f"⚠️  UNKNOWN FONTS: {len(unknown_font_runs)} run(s) rendered with an unknown/unembedded font.")
+        if has_notdef_violations:
+            print(f"⚠️  MISSING GLYPHS (.notdef): {len(notdef_runs)} run(s) contain CID 0 / U+FFFD tofu glyphs.")
+        if not has_unknown_font_violations and not has_notdef_violations:
+            print("✅ Font integrity: Zero unknown fonts and zero .notdef glyphs.")
 
     # --- 2. Printer Margin Clearance Audit (All 4 Edges) ---
     has_margin_violations = False
@@ -707,7 +1026,6 @@ def audit_pdf(
             ("Left Margin", 3),
             ("Right Margin", 4),
         ]
-        edge_summary = []
         for label, idx in edges:
             nearest = min(margin_records, key=lambda m: m[idx])
             val = nearest[idx]
@@ -717,7 +1035,6 @@ def audit_pdf(
                 status = f"⚠️ CLIPPING RISK (< {min_margin:.1f} pt / {min_margin/72:.2f} in)"
             else:
                 status = "✅ OK (Safe)"
-            edge_summary.append((label, val, sample, status))
             if not quiet:
                 print(f"{label:14s}: {val:5.1f} pt ({val/72:4.2f} in, {val*0.3528:4.1f} mm) | {status}")
                 print(f"  Nearest Element: {sample!r}")
@@ -750,7 +1067,94 @@ def audit_pdf(
         else:
             print("✅ OK — Zero 2D text collisions detected.")
 
-    passed = not (has_font_violations or has_page_violation or has_margin_violations or has_overlap_violations)
+    # --- 4. Container Clip-Box Overflow Detection ---
+    has_clip_violations = len(clip_overflows) > 0
+    if not quiet:
+        print(f"\n--- 4. Container Clip-Box Overflow Detection (tolerance: {max_clip_overflow:.1f} pt) ---")
+        if clip_overflows:
+            for page_num, edge, over_pt, sample in clip_overflows:
+                print(f"⚠️  CLIP OVERFLOW (p.{page_num}, {edge} +{over_pt:.2f}pt): {sample!r}")
+        else:
+            print(f"✅ OK — Zero clip-box overflows across {len(all_clip_rects)} clipped container(s).")
+
+    # --- 5. Embedded PDF Metadata & Version Parity ---
+    check_meta = require_metadata or bool(expected_version) or bool(expected_substrings)
+    metadata = _extract_pdf_metadata(data, objs)
+    metadata_errors: List[str] = []
+    if check_meta:
+        if not metadata.get("title"):
+            metadata_errors.append("missing or empty PDF /Title")
+        if not metadata.get("author"):
+            metadata_errors.append("missing or empty PDF /Author")
+        subject = metadata.get("subject", "")
+        if expected_version and expected_version not in subject:
+            metadata_errors.append(
+                f"PDF /Subject ({subject!r}) does not contain expected VERSION {expected_version!r}"
+            )
+        for sub in expected_substrings or ():
+            if sub not in subject:
+                metadata_errors.append(
+                    f"PDF /Subject ({subject!r}) does not contain expected tool version {sub!r}"
+                )
+
+    has_metadata_violations = len(metadata_errors) > 0
+    if not quiet:
+        print("\n--- 5. Embedded PDF Metadata & Version Parity ---")
+        if metadata:
+            print(f"Title  : {metadata.get('title', '<missing>')}")
+            print(f"Author : {metadata.get('author', '<missing>')}")
+            print(f"Subject: {metadata.get('subject', '<missing>')}")
+        else:
+            print("Metadata: <none>")
+        if metadata_errors:
+            for err in metadata_errors:
+                print(f"⚠️  METADATA VIOLATION: {err}")
+        elif check_meta:
+            print("✅ OK — Metadata /Title, /Author, and /Subject version strings verified.")
+        else:
+            print("ℹ️  Metadata parity not strictly enforced (pass --version-file / --check-metadata to enforce).")
+
+    # --- 6. PDF Hyperlink (/URI) Hygiene ---
+    uris = _extract_pdf_uris(objs)
+    bad_uris: List[Tuple[str, str]] = []
+    for uri in uris:
+        reason = _validate_uri(uri)
+        if reason is not None:
+            bad_uris.append((uri, reason))
+    has_uri_violations = len(bad_uris) > 0
+    if not quiet:
+        print(f"\n--- 6. Hyperlink (/URI) Hygiene ({len(uris)} link(s)) ---")
+        if bad_uris:
+            for uri, reason in bad_uris:
+                print(f"⚠️  BAD URI: {uri!r} — {reason}")
+        else:
+            print(f"✅ OK — All {len(uris)} link(s) are valid HTTPS URLs.")
+
+    # --- 7. Informational Page-Fill & Column Balance ---
+    page_fill = _compute_page_fill(text_boxes, all_clip_rects, pages[0][0]) if pages else None
+    if not quiet and page_fill is not None:
+        print("\n--- 7. Page Fill & Column Balance (Informational) ---")
+        spare = page_fill["spare_bottom"]
+        print(
+            f"Bottom clearance above footer : {spare:5.1f} pt ({spare/72:4.2f} in) "
+            f"[body bottom: {page_fill['body_bottom']:.1f} pt, footer top: {page_fill['footer_top']:.1f} pt]"
+        )
+        print(
+            f"Column bottom balance (L vs R): Δ {page_fill['col_delta']:4.1f} pt "
+            f"(L: {page_fill['left_bottom']:.1f} pt, R: {page_fill['right_bottom']:.1f} pt)"
+        )
+
+    passed = not (
+        has_font_violations
+        or has_unknown_font_violations
+        or has_notdef_violations
+        or has_page_violation
+        or has_margin_violations
+        or has_overlap_violations
+        or has_clip_violations
+        or has_metadata_violations
+        or has_uri_violations
+    )
 
     if quiet:
         min_pt = min((pt for _, pt, _ in results), default=0.0)
@@ -760,10 +1164,11 @@ def audit_pdf(
         min_r = min((m[4] for m in margin_records), default=0.0)
         mark = "✓" if passed else "✗"
         status_str = "PASS" if passed else "FAIL"
+        spare_str = f" | spare:{page_fill['spare_bottom']:.1f}pt" if page_fill is not None else ""
         print(
             f"{mark} {pdf_path}: {num_pages}p | min font {min_pt:.2f}pt (≥{floor:.1f}) "
             f"| margins T:{min_t:.1f} B:{min_b:.1f} L:{min_l:.1f} R:{min_r:.1f}pt (≥{min_margin:.1f}) "
-            f"| overlaps:{len(overlaps)} [{status_str}]"
+            f"| overlaps:{len(overlaps)} clips:{len(clip_overflows)} links:{len(uris)}{spare_str} [{status_str}]"
         )
         if not passed:
             if has_page_violation:
@@ -771,6 +1176,10 @@ def audit_pdf(
             if has_font_violations:
                 bad_fonts = sorted({(pt, fn) for _, pt, fn in results if pt < floor})
                 print(f"   - Sub-floor fonts (< {floor:.1f}pt): {bad_fonts}")
+            if has_unknown_font_violations:
+                print(f"   - Unknown/unembedded font runs: {len(unknown_font_runs)}")
+            if has_notdef_violations:
+                print(f"   - Missing-glyph (.notdef) runs: {len(notdef_runs)}")
             if has_margin_violations and margin_records:
                 for label, idx in [("Top", 1), ("Bottom", 2), ("Left", 3), ("Right", 4)]:
                     nearest = min(margin_records, key=lambda m: m[idx])
@@ -779,27 +1188,50 @@ def audit_pdf(
             if has_overlap_violations:
                 for page_num, ox, oy, t1, t2 in overlaps:
                     print(f"   - Text collision (p.{page_num}, x:{ox:.2f}pt, y:{oy:.2f}pt): {t1!r} <-> {t2!r}")
+            if has_clip_violations:
+                for page_num, edge, over_pt, sample in clip_overflows:
+                    print(f"   - Clip-box overflow (p.{page_num}, {edge} +{over_pt:.2f}pt): {sample!r}")
+            if has_metadata_violations:
+                for err in metadata_errors:
+                    print(f"   - Metadata: {err}")
+            if has_uri_violations:
+                for uri, reason in bad_uris:
+                    print(f"   - Bad URI {uri!r}: {reason}")
         return passed
 
     print("-------------------------------------------------------")
     if passed:
-        print("✅ RESULT: PASSED — Complies with font floor, page count, 4-edge margins, and zero text overlaps.")
+        print(
+            "✅ RESULT: PASSED — Complies with font floor, font integrity, page count, "
+            "4-edge margins, zero overlaps, zero clip overflows, metadata, and link hygiene."
+        )
         return True
 
     print("❌ RESULT: FAILED Usability Checks:")
     if has_font_violations:
         print(f"   - Text drops below the {floor} pt physical legibility floor.")
+    if has_unknown_font_violations:
+        print(f"   - Detected {len(unknown_font_runs)} run(s) using an unknown/unembedded font.")
+    if has_notdef_violations:
+        print(f"   - Detected {len(notdef_runs)} run(s) containing missing (.notdef) glyphs.")
     if has_margin_violations:
         print(f"   - Text is within the {min_margin:.1f} pt ({min_margin/72:.2f} in) printer hardware gripper/clipping zone.")
     if has_page_violation:
         print(f"   - Document spans {num_pages} pages (expected <= {max_pages}).")
     if has_overlap_violations:
         print(f"   - Detected {len(overlaps)} 2D text collision(s) (> {max_overlap:.1f} pt overlap).")
+    if has_clip_violations:
+        print(f"   - Detected {len(clip_overflows)} clip-box overflow(s) (> {max_clip_overflow:.1f} pt).")
+    if has_metadata_violations:
+        for err in metadata_errors:
+            print(f"   - Metadata error: {err}")
+    if has_uri_violations:
+        print(f"   - Detected {len(bad_uris)} malformed or non-HTTPS /URI link(s).")
     return False
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit PDF fonts, page count, and 4-edge printer margins.")
+def main(argv: Optional[Sequence[str]] = None) -> None:
+    parser = argparse.ArgumentParser(description="Audit PDF fonts, page count, 4-edge margins, clips, metadata, and links.")
     parser.add_argument(
         "pdfs",
         nargs="*",
@@ -818,19 +1250,70 @@ def main() -> None:
         "--max-overlap",
         type=float,
         default=0.4,
-        help="Maximum tolerated horizontal text-run overlap in points (default: 0.4 pt)",
+        help="Maximum tolerated 2D text-run overlap in points (default: 0.4 pt)",
+    )
+    parser.add_argument(
+        "--max-clip-overflow",
+        type=float,
+        default=0.5,
+        help="Maximum tolerated text overflow beyond active clip rect in points (default: 0.5 pt)",
+    )
+    parser.add_argument(
+        "--allow-unknown-fonts",
+        action="store_true",
+        help="Do not fail when a PDF contains unknown/unembedded font runs",
+    )
+    parser.add_argument(
+        "--check-metadata",
+        action="store_true",
+        help="Require non-empty PDF /Title and /Author metadata",
+    )
+    parser.add_argument(
+        "--expected-version",
+        default=None,
+        help="Require PDF /Subject to contain this exact version string (e.g. v2026.12.30)",
+    )
+    parser.add_argument(
+        "--version-file",
+        type=Path,
+        default=None,
+        help="Read expected version string from file (e.g. VERSION) and verify in PDF /Subject",
+    )
+    parser.add_argument(
+        "--tool-versions",
+        type=Path,
+        default=None,
+        help="Path to tool-versions.toml (used with --release-cards to verify tool versions in PDF /Subject)",
+    )
+    parser.add_argument(
+        "--release-cards",
+        type=Path,
+        default=None,
+        help="Path to release-cards.toml mapping PDF filenames to tool_key entries",
     )
     parser.add_argument("-q", "--quiet", action="store_true", help="Print compact one-line summary per PDF")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+
+    expected_version = args.expected_version
+    if args.version_file is not None:
+        expected_version = args.version_file.read_text(encoding="utf-8").strip()
+
+    tool_substrings_map = _load_tool_expected_substrings(args.tool_versions, args.release_cards)
 
     all_passed = True
     for pdf in args.pdfs:
+        expected_subs = tool_substrings_map.get(Path(pdf).name)
         if not audit_pdf(
             pdf,
             floor=args.floor,
             min_margin=args.min_margin,
             max_pages=args.max_pages,
             max_overlap=args.max_overlap,
+            max_clip_overflow=args.max_clip_overflow,
+            allow_unknown_fonts=args.allow_unknown_fonts,
+            require_metadata=args.check_metadata or bool(expected_version) or bool(expected_subs),
+            expected_version=expected_version,
+            expected_substrings=expected_subs,
             quiet=args.quiet,
         ):
             all_passed = False

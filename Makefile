@@ -4,12 +4,15 @@ PREVIEW_PPI := 100
 SRC_DIR := src
 OUT_DIR := pdfs
 TYPST := typst
+TYPST_FLAGS := --root . --font-path $(FONTS_DIR) --ignore-system-fonts
 PYTHON ?= $(shell command -v python3.14 || command -v python3)
 AUDIT_SCRIPT := .agents/skills/usability-of-cards/scripts/audit_card_fonts.py
 
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
 VERSION_FILE := VERSION
 TOOL_VERSIONS_FILE := tool-versions.toml
+RELEASE_CARDS_FILE := release-cards.toml
+AUDIT_FLAGS := --version-file $(VERSION_FILE) --tool-versions $(TOOL_VERSIONS_FILE) --release-cards $(RELEASE_CARDS_FILE)
 COMMON_DEPS := $(TEMPLATE_SRC) $(VERSION_FILE) $(TOOL_VERSIONS_FILE)
 
 # Single source of truth: <alias>:<path-under-src>
@@ -57,12 +60,12 @@ all: $(PDFS)
 define CARD_RULES
 $(OUT_DIR)/$(3).pdf: $(SRC_DIR)/$(2) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) $$< $$@
+	$(TYPST) compile $(TYPST_FLAGS) $$< $$@
 	@echo "✓ Compiled: $$@"
 
 .PHONY: watch-$(1)
 watch-$(1):
-	$(TYPST) watch --root . --font-path $(FONTS_DIR) $(SRC_DIR)/$(2) $(OUT_DIR)/$(3).pdf
+	$(TYPST) watch $(TYPST_FLAGS) $(SRC_DIR)/$(2) $(OUT_DIR)/$(3).pdf
 endef
 
 # Generate <alias>-quick targets for each handout card
@@ -79,7 +82,7 @@ endef
 define PREVIEW_RULES
 $(PREVIEWS_DIR)/$(2).png: $(SRC_DIR)/$(1) $(COMMON_DEPS)
 	@mkdir -p $(PREVIEWS_DIR)
-	$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi $(PREVIEW_PPI) $$< $$@
+	$(TYPST) compile $(TYPST_FLAGS) --format png --ppi $(PREVIEW_PPI) $$< $$@
 	@echo "✓ Preview: $$@"
 endef
 
@@ -99,12 +102,12 @@ egm: egm-quick
 grok-build: grok-build-quick grok-build-master
 jj: jj-quick
 
-# Verification targets (validates 1-page, >=6.0pt font floor, and >=18pt 4-edge printer margins)
+# Verification targets (validates 1-page, >=6.0pt font floor, font integrity, >=18pt 4-edge margins, clips, metadata, and links)
 verify: all
 	@echo "Verifying 1-page constraints on handout cards..."
 	@for src in $(ONE_PAGE_CARDS); do \
 		name=$$(basename $$src .typ); \
-		$(TYPST) compile --root . --font-path $(FONTS_DIR) --format png --ppi 150 $$src $(OUT_DIR)/page-check-{p}.png; \
+		$(TYPST) compile $(TYPST_FLAGS) --format png --ppi 150 $$src $(OUT_DIR)/page-check-{p}.png; \
 		PAGES=$$(ls $(OUT_DIR)/page-check-*.png 2>/dev/null | wc -l | tr -d ' '); \
 		rm -f $(OUT_DIR)/page-check-*.png; \
 		if [ "$$PAGES" -eq 1 ]; then \
@@ -114,12 +117,12 @@ verify: all
 			exit 1; \
 		fi \
 	done
-	@echo "Auditing font legibility floor (>= 6.0pt) and 4-edge printer margins (>= 18.0pt)..."
-	@$(PYTHON) $(AUDIT_SCRIPT) -q $(ONE_PAGE_PDFS)
-	@echo "All reference cards passed 1-page, typography, and printer-margin verification."
+	@echo "Auditing typography, font integrity, 4-edge margins, clips, metadata, and links..."
+	@$(PYTHON) $(AUDIT_SCRIPT) -q $(AUDIT_FLAGS) $(ONE_PAGE_PDFS)
+	@echo "All reference cards passed 1-page, typography, margin, clip, metadata, and link verification."
 
 audit: all
-	@$(PYTHON) $(AUDIT_SCRIPT) $(ONE_PAGE_PDFS)
+	@$(PYTHON) $(AUDIT_SCRIPT) $(AUDIT_FLAGS) $(ONE_PAGE_PDFS)
 
 previews: $(HANDOUT_PREVIEWS)
 	@echo "✓ All README previews up to date in $(PREVIEWS_DIR)/"
