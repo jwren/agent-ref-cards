@@ -18,7 +18,7 @@ This skill provides instructions, patterns, and best practices for creating, str
 > Key 0.14–0.15 runtime behaviors that affect authoring in this repo:
 > - **Tagged PDFs by default** (`krilla` PDF backend): pass `--pdf-standard ua-1` for strict PDF/UA-1 accessibility validation (requires `#set document(title: ...)`, non-skipped heading hierarchy `H1 → H2`, and `alt` text on images and math equations).
 > - **Variable font naming (0.15+)**: Typst automatically trims `"Variable"`, `"Var"`, and `"VF"` suffixes from family names—always target `"Inter"`, not `"Inter Variable"`.
-> - **Local bundled fonts**: `Makefile` passes `--root . --font-path assets/fonts`. Add `--ignore-system-fonts` when verifying strict cross-machine font reproducibility, and avoid unbundled fallback names (`"Helvetica"`, `"Arial"`) to prevent `unknown font family` warnings.
+> - **Local bundled fonts**: `Makefile` passes `--root . --font-path assets/fonts --ignore-system-fonts` across all compile, watch, preview, and verify targets for strict cross-machine reproducibility. Avoid unbundled fallback names (`"Helvetica Neue"`, `"Arial"`, `"Menlo"`, `"Courier"`) — enforced by `make test-scripts` (`tests/test_repo_invariants.py`).
 > - **Native PDF embedding (0.14+)**: External PDFs can be embedded directly with `#image("figure.pdf")` in standard PDF export (under `--pdf-standard ua-1`, convert embedded PDFs to SVG/PNG and provide `alt: "..."`).
 
 ---
@@ -335,7 +335,7 @@ Typst natively reads structured data files without external preprocessors:
 
 ### Key CLI Flags (`0.15.1`)
 * **Local Font Bundling (`--font-path`, `--ignore-system-fonts`)**:
-  Bundle fonts locally (`assets/fonts`) and optionally disable host system fonts to verify cross-machine reproducibility:
+  Bundle fonts locally (`assets/fonts`) and disable host system fonts (default in `Makefile` via `TYPST_FLAGS`) for strict cross-machine reproducibility:
   ```bash
   typst compile --root . --font-path assets/fonts --ignore-system-fonts src/agy/agy-ide-card.typ pdfs/agy-ide-card.pdf
 
@@ -385,23 +385,29 @@ When designing dense technical reference cards or 1-page cheatsheets:
    - Avoid nesting relative font sizes (`0.81em` on `5.15pt` = `4.17pt`). Hardcode absolute point size floors (`6.0pt` for handouts, enforced in `src/template.typ` via `min-font-floor`).
 3. **Use Flexible Spacing (`v(1fr)`)**:
    - Distribute vertical white space evenly using fractional spacing (`#v(1fr)`) to push footers cleanly to the page bottom.
-4. **Automated Single-Page, Margin, Font & Overlap Verification**:
-   - Use this repository's `Makefile` and `.agents/skills/usability-of-cards/scripts/audit_card_fonts.py` to enforce 1-page budgets, the `>= 6.0 pt` legibility floor, 4-edge printer margins (`>= 18.0 pt` / `0.25 in`), and zero horizontal text overlaps (`--max-overlap`, default `0.4 pt`):
+4. **Automated Single-Page, Margin, Font, Clip, Metadata & Link Verification**:
+   - Use this repository's `Makefile` and `.agents/skills/usability-of-cards/scripts/audit_card_fonts.py` to enforce 1-page budgets, the `>= 6.0 pt` legibility floor, zero `unknown`/`.notdef` glyphs, 4-edge printer margins (`>= 18.0 pt` / `0.25 in`), zero 2D text overlaps (`--max-overlap`, default `0.4 pt`), zero card clip-box overflows (`--max-clip-overflow`, default `0.5 pt`), embedded PDF metadata/version parity (`--version-file`, `--tool-versions`, `--release-cards`), and HTTPS `/URI` link hygiene:
    ```bash
-   # Compile all handout and master cards into pdfs/
+   # Compile all handout and master cards into pdfs/ (with --ignore-system-fonts)
    make all
 
-   # Verify all 1-page handouts (1-page PNG check + font/margin/overlap audit)
+   # Verify all 1-page handouts (1-page PNG check + full PDF usability audit)
    make verify
 
-   # Verbose per-card font hierarchy, 4-edge printer margin, and overlap breakdown
+   # Verbose 7-section per-card audit (includes bottom clearance & column balance)
    make audit
+
+   # Run offline Python unit tests (auditor + release/version scripts + repo invariants)
+   make test-scripts
 
    # Regenerate 100-PPI README preview PNGs
    make previews
 
    # Direct standalone PDF audit
-   python3 .agents/skills/usability-of-cards/scripts/audit_card_fonts.py --floor 6.0 --min-margin 18.0 --max-pages 1 pdfs/agy-ide-card.pdf
+   python3 .agents/skills/usability-of-cards/scripts/audit_card_fonts.py \
+     --floor 6.0 --min-margin 18.0 --max-pages 1 \
+     --version-file VERSION --tool-versions tool-versions.toml --release-cards release-cards.toml \
+     pdfs/agy-ide-card.pdf
    ```
 5. **Contrast & Tabular Numerals for Small Print**:
    - Keep `6.0pt` card copy at solid black or `luma(20–45)` (avoid light gray `luma(80+)` which fades in dim lighting or monochrome laser print), and render code or tabular data in bundled `Roboto Mono` or with `number-width: "tabular"`.
@@ -411,7 +417,7 @@ When designing dense technical reference cards or 1-page cheatsheets:
 ## Best Practices Checklist
 
 1. **Clean Separation & Declarative Helpers**: Keep reusable styling and presets in `src/template.typ` (`#import "../template.typ": *`), use `kebab-case` identifiers, and keep content cards declarative.
-2. **Bundled Fonts**: Always pass `--root . --font-path assets/fonts` (and test with `--ignore-system-fonts` when introducing new font families), targeting bundled families directly (`"Inter"`, `"Roboto"`, `"Roboto Mono"`).
-3. **PDF Metadata & Semantic Headings**: Declare `#set document(title: ..., author: ..., description: ...)` (handled by `ref-doc` in `src/template.typ`), use `sticky: true` on section headings, and supply `alt` text on images and equations whenever `--pdf-standard ua-1` is enabled.
+2. **Bundled Fonts**: Always pass `--root . --font-path assets/fonts --ignore-system-fonts` (wired into `Makefile`), targeting bundled families directly (`"Inter"`, `"Roboto"`, `"Roboto Mono"`).
+3. **PDF Metadata & Semantic Headings**: Declare `#set document(title: ..., author: ..., description: ...)` (handled by `ref-doc` in `src/template.typ` and verified against `VERSION` + `tool-versions.toml` by `make verify`), use `sticky: true` on section headings, and supply `alt` text on images and equations whenever `--pdf-standard ua-1` is enabled.
 4. **Context for Introspection**: Always use `#context` (Markup Mode) or `context` (Code Mode) for counters, state, `query()`, and `measure()`. Never use removed `locate()`.
-5. **Print & Usability Verification**: Run `make verify` (1-page conformance, `>= 6.0 pt` legibility floor per `usability-of-cards`, `>= 18.0 pt` 4-edge printer margins, zero overlaps) before shipping.
+5. **Print & Usability Verification**: Run `make test-scripts` and `make verify` (1-page conformance, `>= 6.0 pt` font floor, zero `unknown`/`.notdef` glyphs, `>= 18.0 pt` 4-edge printer margins, zero 2D overlaps, zero clip-box overflows, metadata parity, and HTTPS `/URI` hygiene) before shipping.
