@@ -6,9 +6,13 @@ dist/
 out/
 build/
 
-# Typst package cache & local packages
+# Typst package cache, CLI diagnostics & Tinymist LSP
 .typst/
 typst-packages/
+*.deps
+*.timings.json
+.tinymist/
+tinymist.lock
 
 # Operating System artifacts
 .DS_Store
