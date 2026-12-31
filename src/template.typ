@@ -83,7 +83,7 @@
 #let badge-killed = badge("killed", fill: luma(238), stroke: luma(160), text-fill: luma(50))
 
 // Monospace Code Snippet Box
-#let codeblock(c, size: auto, font: ("Roboto Mono", "Menlo", "Courier")) = context {
+#let codeblock(c, size: auto, font: ("Roboto Mono", "DejaVu Sans Mono")) = context {
   let floor = theme-state.get().min-font-floor
   let resolved = if size == auto { 6.2pt } else { size.to-absolute() }
   let eff = calc.max(resolved, floor)
@@ -263,11 +263,11 @@
   footer-descent: 0.14cm,
   footer-size: 6.0pt,
   footer-content: none,
-  font-family: ("Roboto", "Helvetica Neue", "Arial"),
-  title-font: ("Google Sans", "Plus Jakarta Sans", "Roboto", "Helvetica Neue", "Arial"),
+  font-family: ("Roboto", "Inter", "Open Sans"),
+  title-font: ("Google Sans", "Plus Jakarta Sans", "Roboto"),
   font-size: 7.4pt,
   min-font-size: auto,
-  raw-font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"),
+  raw-font: ("Roboto Mono", "DejaVu Sans Mono"),
   raw-size: 6.6pt,
   title-size: 13.0pt,
   subtitle-size: 7.2pt,
@@ -359,7 +359,7 @@
 // Preset: 1-Page Printable Desk Handout Card
 // Bakes in Inter typography, printer-safe 0.65cm margins, zebra tables, and a hard 6.0pt legibility floor.
 #let handout-doc = ref-doc.with(
-  font-family: ("Inter", "Open Sans", "Helvetica Neue", "Arial"),
+  font-family: ("Inter", "Open Sans", "Roboto"),
   font-size: 7.0pt,
   raw-size: 6.4pt,
   title-size: 13.0pt,
@@ -379,7 +379,7 @@
 // Preset: Dense Comprehensive Master Catalog Card
 // Unconstrained by 1-page / 6.0pt handout floors (min-font-size: none).
 #let master-doc = ref-doc.with(
-  font-family: ("Roboto", "Helvetica Neue", "Arial"),
+  font-family: ("Roboto", "Inter", "Open Sans"),
   font-size: 5.15pt,
   title-size: 9.2pt,
   subtitle-size: 4.9pt,

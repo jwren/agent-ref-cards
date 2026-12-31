@@ -73,7 +73,7 @@
         #stack(
           dir: ttb,
           spacing: 1.4pt,
-          text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"), fill: black)[#cmd],
+          text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"), fill: black)[#cmd],
           text(size: 6.0pt, fill: luma(45))[#sub],
         )
       ],
@@ -149,17 +149,17 @@
       gutter: 4pt,
       align: center + horizon,
       box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
-        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"))[/egm-bootstrap]
+        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"))[/egm-bootstrap]
         #linebreak()
         #text(size: 6.0pt, fill: luma(45))[code → READMEs]
       ]),
       box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
-        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"))[/egm-drift-report]
+        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"))[/egm-drift-report]
         #linebreak()
         #text(size: 6.0pt, fill: luma(45))[docs vs. live code]
       ]),
       box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
-        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"))[/egm-review-loop]
+        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"))[/egm-review-loop]
         #linebreak()
         #text(size: 6.0pt, fill: luma(45))[custom doc review]
       ]),
