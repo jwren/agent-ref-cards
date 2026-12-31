@@ -33,10 +33,10 @@
       [`/egm`], [*Entry Router*: Select or resume workflows from context; accepts action args (e.g. `/egm draft`, `/egm review`, `/egm lite`).],
       [`/egm-brainstorm`], [*Ideation*: Drill into concepts via open questions; run 7-lens Goldfish swarm into `concepts_brief.md`.],
       [`/egm-draft`], [*Spec Construction*: Transform concept brief into structured design spec (`docs/designs/`) with consensus gates.],
-      [`/egm-review`], [*Adversarial Review*: Execute 5-stage zero-context audit (Zoom Out $arrow.r$ Comprehension $arrow.r$ Design $arrow.r$ Intermediate $arrow.r$ Readiness).],
-      [`/egm-review-loop`], [*Review Driver*: Orchestrate repeated review cycles between Goldfish auditors and Elephant resolver until clean.],
+      [`/egm-review`], [*5-Stage Audit (Stages 5–9)*: Input preflight, then Zoom Out $arrow.r$ Comprehension (direct) $arrow.r$ Critic $arrow.r$ Intermediate $arrow.r$ Readiness; 4 presets (`interactive`, `uninterrupted`, `feature_spec`, `implementation`).],
+      [`/egm-review-loop`], [*Custom Review & Driver*: Run custom reviewers/standards on any doc; converges on 2 consecutive clean rounds (cap: 5; stops on churn).],
       [`/egm-resolve`], [*Elephant Resolution*: Classify findings (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`), apply edits, and write report.],
-      [`/egm-lite`], [*Lightweight Protocol*: Rapid 5-step flow (critique, checklist, edit, Goldfish diff review, resolve) for small tasks.],
+      [`/egm-lite`], [*Lightweight Flow*: Triggers `checklist`, `exec`/`Proceed`, `goldfish`/`review`, `exit-egm-lite`; optional Spec Review (2B), standalone diff review, & `[UNVERIFIED]`/`[ACK]` tags.],
       [`/egm-bootstrap`], [*Codebase Docs*: Bottom-up discovery (`egm-bootstrap-orchestrator`) generating Peanuts & Hay.],
       [`/egm-drift-report`], [*Drift Detection*: Compare design specs and README contracts against codebase implementation to flag divergence.]
     )
@@ -61,7 +61,7 @@
       columns: (1.72fr, 2.28fr),
       headers: ("Persona Agent", "Audit Mandate & Focus Vector"),
       [`egm-zoom-out`], [*Skeptical Architect*: Challenge feature necessity; cut scope and enforce reuse.],
-      [`egm-comprehension`], [*Naive Reader*: Zero assumed knowledge; flag undefined acronyms and clarity gaps.],
+      [`egm-comprehension`], [*Naive Reader*: Paraphrase first (runs directly); flag undefined terms & clarity gaps.],
       [`egm-design`], [*Hostile Critic*: Probe failure modes, scale ceilings, security, and cost spikes.],
       [`egm-implementation-readiness`], [*Pragmatic Tech Lead*: Flag vague steps, incomplete schemas, and deferred decisions.],
       [`egm-codebase-details`], [*Code Auditor*: Verify doc claims against actual symbols, types, and utilities.],
@@ -76,14 +76,17 @@
 
   #card("Core Operational Invariants (The Golden Rules)")[
     #ref-table(
-      columns: (1.28fr, 2.72fr),
+      columns: (1.30fr, 2.70fr),
       headers: ("Invariant", "Mandatory Enforcement Policy"),
-      [*Artifact-First Delivery*], [Write proposals, drafts, and review reports directly to `.md` files, never dump into chat.],
-      [*Anti-Glazing Directive*], [Zero sycophancy; ban flattery adjectives (*brilliant*, *great*, *smart*) and lead with risks.],
-      [*Silent Guard & No Meta*], [Never lecture on EGM rules; speak only about the technical problem and next steps.],
-      [*One Question at a Time*], [Ask strictly one clarification question per turn; never bundle multiple questions.],
+      [*Artifact-First Delivery*], [Write proposals, drafts, and review reports directly to `.md` files; never dump into chat.],
+      [*Goldfish Isolation*], [Fresh subagents required; halt rather than faking a same-context Goldfish review.],
+      [*Adversarial Rigor (No Glazing)*], [Zero sycophancy or apologies; ban flattery (*brilliant*, *great*, *smart*, *correct*, *perfect*, *excellent*, *spot-on*) and lead with risks.],
+      [*Author Decides Architecture*], [Present ≤3 options with trade-offs & failure modes during drafting; never rank or pick one.],
+      [*Design-Only Scope*], [Never edit production code during `/egm-draft`; keep examples in markdown or external scratchpad.],
+      [*No Summaries / Silent Guard*], [Omit rule-adherence checklists and meta recaps; speak only to technical content and next steps.],
+      [*One Question at a Time*], [Ask one question per turn (`is_multi_select: false`, no `(Recommended)` prefix); never bundle.],
       [*Contradiction Auditing*], [Halt edits immediately and resolve if a request contradicts established architecture.],
-      [*Plain-English Standard*], [Use direct, jargon-free language; strip marketing buzzwords (*seamless*, *robust*).]
+      [*Plain-English Standard*], [Use direct, jargon-free prose; strip promotional buzzwords (*seamless*, *robust*, *effortlessly*).]
     )
   ]
 
