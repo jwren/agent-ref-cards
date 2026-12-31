@@ -39,7 +39,7 @@
       [`/egm`], [*Entry Router*: Select or resume workflows from context; accepts action args (e.g. `/egm draft`, `/egm review`, `/egm lite`).],
       [`/egm-brainstorm`], [*Ideation*: Drill into concepts via open questions; run 7-lens Goldfish swarm into `concepts_brief.md`.],
       [`/egm-draft`], [*Spec Construction*: Transform concept brief into structured design spec (`docs/designs/`) with consensus gates.],
-      [`/egm-review`], [*5-Stage Audit (Stages 5–9)*: Input preflight, then Zoom Out $arrow.r$ Comprehension (direct) $arrow.r$ Critic $arrow.r$ Intermediate $arrow.r$ Readiness; 4 presets (`interactive`, `uninterrupted`, `feature_spec`, `implementation`).],
+      [`/egm-review`], [*5-Stage Audit (stages 5–9)*: Input preflight, then Zoom Out $arrow.r$ Comprehension (direct) $arrow.r$ Critic $arrow.r$ Intermediate $arrow.r$ Readiness; 4 presets (`interactive`, `uninterrupted`, `feature_spec`, `implementation`).],
       [`/egm-review-loop`], [*Custom Review & Driver*: Run custom reviewers/standards on any doc; converges on 2 consecutive clean rounds (cap: 5; stops on churn).],
       [`/egm-resolve`], [*Elephant Resolution*: Classify findings (`PROPOSE FIX`, `CONTEST`, `ESCALATE`, `DECLINE`), apply edits, and write report.],
       [`/egm-lite`], [*Lightweight Flow*: Triggers `checklist`, `exec`/`Proceed`, `goldfish`/`review`, `exit-egm-lite`; optional Spec Review (2B), standalone diff review, & `[UNVERIFIED]`/`[ACK]` tags.],
@@ -59,6 +59,110 @@
       [`zoom-out-standard.md`], [Enforce root-problem focus, simplicity/YAGNI, Anti-Weeds altitude control, and reuse of existing codebase utilities.],
       [`heilmeier-standard.md`], [Apply DARPA Heilmeier Catechism: objectives, state of the art, new approach, impact, risks, cost, timeline, and exams.],
       [`re-implementation-standard.md`], [Enforce The Zero-Assumption Rule: document codebase state so an isolated engineer can reimplement it on first attempt.]
+    )
+  ]
+
+
+  #card("Workflow Order")[
+    #let node(cmd, sub, fill: luma(247), stroke: 0.45pt + luma(125)) = box(
+      fill: fill,
+      stroke: stroke,
+      radius: 2pt,
+      inset: (x: 2.6pt, y: 2.0pt),
+      align(center)[
+        #stack(
+          dir: ttb,
+          spacing: 1.4pt,
+          text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"), fill: black)[#cmd],
+          text(size: 6.0pt, fill: luma(45))[#sub],
+        )
+      ],
+    )
+    #let arrow(len: 5.5pt) = box(width: len + 3.4pt, height: 5pt, baseline: 0pt, {
+      place(left + horizon, line(length: len, stroke: 0.65pt + luma(70)))
+      place(right + horizon, polygon(fill: luma(70), (0pt, 0pt), (3.4pt, 2.1pt), (0pt, 4.2pt)))
+    })
+    #let biarrow(len: 5pt) = box(width: len + 6.8pt, height: 5pt, baseline: 0pt, {
+      place(left + horizon, polygon(fill: luma(70), (3.4pt, 0pt), (0pt, 2.1pt), (3.4pt, 4.2pt)))
+      place(center + horizon, line(length: len, stroke: 0.65pt + luma(70)))
+      place(right + horizon, polygon(fill: luma(70), (0pt, 0pt), (3.4pt, 2.1pt), (0pt, 4.2pt)))
+    })
+    #let step-pill(label, dashed: false) = box(
+      fill: luma(249),
+      stroke: if dashed { (paint: luma(135), thickness: 0.4pt, dash: "densely-dashed") } else { 0.35pt + luma(155) },
+      radius: 1.5pt,
+      inset: (x: 2.2pt, y: 1.3pt),
+      {
+        show raw: set text(size: 6.0pt)
+        text(size: 6.0pt, fill: black)[#label]
+      },
+    )
+
+    #text(size: 6.2pt, fill: luma(35))[*Start:* `/egm` (auto-routes any task) — or jump into a lane:]
+    #v(2.8pt)
+    #align(center)[
+      #grid(
+        columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto),
+        gutter: 1.4pt,
+        align: horizon,
+        node("/egm-brainstorm", "brief"),
+        arrow(len: 4.5pt),
+        node("/egm-draft", "spec"),
+        arrow(len: 4.5pt),
+        node("/egm-review", "stages 5–9"),
+        biarrow(len: 4.0pt),
+        node("/egm-resolve", "triage"),
+        arrow(len: 4.5pt),
+        node("PR & Build", "human gate", fill: luma(238), stroke: 0.55pt + luma(90)),
+      )
+    ]
+    #v(3.0pt)
+    #line(length: 100%, stroke: 0.25pt + luma(205))
+    #v(3.0pt)
+    #grid(
+      columns: (auto, 1fr),
+      gutter: 3.5pt,
+      align: horizon,
+      text(size: 6.2pt, weight: "bold")[Small:],
+      grid(
+        columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
+        gutter: 1.2pt,
+        align: horizon,
+        node("/egm-lite", "critique", fill: luma(240), stroke: 0.45pt + luma(115)),
+        arrow(len: 3.2pt),
+        step-pill[`checklist`],
+        arrow(len: 2.8pt),
+        step-pill(dashed: true)[spec rev?],
+        arrow(len: 2.8pt),
+        step-pill[`exec`],
+        arrow(len: 2.8pt),
+        step-pill[`goldfish`],
+        arrow(len: 2.8pt),
+        step-pill(dashed: true)[triage/LGTM],
+      ),
+    )
+    #v(3.0pt)
+    #line(length: 100%, stroke: 0.25pt + luma(205))
+    #v(3.0pt)
+    #grid(
+      columns: (1fr, 1fr, 1fr),
+      gutter: 4pt,
+      align: center + horizon,
+      box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
+        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"))[/egm-bootstrap]
+        #linebreak()
+        #text(size: 6.0pt, fill: luma(45))[code → READMEs]
+      ]),
+      box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
+        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"))[/egm-drift-report]
+        #linebreak()
+        #text(size: 6.0pt, fill: luma(45))[docs vs. live code]
+      ]),
+      box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
+        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "Menlo", "DejaVu Sans Mono"))[/egm-review-loop]
+        #linebreak()
+        #text(size: 6.0pt, fill: luma(45))[custom doc review]
+      ]),
     )
   ]
 ][
