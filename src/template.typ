@@ -264,6 +264,61 @@
   )
 }
 
+// Reusable Native Flow Diagram Primitives (zero-package, print-safe >= min-font-floor)
+#let flow-node(
+  cmd,
+  sub,
+  fill: luma(247),
+  stroke: 0.45pt + luma(125),
+  radius: 2pt,
+  inset: (x: 2.6pt, y: 2.0pt),
+  width: auto,
+  spacing: 1.4pt,
+  font: ("Roboto Mono", "DejaVu Sans Mono"),
+) = context {
+  let eff = calc.max(6.0pt, theme-state.get().min-font-floor)
+  box(
+    width: width,
+    fill: fill,
+    stroke: stroke,
+    radius: radius,
+    inset: inset,
+    align(center)[
+      #stack(
+        dir: ttb,
+        spacing: spacing,
+        text(size: eff, weight: "bold", font: font, fill: black)[#cmd],
+        text(size: eff, fill: luma(45))[#sub],
+      )
+    ],
+  )
+}
+
+#let flow-arrow(len: 5.5pt, fill: luma(70)) = box(width: len + 3.4pt, height: 5pt, baseline: 0pt, {
+  place(left + horizon, line(length: len, stroke: 0.65pt + fill))
+  place(right + horizon, polygon(fill: fill, (0pt, 0pt), (3.4pt, 2.1pt), (0pt, 4.2pt)))
+})
+
+#let flow-biarrow(len: 5pt, fill: luma(70)) = box(width: len + 6.8pt, height: 5pt, baseline: 0pt, {
+  place(left + horizon, polygon(fill: fill, (3.4pt, 0pt), (0pt, 2.1pt), (3.4pt, 4.2pt)))
+  place(center + horizon, line(length: len, stroke: 0.65pt + fill))
+  place(right + horizon, polygon(fill: fill, (0pt, 0pt), (3.4pt, 2.1pt), (0pt, 4.2pt)))
+})
+
+#let flow-pill(label, dashed: false) = context {
+  let eff = calc.max(6.0pt, theme-state.get().min-font-floor)
+  box(
+    fill: luma(249),
+    stroke: if dashed { (paint: luma(135), thickness: 0.4pt, dash: "densely-dashed") } else { 0.35pt + luma(155) },
+    radius: 1.5pt,
+    inset: (x: 2.2pt, y: 1.3pt),
+    {
+      show raw: set text(size: eff)
+      text(size: eff, fill: black)[#label]
+    },
+  )
+}
+
 // Document Template Wrapper
 #let ref-doc(
   title: "AI Agent Reference Card",

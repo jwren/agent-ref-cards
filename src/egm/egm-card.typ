@@ -60,40 +60,6 @@
 
 
   #card("Workflow Order")[
-    #let node(cmd, sub, fill: luma(247), stroke: 0.45pt + luma(125)) = box(
-      fill: fill,
-      stroke: stroke,
-      radius: 2pt,
-      inset: (x: 2.6pt, y: 2.0pt),
-      align(center)[
-        #stack(
-          dir: ttb,
-          spacing: 1.4pt,
-          text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"), fill: black)[#cmd],
-          text(size: 6.0pt, fill: luma(45))[#sub],
-        )
-      ],
-    )
-    #let arrow(len: 5.5pt) = box(width: len + 3.4pt, height: 5pt, baseline: 0pt, {
-      place(left + horizon, line(length: len, stroke: 0.65pt + luma(70)))
-      place(right + horizon, polygon(fill: luma(70), (0pt, 0pt), (3.4pt, 2.1pt), (0pt, 4.2pt)))
-    })
-    #let biarrow(len: 5pt) = box(width: len + 6.8pt, height: 5pt, baseline: 0pt, {
-      place(left + horizon, polygon(fill: luma(70), (3.4pt, 0pt), (0pt, 2.1pt), (3.4pt, 4.2pt)))
-      place(center + horizon, line(length: len, stroke: 0.65pt + luma(70)))
-      place(right + horizon, polygon(fill: luma(70), (0pt, 0pt), (3.4pt, 2.1pt), (0pt, 4.2pt)))
-    })
-    #let step-pill(label, dashed: false) = box(
-      fill: luma(249),
-      stroke: if dashed { (paint: luma(135), thickness: 0.4pt, dash: "densely-dashed") } else { 0.35pt + luma(155) },
-      radius: 1.5pt,
-      inset: (x: 2.2pt, y: 1.3pt),
-      {
-        show raw: set text(size: 6.0pt)
-        text(size: 6.0pt, fill: black)[#label]
-      },
-    )
-
     #text(size: 6.2pt, fill: luma(35))[*Start:* `/egm` (auto-routes any task) — or jump into a lane:]
     #v(2.8pt)
     #align(center)[
@@ -101,15 +67,15 @@
         columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto),
         gutter: 1.4pt,
         align: horizon,
-        node("/egm-brainstorm", "brief"),
-        arrow(len: 4.5pt),
-        node("/egm-draft", "spec"),
-        arrow(len: 4.5pt),
-        node("/egm-review", "stages 5–9"),
-        biarrow(len: 4.0pt),
-        node("/egm-resolve", "triage"),
-        arrow(len: 4.5pt),
-        node("PR & Build", "human gate", fill: luma(238), stroke: 0.55pt + luma(90)),
+        flow-node("/egm-brainstorm", "brief"),
+        flow-arrow(len: 4.5pt),
+        flow-node("/egm-draft", "spec"),
+        flow-arrow(len: 4.5pt),
+        flow-node("/egm-review", "stages 5–9"),
+        flow-biarrow(len: 4.0pt),
+        flow-node("/egm-resolve", "triage"),
+        flow-arrow(len: 4.5pt),
+        flow-node("PR & Build", "human gate", fill: luma(238), stroke: 0.55pt + luma(90)),
       )
     ]
     #v(3.0pt)
@@ -124,41 +90,36 @@
         columns: (auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, auto),
         gutter: 1.2pt,
         align: horizon,
-        node("/egm-lite", "critique", fill: luma(240), stroke: 0.45pt + luma(115)),
-        arrow(len: 3.2pt),
-        step-pill[`checklist`],
-        arrow(len: 2.8pt),
-        step-pill(dashed: true)[spec rev?],
-        arrow(len: 2.8pt),
-        step-pill[`exec`],
-        arrow(len: 2.8pt),
-        step-pill[`goldfish`],
-        arrow(len: 2.8pt),
-        step-pill(dashed: true)[triage/LGTM],
+        flow-node("/egm-lite", "critique", fill: luma(240), stroke: 0.45pt + luma(115)),
+        flow-arrow(len: 3.2pt),
+        flow-pill[`checklist`],
+        flow-arrow(len: 2.8pt),
+        flow-pill(dashed: true)[spec rev?],
+        flow-arrow(len: 2.8pt),
+        flow-pill[`exec`],
+        flow-arrow(len: 2.8pt),
+        flow-pill[`goldfish`],
+        flow-arrow(len: 2.8pt),
+        flow-pill(dashed: true)[triage/LGTM],
       ),
     )
     #v(3.0pt)
     #line(length: 100%, stroke: 0.25pt + luma(205))
     #v(3.0pt)
+    #let util-node = flow-node.with(
+      width: 100%,
+      fill: luma(248),
+      stroke: 0.35pt + luma(150),
+      radius: 1.5pt,
+      inset: (x: 2.5pt, y: 1.8pt),
+    )
     #grid(
       columns: (1fr, 1fr, 1fr),
       gutter: 4pt,
       align: center + horizon,
-      box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
-        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"))[/egm-bootstrap]
-        #linebreak()
-        #text(size: 6.0pt, fill: luma(45))[code → READMEs]
-      ]),
-      box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
-        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"))[/egm-drift-report]
-        #linebreak()
-        #text(size: 6.0pt, fill: luma(45))[docs vs. live code]
-      ]),
-      box(width: 100%, fill: luma(248), stroke: 0.35pt + luma(150), radius: 1.5pt, inset: (x: 2.5pt, y: 1.8pt), align(center)[
-        #text(size: 6.0pt, weight: "bold", font: ("Roboto Mono", "DejaVu Sans Mono"))[/egm-review-loop]
-        #linebreak()
-        #text(size: 6.0pt, fill: luma(45))[custom doc review]
-      ]),
+      util-node("/egm-bootstrap", "code → READMEs"),
+      util-node("/egm-drift-report", "docs vs. live code"),
+      util-node("/egm-review-loop", "custom doc review"),
     )
   ]
 ][
