@@ -71,7 +71,7 @@
       [`!cmd`], tag-cli, [Prefix with `!` to run shell command and inject output into context.],
       [`@path`], tag-all, [Type `@` to autocomplete files, MCP resources, subagents, or sessions.],
       [#kbd("Tab")], tag-all, [*Autocomplete*: Complete file paths, slash commands, or mentions.],
-      [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: Toggle `default` $arrow.r$ `acceptEdits` $arrow.r$ `plan` mode.],
+      [#kbd("Shift+Tab")], tag-all, [*Cycle Modes*: Toggle `default` → `acceptEdits` → `plan` mode.],
       [#keys("Shift+Enter", "Ctrl+J")], tag-all, [Insert multiline newline in prompt without submitting (`\`+Enter also works).],
       [#keys("Esc", "Esc Esc")], tag-all, [Interrupt active turn (`Esc`) or open checkpoint rewind menu (`Esc Esc`).],
       [#kbd("Ctrl+V")], tag-all, [Paste screenshot or image from clipboard into prompt.],
