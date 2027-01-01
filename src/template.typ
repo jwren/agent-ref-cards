@@ -66,15 +66,9 @@
 }
 
 // Convenient multi-key / platform shortcut pair: #keys("⌘+P", "Ctrl+P") or #keys("Tab", "Shift+Tab")
-#let keys(..items, sep: " / ") = {
-  let list = items.pos()
-  let elements = ()
-  for (i, item) in list.enumerate() {
-    if i > 0 { elements.push(sep) }
-    elements.push(if type(item) == str { kbd(item) } else { item })
-  }
-  elements.join()
-}
+#let keys(..items, sep: " / ") = (
+  items.pos().map(item => if type(item) == str { kbd(item) } else { item }).join(sep)
+)
 
 // Scope tags & status badges
 #let tag(label, fill: luma(235), stroke: luma(180), stroke-width: 0.3pt, text-fill: luma(20), size: auto, weight: "bold") = context {
@@ -167,14 +161,17 @@
     clip: true,
     breakable: false,
     width: 100%,
-    if title != none {
-      let eff-title = calc.max(title-size.to-absolute(), floor)
-      {
-        show raw: set text(size: calc.max(eff-title * 0.92, floor))
-        text(eff-title, weight: "bold", fill: brand-color)[#title]
-      } + v(title-spacing) + body
-    } else {
-      body
+    {
+      set align(left + top)
+      if title != none {
+        let eff-title = calc.max(title-size.to-absolute(), floor)
+        {
+          show raw: set text(size: calc.max(eff-title * 0.92, floor))
+          text(eff-title, weight: "bold", fill: brand-color)[#title]
+        } + v(title-spacing) + body
+      } else {
+        body
+      }
     }
   )
 }
@@ -372,12 +369,12 @@
 
   let resolved-subtitle = if tool-key != none and tool-key in tool-versions {
     let entry = tool-versions.at(tool-key)
-    let tool-str = entry.label + " v" + entry.version
-    let tool-str = if "cli_version" in entry and entry.cli_version != "" {
-      tool-str + " • CLI v" + entry.cli_version
+    let cli-suffix = if "cli_version" in entry and entry.cli_version != "" {
+      " • CLI v" + entry.cli_version
     } else {
-      tool-str
+      ""
     }
+    let tool-str = entry.label + " v" + entry.version + cli-suffix
     if subtitle != "" { subtitle + " • " + tool-str } else { tool-str }
   } else {
     subtitle
