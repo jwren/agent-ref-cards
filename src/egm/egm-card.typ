@@ -6,11 +6,7 @@
 #show: handout-doc.with(
   title: "Elephant-Goldfish Model (EGM) Reference Card",
   tool-key: "egm",
-  footer-content: [
-    © 2026 Jaime Wren (#link("https://opensource.org/license/mit")[MIT]) •
-    #link("https://egm.dev")[egm.dev] (© Google LLC, #link("https://www.apache.org/licenses/LICENSE-2.0")[Apache-2.0]) •
-    #link("https://github.com/jwren/agent-ref-cards")[github.com/jwren/agent-ref-cards]
-  ],
+  footer-content: upstream-footer("egm.dev", "https://egm.dev"),
   font-size: 7.4pt,
   raw-size: 6.6pt,
   leading: 0.36em,
