@@ -43,6 +43,9 @@
 #let theme-state = state("ref-doc-theme", (
   min-font-floor: 6.0pt,
   card-gap: 6.0pt,
+  card-inset: default-card-inset,
+  card-title-size: 8.8pt,
+  card-title-spacing: 0.8pt,
   table-zebra: false,
   table-inset: default-table-inset,
   note-size: 6.4pt,
@@ -138,11 +141,11 @@
 #let card(
   title,
   body,
-  title-size: 8.8pt,
-  title-spacing: 0.8pt,
+  title-size: auto,
+  title-spacing: auto,
   brand-color: default-brand-color,
   border-color: default-border-color,
-  inset: default-card-inset,
+  inset: auto,
   above: auto,
   below: auto,
 ) = context {
@@ -150,13 +153,16 @@
   let gap = theme.card-gap
   let resolved-above = if above == auto { gap } else { above }
   let resolved-below = if below == auto { gap } else { below }
+  let resolved-inset = if inset == auto { theme.card-inset } else { inset }
+  let resolved-title-size = if title-size == auto { theme.card-title-size } else { title-size }
+  let resolved-title-spacing = if title-spacing == auto { theme.card-title-spacing } else { title-spacing }
   let floor = theme.min-font-floor
 
   block(
     above: resolved-above,
     below: resolved-below,
     stroke: border-color,
-    inset: inset,
+    inset: resolved-inset,
     radius: 2pt,
     clip: true,
     breakable: false,
@@ -164,11 +170,11 @@
     {
       set align(left + top)
       if title != none {
-        let eff-title = calc.max(title-size.to-absolute(), floor)
+        let eff-title = calc.max(resolved-title-size.to-absolute(), floor)
         {
           show raw: set text(size: calc.max(eff-title * 0.92, floor))
           text(eff-title, weight: "bold", fill: brand-color)[#title]
-        } + v(title-spacing) + body
+        } + v(resolved-title-spacing) + body
       } else {
         body
       }
@@ -176,7 +182,7 @@
   )
 }
 
-// Compact/Dense card for master catalog cards
+// Backwards-compatible alias for compact master cards (now default inside master-doc)
 #let dense-card = card.with(inset: 2.6pt, title-size: 6.0pt, title-spacing: 0.3pt)
 
 // Code snippet card with lead-in caption and monospace codeblock
@@ -348,6 +354,9 @@
   leading: 0.35em,
   spacing: 0.28em,
   card-gap: 6.0pt,
+  card-inset: default-card-inset,
+  card-title-size: 8.8pt,
+  card-title-spacing: 0.8pt,
   table-zebra: false,
   table-inset: default-table-inset,
   note-size: 6.4pt,
@@ -383,6 +392,9 @@
   theme-state.update((
     min-font-floor: resolved-floor,
     card-gap: card-gap,
+    card-inset: card-inset,
+    card-title-size: card-title-size,
+    card-title-spacing: card-title-spacing,
     table-zebra: table-zebra,
     table-inset: table-inset,
     note-size: note-size,
@@ -461,6 +473,9 @@
   leading: 0.28em,
   spacing: 0.28em,
   card-gap: 3.25pt,
+  card-inset: 2.6pt,
+  card-title-size: 6.0pt,
+  card-title-spacing: 0.3pt,
   table-zebra: false,
   table-inset: (x: 2.0pt, y: 0.75pt),
   note-size: 4.4pt,
