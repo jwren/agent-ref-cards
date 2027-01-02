@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Run script unit tests
         run: make test-scripts
@@ -29,6 +31,13 @@ jobs:
 
       - name: Compile and verify all cards
         run: make verify
+
+      - name: Publish visual PDF diff to job summary (informational)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 scripts/diff_card_pdfs.py \
+            --base "${{ github.event.pull_request.base.sha }}" \
+            --head HEAD >> "$GITHUB_STEP_SUMMARY" || true
 
       - name: Publish audit report to job summary
         if: always()
