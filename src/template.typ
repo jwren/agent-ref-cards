@@ -11,7 +11,8 @@
 #let default-short-copyright = "© 2026 Jaime Wren"
 #let default-license = "MIT License"
 #let default-license-url = "https://opensource.org/license/mit"
-#let default-project-url = "https://github.com/jwren/agent-ref-cards"
+#let default-project-url = "https://github.com/jwren/agent-ref-cards/blob/main/README.md"
+#let default-project-display-url = "https://github.com/jwren/agent-ref-cards"
 #let default-project-label = "github.com/jwren/agent-ref-cards"
 #let default-apache-url = "https://www.apache.org/licenses/LICENSE-2.0"
 
@@ -349,6 +350,7 @@
   license: default-license,
   license-url: default-license-url,
   project-url: default-project-url,
+  project-label: auto,
   paper: "us-letter",
   margin: (x: 0.60cm, top: 0.60cm, bottom: 1.05cm),
   footer-descent: 0.14cm,
@@ -402,6 +404,12 @@
     subtitle
   }
 
+  let resolved-project-label = if project-label == auto {
+    if project-url == default-project-url { default-project-display-url } else { project-url }
+  } else {
+    project-label
+  }
+
   theme-state.update((
     min-font-floor: resolved-floor,
     card-gap: card-gap,
@@ -432,7 +440,7 @@
         #if footer-content != none {
           footer-content
         } else {
-          [#link(license-url)[#license] • #link(project-url)[#project-url]]
+          [#link(license-url)[#license] • #link(project-url)[#resolved-project-label]]
         }
       ]
     ],
