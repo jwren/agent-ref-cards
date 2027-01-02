@@ -6,7 +6,7 @@
 #show: handout-doc.with(
   title: "Elephant-Goldfish Model (EGM) Reference Card",
   tool-key: "egm",
-  footer-content: upstream-footer("egm.dev", "https://egm.dev"),
+  footer-content: upstream-google-apache-2-footer("egm.dev", "https://egm.dev"),
   font-size: 7.4pt,
   raw-size: 6.6pt,
   leading: 0.36em,
