@@ -14,6 +14,7 @@ VERSION_FILE := VERSION
 TOOL_VERSIONS_FILE := tool-versions.toml
 RELEASE_CARDS_FILE := release-cards.toml
 AUDIT_FLAGS := --version-file $(VERSION_FILE) --tool-versions $(TOOL_VERSIONS_FILE) --release-cards $(RELEASE_CARDS_FILE)
+MASTER_AUDIT_FLAGS := --floor 0 --min-margin 0 --max-pages 10 --max-overlap 1.0 --version-file $(VERSION_FILE)
 COMMON_DEPS := $(TEMPLATE_SRC) $(VERSION_FILE) $(TOOL_VERSIONS_FILE)
 
 # Single source of truth: <alias>:<path-under-src>
@@ -43,6 +44,7 @@ _spec_png   = $(PREVIEWS_DIR)/$(call _spec_stem,$(1)).png
 
 ONE_PAGE_CARDS   := $(foreach s,$(HANDOUT_SPECS),$(call _spec_src,$(s)))
 ONE_PAGE_PDFS    := $(foreach s,$(HANDOUT_SPECS),$(call _spec_pdf,$(s)))
+MASTER_PDFS      := $(foreach s,$(MASTER_SPECS),$(call _spec_pdf,$(s)))
 HANDOUT_PREVIEWS := $(foreach s,$(HANDOUT_SPECS),$(call _spec_png,$(s)))
 PDFS             := $(foreach s,$(ALL_SPECS),$(call _spec_pdf,$(s)))
 
@@ -118,12 +120,15 @@ verify: all
 			exit 1; \
 		fi \
 	done
-	@echo "Auditing typography, font integrity, 4-edge margins, clips, metadata, and links..."
+	@echo "Auditing handout typography, font integrity, 4-edge margins, clips, metadata, and links..."
 	@$(PYTHON) $(AUDIT_SCRIPT) -q $(AUDIT_FLAGS) $(ONE_PAGE_PDFS)
+	@echo "Auditing master catalog font integrity, clips, metadata, and links..."
+	@$(PYTHON) $(AUDIT_SCRIPT) -q $(MASTER_AUDIT_FLAGS) $(MASTER_PDFS)
 	@echo "All reference cards passed 1-page, typography, margin, clip, metadata, and link verification."
 
 audit: all
 	@$(PYTHON) $(AUDIT_SCRIPT) $(AUDIT_FLAGS) $(ONE_PAGE_PDFS)
+	@$(PYTHON) $(AUDIT_SCRIPT) $(MASTER_AUDIT_FLAGS) $(MASTER_PDFS)
 
 previews: $(HANDOUT_PREVIEWS)
 	@echo "✓ All README previews up to date in $(PREVIEWS_DIR)/"
