@@ -158,6 +158,49 @@ class RepoInvariantTests(unittest.TestCase):
             f"Source file(s) missing Copyright / SPDX-License-Identifier: MIT header: {missing}",
         )
 
+    def test_no_inline_math_prose_symbols_in_typ_sources(self) -> None:
+        typ_files = sorted((REPO_ROOT / "src").rglob("*.typ"))
+        self.assertGreater(len(typ_files), 0)
+        # Keep `$succ$` (≻) allowed; disallow prose symbols already native to bundled Inter/Roboto
+        math_prose_re = re.compile(
+            r"\$(?:arrow(?:\.[A-Za-z]+)*|times|bullet|lt\.eq|gt\.eq|<=|>=|!=|plus\.minus|approx)\$"
+        )
+        for typ_path in typ_files:
+            rel = typ_path.relative_to(REPO_ROOT)
+            no_code = re.sub(r"`[^`]*`", "", typ_path.read_text(encoding="utf-8"))
+            hits = math_prose_re.findall(no_code)
+            self.assertEqual(
+                hits,
+                [],
+                f"{rel} uses inline math prose symbol(s) {hits}; use native Unicode (→, ×, •, ≤, ≥, ≠, ±, ≈) instead",
+            )
+
+    def test_no_emojis_in_typ_sources(self) -> None:
+        typ_files = sorted((REPO_ROOT / "src").rglob("*.typ"))
+        self.assertGreater(len(typ_files), 0)
+        emoji_re = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
+        for typ_path in typ_files:
+            rel = typ_path.relative_to(REPO_ROOT)
+            hits = sorted({f"U+{ord(ch):04X}" for ch in emoji_re.findall(typ_path.read_text(encoding="utf-8"))})
+            self.assertEqual(
+                hits,
+                [],
+                f"{rel} contains emoji/pictograph code point(s) {hits}; printable cards must stay monochrome/bundled-font safe",
+            )
+
+    def test_no_invisible_unicode_gremlins_in_typ_sources(self) -> None:
+        typ_files = sorted((REPO_ROOT / "src").rglob("*.typ"))
+        self.assertGreater(len(typ_files), 0)
+        gremlin_re = re.compile(r"[\u00A0\u200B-\u200D\uFEFF]")
+        for typ_path in typ_files:
+            rel = typ_path.relative_to(REPO_ROOT)
+            hits = sorted({f"U+{ord(ch):04X}" for ch in gremlin_re.findall(typ_path.read_text(encoding="utf-8"))})
+            self.assertEqual(
+                hits,
+                [],
+                f"{rel} contains invisible Unicode character(s) {hits} (use '~' for non-breaking spaces in Typst)",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
