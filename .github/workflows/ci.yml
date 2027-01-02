@@ -32,6 +32,9 @@ jobs:
       - name: Compile and verify all cards
         run: make verify
 
+      - name: Verify README preview PNGs are up to date
+        run: make check-previews
+
       - name: Publish visual PDF diff to job summary (informational)
         if: github.event_name == 'pull_request'
         run: |

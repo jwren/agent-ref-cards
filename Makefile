@@ -48,7 +48,7 @@ MASTER_PDFS      := $(foreach s,$(MASTER_SPECS),$(call _spec_pdf,$(s)))
 HANDOUT_PREVIEWS := $(foreach s,$(HANDOUT_SPECS),$(call _spec_png,$(s)))
 PDFS             := $(foreach s,$(ALL_SPECS),$(call _spec_pdf,$(s)))
 
-.PHONY: all clean verify audit previews check-versions test-scripts help \
+.PHONY: all clean verify audit previews check-previews check-versions test-scripts help \
         agy agy-quick agy-ide agy-master \
         claude claude-quick claude-master \
         codex codex-quick codex-master \
@@ -133,6 +133,21 @@ audit: all
 previews: $(HANDOUT_PREVIEWS)
 	@echo "✓ All README previews up to date in $(PREVIEWS_DIR)/"
 
+check-previews:
+	@echo "Checking README preview PNG freshness ($(PREVIEW_PPI) PPI)..."
+	@tmpdir=$$(mktemp -d); trap 'rm -rf "$$tmpdir"' EXIT; stale=0; \
+	for src in $(ONE_PAGE_CARDS); do \
+		stem=$$(basename "$$src" .typ); \
+		$(TYPST_COMPILE_STRICT) --format png --ppi $(PREVIEW_PPI) "$$src" "$$tmpdir/$$stem.png"; \
+		if [ ! -f "$(PREVIEWS_DIR)/$$stem.png" ] || ! cmp -s "$$tmpdir/$$stem.png" "$(PREVIEWS_DIR)/$$stem.png"; then \
+			echo "✗ Stale preview: $(PREVIEWS_DIR)/$$stem.png (run 'make previews')"; \
+			stale=1; \
+		else \
+			echo "✓ Fresh preview: $(PREVIEWS_DIR)/$$stem.png"; \
+		fi; \
+	done; \
+	exit $$stale
+
 check-versions:
 	@$(PYTHON) scripts/check_tool_versions.py
 
@@ -149,6 +164,7 @@ help:
 	@echo "  make verify              - Verify 1-page, >=6.0pt font floor, and 4-edge printer margins"
 	@echo "  make audit               - Run verbose font & 4-edge margin audit across all 1-pagers"
 	@echo "  make previews            - Regenerate 100 PPI README preview PNGs for all 6 handouts"
+	@echo "  make check-previews      - Verify assets/previews/*.png match current handout sources"
 	@echo "  make check-versions      - Compare tool-versions.toml against upstream stable & beta releases"
 	@echo "  make test-scripts        - Run unit tests for repository automation scripts"
 	@echo "  make agy                 - Compile both Google Antigravity cards (IDE & master)"
