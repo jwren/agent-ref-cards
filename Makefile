@@ -6,6 +6,7 @@ OUT_DIR := pdfs
 TYPST := typst
 TYPST_FLAGS := --root . --font-path $(FONTS_DIR) --ignore-system-fonts
 PYTHON ?= $(shell command -v python3.14 || command -v python3)
+TYPST_COMPILE_STRICT := $(PYTHON) scripts/typst_strict.py $(TYPST_FLAGS)
 AUDIT_SCRIPT := .agents/skills/usability-of-cards/scripts/audit_card_fonts.py
 
 TEMPLATE_SRC := $(SRC_DIR)/template.typ
@@ -60,7 +61,7 @@ all: $(PDFS)
 define CARD_RULES
 $(OUT_DIR)/$(3).pdf: $(SRC_DIR)/$(2) $(COMMON_DEPS)
 	@mkdir -p $(OUT_DIR)
-	$(TYPST) compile $(TYPST_FLAGS) $$< $$@
+	@$(TYPST_COMPILE_STRICT) $$< $$@
 	@echo "✓ Compiled: $$@"
 
 .PHONY: watch-$(1)
@@ -82,7 +83,7 @@ endef
 define PREVIEW_RULES
 $(PREVIEWS_DIR)/$(2).png: $(SRC_DIR)/$(1) $(COMMON_DEPS)
 	@mkdir -p $(PREVIEWS_DIR)
-	$(TYPST) compile $(TYPST_FLAGS) --format png --ppi $(PREVIEW_PPI) $$< $$@
+	@$(TYPST_COMPILE_STRICT) --format png --ppi $(PREVIEW_PPI) $$< $$@
 	@echo "✓ Preview: $$@"
 endef
 
@@ -107,7 +108,7 @@ verify: all
 	@echo "Verifying 1-page constraints on handout cards..."
 	@for src in $(ONE_PAGE_CARDS); do \
 		name=$$(basename $$src .typ); \
-		$(TYPST) compile $(TYPST_FLAGS) --format png --ppi 150 $$src $(OUT_DIR)/page-check-{p}.png; \
+		$(TYPST_COMPILE_STRICT) --format png --ppi 150 $$src $(OUT_DIR)/page-check-{p}.png; \
 		PAGES=$$(ls $(OUT_DIR)/page-check-*.png 2>/dev/null | wc -l | tr -d ' '); \
 		rm -f $(OUT_DIR)/page-check-*.png; \
 		if [ "$$PAGES" -eq 1 ]; then \
