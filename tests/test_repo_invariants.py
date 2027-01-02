@@ -133,6 +133,31 @@ class RepoInvariantTests(unittest.TestCase):
             f"README.md links to release PDF(s) not listed in release-cards.toml: {missing}",
         )
 
+    def test_source_files_have_spdx_mit_license_headers(self) -> None:
+        patterns = (
+            "src/**/*.typ",
+            "scripts/**/*.py",
+            "tests/**/*.py",
+            ".github/workflows/*.yml",
+            ".agents/skills/**/scripts/*.py",
+        )
+        checked = 0
+        missing: list[str] = []
+        for pattern in patterns:
+            for path in sorted(REPO_ROOT.glob(pattern)):
+                if not path.is_file():
+                    continue
+                checked += 1
+                header = "\n".join(path.read_text(encoding="utf-8").splitlines()[:10])
+                if "Copyright (c)" not in header or "SPDX-License-Identifier: MIT" not in header:
+                    missing.append(str(path.relative_to(REPO_ROOT)))
+        self.assertGreater(checked, 0)
+        self.assertEqual(
+            missing,
+            [],
+            f"Source file(s) missing Copyright / SPDX-License-Identifier: MIT header: {missing}",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
