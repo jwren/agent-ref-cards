@@ -15,8 +15,9 @@
 #let default-project-label = "github.com/jwren/agent-ref-cards"
 #let default-apache-url = "https://www.apache.org/licenses/LICENSE-2.0"
 
-// Compact attribution footer for cards adapting an upstream open-source project
-#let upstream-footer(
+// Compact attribution footer for cards adapting a Google LLC Apache-2.0 upstream project
+// Renders: © 2026 Jaime Wren (MIT) • <site-label> (© Google LLC, Apache-2.0) • github.com/jwren/agent-ref-cards
+#let upstream-google-apache-2-footer(
   site-label,
   site-url,
   upstream-holder: "Google LLC",
@@ -27,17 +28,29 @@
   #link(site-url)[#site-label] (© #upstream-holder, #link(upstream-license-url)[#upstream-license]) •
   #link(default-project-url)[#default-project-label]
 ]
-#let default-brand-color = black
-#let default-header-fill = luma(240)
-#let default-border-color = luma(165)
-#let default-body-font = ("Roboto", "Inter", "Open Sans")
-#let default-handout-font = ("Inter", "Open Sans", "Roboto")
-#let default-title-font = ("Google Sans", "Plus Jakarta Sans", "Roboto")
-#let default-raw-font = ("Roboto Mono", "DejaVu Sans Mono")
-#let default-card-inset = (x: 3.4pt, top: 2.8pt, bottom: 2.8pt)
-#let default-table-inset = (x: 2.8pt, top: 2.6pt, bottom: 2.2pt)
-#let scope-cmd-cols = (1.02fr, 0.44fr, 3.04fr)
-#let scope-kbd-cols = (1.24fr, 0.44fr, 2.82fr)
+
+// ---------------------------------------------------------------------------
+// Visual Styling, Bundled Font Stacks & Layout Tuning Defaults
+// ---------------------------------------------------------------------------
+
+// Monochrome print-safe palette (luma(0) = solid black, luma(255) = white)
+#let default-brand-color = black       // Document banner title & section card headings
+#let default-header-fill = luma(240)   // Table header row background shading
+#let default-border-color = luma(165)  // Card outlines & horizontal table rules
+
+// Bundled font stacks (resolved from assets/fonts/ under --ignore-system-fonts)
+#let default-body-font = ("Roboto", "Inter", "Open Sans")                // Dense master catalog body copy
+#let default-handout-font = ("Inter", "Open Sans", "Roboto")             // 1-page desk handout body copy
+#let default-title-font = ("Google Sans", "Plus Jakarta Sans", "Roboto") // Top card banner title
+#let default-raw-font = ("Roboto Mono", "DejaVu Sans Mono")              // Inline code, snippets & diagram nodes
+
+// Inner container & table cell padding (increase for airier layout; tighten to reclaim height)
+#let default-card-inset = (x: 3.4pt, top: 2.8pt, bottom: 2.8pt)          // Padding inside #card()
+#let default-table-inset = (x: 2.8pt, top: 2.6pt, bottom: 2.2pt)         // Cell padding inside #ref-table()
+
+// Reusable 3-column ratios for (Item, Scope tag, Description) tables
+#let scope-cmd-cols = (1.02fr, 0.44fr, 3.04fr)                           // Slash-command tables
+#let scope-kbd-cols = (1.24fr, 0.44fr, 2.82fr)                           // Keybinding tables (wider col 1 for ⌘/Ctrl pairs)
 
 // Unified preset theme state driven by handout-doc / master-doc / ref-doc
 #let theme-state = state("ref-doc-theme", (
